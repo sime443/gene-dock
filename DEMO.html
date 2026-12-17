@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-JPKzaW2WRLcTPoz0/JvBFyh33YjnmREmkidPddXvoGg='; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>Gene Dock 3.7.1 | The one-point gap</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#12313c;--green:#00685e;--rust:#9b420f;--light:#e4f4ef;--line:#c9ded9}
+body{margin:0;background:#f4f8f7;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main,header>div,footer>div{max-width:1060px;margin:auto;padding:0 28px}
+header{background:var(--ink);color:white;padding:22px 0 34px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.3rem,5.1vw,3.65rem)/1.12 Georgia,serif;letter-spacing:-.025em;margin:21px 0 10px}
+h2{font-size:1.38rem;letter-spacing:-.025em;line-height:1.3;margin:0 0 8px}
+header p{font-size:1.06rem;max-width:70ch;color:#e1f3ef}
+.mast,.eyebrow,.step{font-size:.76rem;letter-spacing:.115em;font-weight:760;text-transform:uppercase}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;color:#aceada;padding-bottom:15px;border-bottom:1px solid #45626a}
+.mast strong{display:flex;align-items:center;gap:10px}
+.mark{display:inline-block;width:18px;height:18px;border:3px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 3px var(--ink);background:currentColor}
+.step{color:var(--green);margin:0 0 5px}
+.start{display:grid;grid-template-columns:1.22fr 1fr;gap:30px;align-items:center;margin:28px 0 34px}
+.pair{display:grid;grid-template-columns:1fr 1fr;background:white;border-radius:12px;border:1px solid var(--line);padding:20px 0}
+.pair div{text-align:center;display:grid;gap:2px;font-weight:650}
+.pair div+div{border-left:1px solid var(--line)}
+.pair b{font-size:2.05rem;line-height:1.17;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.pair small{font-size:.82rem;font-weight:500;color:#395963}
+details{margin:10px 0 0;font-size:.94rem}
+summary{font-weight:690;color:var(--green);cursor:pointer;text-decoration:underline;text-underline-offset:.2em}
+details p{margin:7px 0 0}
+fieldset{position:relative;border:0;padding:0;margin:17px 0;min-width:0}
+legend,.choice{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+label{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:7px;padding:10px 17px;font-size:.94rem;font-weight:650;margin-right:4px;border:1px solid #94b7b1;background:#fff;color:var(--green)}
+label:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.choice:checked+label{background:var(--green);border-color:var(--green);color:white}
+.choice:focus-visible+label,summary:focus-visible{outline:3px solid #c36b25;outline-offset:3px}
+.grid{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin-top:15px}
+.figure{min-width:0;background:white;padding:15px 20px 10px;border-radius:12px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:.91rem;font-variant-numeric:tabular-nums}
+caption{font-weight:700;text-align:left;padding-bottom:8px;font-size:1rem}
+td,th{padding:5px 4px}
+thead th{font-size:.79rem;color:#4c686e;border-bottom:1px solid var(--line);font-weight:600}
+th:first-child{text-align:left}
+th:nth-child(3){text-align:center;width:43%}
+tbody tr+tr{border-top:1px solid #e4eeeb}
+.axis{height:17px;position:relative}
+.axis:before{content:"";position:absolute;left:50%;top:-5px;height:27px;border-left:1px solid #a5c0bb}
+.axis b{position:absolute;left:50%;background:#72908e;top:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%}
+.gain b,.loss b{width:33.3333%;background:var(--green);height:11px;transform:translateY(-50%);border-radius:0 2px 2px 0}
+.loss b{left:0;width:50%;background:var(--rust);border-radius:2px 0 0 2px}
+.loss td:last-child{font-weight:750;color:var(--rust)}
+.gain td:last-child{font-weight:750;color:var(--green)}
+#omit5:checked~.grid #row5,#omit6:checked~.grid #row6{background:#eef2f1;color:#4d6267;text-decoration:line-through}
+#omit5:checked~.grid #row5 b,#omit6:checked~.grid #row6 b{display:none}
+.result{display:none;background:#dff3ed;padding:24px;border-radius:12px}
+#all:checked~.grid .all,#omit5:checked~.grid .omit5,#omit6:checked~.grid .omit6{display:block}
+.eyebrow{color:#135f59}
+.num{font:normal 4.7rem/1.08 Georgia,serif;margin:10px 0 4px;white-space:nowrap}
+.num span{font-size:1.9rem}
+.meta{color:#285d57;font-size:.94rem;font-weight:600;border-bottom:1px solid #b0d2c9;margin-bottom:14px;padding-bottom:15px}
+.calculation{font-weight:670;font-variant-numeric:tabular-nums;font-size:.91rem;margin-top:18px}
+.lesson{margin:14px 0 29px;padding:15px 19px;border-left:4px solid #b96b28;background:#fff1df;color:#6f3815}
+.end{padding:23px 0 30px;border-top:1px solid var(--line)}
+code{font: .91em/1.55 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:15px;background:var(--ink);color:#ecfffb;white-space:pre-wrap;border-radius:7px;font-size:.99rem}
+footer{background:#e6efed;color:#35525b;font-size:.9rem;padding:20px 0}
+@media(max-width:780px){.start,.grid{grid-template-columns:minmax(0,1fr);gap:14px}.pair{padding:13px 0}.pair b{font-size:1.8rem}.result{grid-row:1;padding:18px}.num{font-size:3rem;margin:3px 0}.num span{font-size:1.45rem}.meta{padding-bottom:8px;margin-bottom:8px}.calculation{margin-top:8px}.start{margin:20px 0 25px}}
+@media(max-width:530px){main,header>div,footer>div{padding:0 15px}.mast{font-size:.67rem;letter-spacing:.075em}header{padding:15px 0 23px}header p{font-size:1rem}h1{font-size:2.18rem}.figure{padding:12px 9px}.choice+label{width:31.5%;vertical-align:middle;padding:7px 0;min-height:46px;margin:0;font-size:clamp(.75rem,3vw,.91rem);letter-spacing:-.02em}.choice+label span{display:none}.grid{gap:11px}td,th{padding:5px 2px}.result{padding:15px}.result p{font-size:.92rem}th:nth-child(3){width:37%}table{font-size:.86rem}.lesson{padding:12px}.pair small{font-size:.75rem}}
+@media print{body{background:white}header{background:white;color:var(--ink)}header p,.mast,.mast strong{color:var(--ink)}.grid{display:block}.result{display:block;padding:10px;margin-top:10px}.result,.figure,pre{break-inside:avoid}.num{font-size:2rem}.num span{font-size:1rem}.choice+label{display:none}.grid tr{color:var(--ink)!important;text-decoration:none!important}.grid .axis b{display:block!important}pre{color:var(--ink);background:white}}
+</style>
+</head>
+<body>
+<header><div>
+<div class="mast"><strong><span class="mark" aria-hidden="true"></span>Gene Dock / 3.7.1</strong><span>Fictional data · Five-minute walkthrough</span></div>
+<h1>What hides behind a one-point gap?</h1>
+<p>Two strategies ranked the same 160 fictional profiles across eight sites. Find the two sites that changed the outcome, then see how much each one mattered.</p>
+</div></header>
+<main>
+<section class="start">
+<div><div class="step">01 / Read the scores</div>
+<h2>Reference finishes one point ahead</h2>
+<p>Each pair contains one positive and one negative outcome from the same site. Ranking the positive case higher earns one point. A tie earns half. One person can appear in several pairs.</p>
+<details><summary>How did the strategies choose?</summary>
+<p>Gene Dock first sets aside a site. Reference chooses among four models using the other sites. Adaptive can also choose from nine network models. Each strategy then ranks the profiles at the site set aside. Repeat for all eight sites.</p>
+<p>Dividing points by pairs gives the within-site ranking score, also called AUROC. The difference below always subtracts Reference from Adaptive.</p></details></div>
+<div class="pair"><div>Adaptive<b>460</b><small>of 766 points</small></div><div>Reference<b>461</b><small>of 766 points</small></div></div>
+</section>
+<section>
+<div class="step">02 / Test the result</div>
+<h2>Does the lead change if one site drops out?</h2>
+<p>Try omitting site 5, then site 6. We recalculate the totals while keeping the predictions fixed.</p>
+<fieldset><legend>Include all sites or omit one site's results</legend>
+<input class="choice" type="radio" name="summary" id="all" checked><label for="all">All sites</label>
+<input class="choice" type="radio" name="summary" id="omit5"><label for="omit5">Omit site 5</label>
+<input class="choice" type="radio" name="summary" id="omit6"><label for="omit6">Omit site 6</label>
+<div class="grid" aria-live="polite" aria-atomic="false">
+<div class="figure"><table>
+<caption>Adaptive minus Reference</caption><thead><tr><th scope="col">Site</th><th scope="col">Pairs</th><th aria-hidden="true">Net change</th><th scope="col">Points</th></tr></thead><tbody>
+<tr id="row1" class="tie"><th scope="row">Site 1</th><td>100</td><td aria-hidden="true"><div class="axis"><b></b></div></td><td>0</td></tr>
+<tr id="row2" class="tie"><th scope="row">Site 2</th><td>96</td><td aria-hidden="true"><div class="axis"><b></b></div></td><td>0</td></tr>
+<tr id="row3" class="tie"><th scope="row">Site 3</th><td>99</td><td aria-hidden="true"><div class="axis"><b></b></div></td><td>0</td></tr>
+<tr id="row4" class="tie"><th scope="row">Site 4</th><td>99</td><td aria-hidden="true"><div class="axis"><b></b></div></td><td>0</td></tr>
+<tr id="row5" class="gain"><th scope="row">Site 5</th><td>84</td><td aria-hidden="true"><div class="axis"><b></b></div></td><td>+2</td></tr>
+<tr id="row6" class="loss"><th scope="row">Site 6</th><td>96</td><td aria-hidden="true"><div class="axis"><b></b></div></td><td>−3</td></tr>
+<tr id="row7" class="tie"><th scope="row">Site 7</th><td>96</td><td aria-hidden="true"><div class="axis"><b></b></div></td><td>0</td></tr>
+<tr id="row8" class="tie"><th scope="row">Site 8</th><td>96</td><td aria-hidden="true"><div class="axis"><b></b></div></td><td>0</td></tr>
+</tbody></table></div>
+<section class="result all" data-omit="0" data-pairs="766" data-difference="-1" aria-label="All sites included">
+<div class="eyebrow">All sites included</div>
+<div class="num">−1 <span>point</span></div>
+<p class="meta">766 pairs · 8 sites</p>
+<p>Adaptive gained two points at site 5 and lost three at site 6. The six other sites each contributed zero to the difference.</p>
+<p class="calculation">Δ AUROC &nbsp; −1 ÷ 766 ≈ −0.00131</p>
+</section>
+<section class="result omit5" data-omit="5" data-pairs="682" data-difference="-3" aria-label="Site 5 omitted">
+<div class="eyebrow">Site 5 omitted</div>
+<div class="num">−3 <span>points</span></div>
+<p class="meta">682 pairs · 7 sites</p>
+<p>Without the two-point gain at site 5, only the loss at site 6 remains. Reference now leads by three points.</p>
+<p class="calculation">Δ AUROC &nbsp; −3 ÷ 682 ≈ −0.00440</p>
+</section>
+<section class="result omit6" data-omit="6" data-pairs="670" data-difference="2" aria-label="Site 6 omitted">
+<div class="eyebrow">Site 6 omitted</div>
+<div class="num">+2 <span>points</span></div>
+<p class="meta">670 pairs · 7 sites</p>
+<p>The lead reverses. Without the three-point loss at site 6, Adaptive finishes two points ahead.</p>
+<p class="calculation">Δ AUROC &nbsp; +2 ÷ 670 ≈ +0.00299</p>
+</section>
+</div>
+</fieldset>
+<p class="lesson"><strong>Why keep all eight sites?</strong> The strategies chose the same model at six sites. The other two pulled in opposite directions. Dropping a site after seeing the scores could make either strategy look better. The full result remains a one-point loss for Adaptive.</p>
+</section>
+<section class="end">
+<div class="step">03 / Check the calculation</div>
+<h2>Reproduce the example on your machine</h2>
+<p>This page shows precomputed totals. To run the models, follow the installation steps in the project README. From the extracted project folder, use a new destination outside the project.</p>
+<pre><code>python -B -m genedock.shift demo OV ../demo-OV-shift
+python -B -m genedock verify-run ../demo-OV-shift</code></pre>
+<p>Open <code>../demo-OV-shift/index.html</code>. Look for 766 supported pairs. Check the two totals in <code>scores.csv</code> and the <code>net_adaptive_reference</code> column in <code>sites.csv</code>. Keep the full output folder private.</p>
+<details><summary>Compare with a published study</summary><p>In the extracted release, open <code>START.html</code> and choose <strong>Open V3.7 report</strong>. The ovarian audit compares record choices on real research data. Its results answer a different question from this fictional exercise.</p></details>
+</section>
+</main>
+<footer><div>Gene Dock 3.7.1 · Offline example · All project codes share this synthetic site example. OV is a template label. No conclusions about a cancer or an individual can be drawn here.</div></footer>
+</body></html>

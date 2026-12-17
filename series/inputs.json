@@ -1,0 +1,122 @@
+{
+  "TCGA-COAD.clinical.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-COAD.clinical.tsv.gz",
+    "bytes": 122407,
+    "sha256": "15a3124cc43b31772f0c2c9a576b1999a81c5a2a65aadfb1fad28e39dc1ce275"
+  },
+  "TCGA-COAD.clinical.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-COAD.clinical.tsv.json",
+    "bytes": 389,
+    "sha256": "d0c44aa44f1470ce940aa7e350b1acf04b6b498a51685d25a0e640b6107a04a4"
+  },
+  "TCGA-COAD.somaticmutation_wxs.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-COAD.somaticmutation_wxs.tsv.gz",
+    "bytes": 6519103,
+    "sha256": "0e20c3ac94a0c79eb4f36b4566f84f0d551aac8b700521dc27f8ddf2efbe4836"
+  },
+  "TCGA-COAD.somaticmutation_wxs.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-COAD.somaticmutation_wxs.tsv.json",
+    "bytes": 926,
+    "sha256": "94608583c4b561eb33ecd76e9c9022bf07832aa1e0984333389b376bb2560087"
+  },
+  "TCGA-LUAD.clinical.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-LUAD.clinical.tsv.gz",
+    "bytes": 149532,
+    "sha256": "3361a8054624f9126232974b020f388a38e56c7d0bc12e6b9e9fb9d5757845de"
+  },
+  "TCGA-LUAD.clinical.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-LUAD.clinical.tsv.json",
+    "bytes": 396,
+    "sha256": "0192b0dc63e51934973acebbd39231fe2f932285d3e43fb51f684f4b61c52b7c"
+  },
+  "TCGA-LUAD.somaticmutation_wxs.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-LUAD.somaticmutation_wxs.tsv.gz",
+    "bytes": 5126276,
+    "sha256": "9b6145505d4c853ea7ecf4165e3df9bc440e28ec4be4a82509696e049218eae1"
+  },
+  "TCGA-LUAD.somaticmutation_wxs.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-LUAD.somaticmutation_wxs.tsv.json",
+    "bytes": 933,
+    "sha256": "37c970816cc4585384c7c66def21f5cece38fda24fdedf26a7f966a958d6a684"
+  },
+  "TCGA-OV.clinical.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-OV.clinical.tsv.gz",
+    "bytes": 142226,
+    "sha256": "0461aa1a485feac40830744f7b21c80729ca7426ca927bd9cb488957c9814c7f"
+  },
+  "TCGA-OV.clinical.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-OV.clinical.tsv.json",
+    "bytes": 389,
+    "sha256": "6262ed5164bdfb9d6c6ab15dcdc67bc0d2e9f47e32ac65eacca63af774344fa4"
+  },
+  "TCGA-OV.somaticmutation_wxs.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-OV.somaticmutation_wxs.tsv.gz",
+    "bytes": 1120224,
+    "sha256": "a158d502ffa936a06d110d5c24655b27f63b9290a6dfeb88a3c016416e196bea"
+  },
+  "TCGA-OV.somaticmutation_wxs.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-OV.somaticmutation_wxs.tsv.json",
+    "bytes": 926,
+    "sha256": "fd6ec4f2c18ce414b1420cd691265489d305fe115f46c3ed7174041837755b42"
+  },
+  "TCGA-PAAD.clinical.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-PAAD.clinical.tsv.gz",
+    "bytes": 48367,
+    "sha256": "0426ef59ee4d60b91f3a9aa097e7621434a98fa087ce6c277475650aa76767d1"
+  },
+  "TCGA-PAAD.clinical.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-PAAD.clinical.tsv.json",
+    "bytes": 394,
+    "sha256": "1beb8a5e69f1667497e566312b431f6a6169b68d3747a5b9ff4a09285dcb766e"
+  },
+  "TCGA-PAAD.somaticmutation_wxs.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-PAAD.somaticmutation_wxs.tsv.gz",
+    "bytes": 671244,
+    "sha256": "729f5c25730a8091e5285855549ce34d6508c939ac96a45ed4b619b1a5cd51f6"
+  },
+  "TCGA-PAAD.somaticmutation_wxs.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-PAAD.somaticmutation_wxs.tsv.json",
+    "bytes": 931,
+    "sha256": "3564e31c95ae655d69e250f0bd95e35b8a72d870d8eb0386c5849117bc6fe2e6"
+  },
+  "TCGA-PRAD.clinical.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-PRAD.clinical.tsv.gz",
+    "bytes": 126321,
+    "sha256": "22b154f074f427378abb0478a642863885eb52c52fd9e0345c9cfdfe49671cb9"
+  },
+  "TCGA-PRAD.clinical.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-PRAD.clinical.tsv.json",
+    "bytes": 392,
+    "sha256": "5567e0489c44010bf6888171e1bda9f15b5c88b342308ffc211d2d3ffec2f922"
+  },
+  "TCGA-PRAD.somaticmutation_wxs.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-PRAD.somaticmutation_wxs.tsv.gz",
+    "bytes": 661467,
+    "sha256": "139ff81b0aafe8c999f7db1e844a378207ef7378b99182ba380aa1de6090e11d"
+  },
+  "TCGA-PRAD.somaticmutation_wxs.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-PRAD.somaticmutation_wxs.tsv.json",
+    "bytes": 929,
+    "sha256": "ad72574444947bd5b62f63ce16ec1f98c0d427f95fa8ff69f32bd68d8ce94f53"
+  },
+  "TCGA-READ.clinical.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-READ.clinical.tsv.gz",
+    "bytes": 44026,
+    "sha256": "d0e4b4cd84979811f5cc8d9db84ce2e72e7e117725d2dde363618590c38836d0"
+  },
+  "TCGA-READ.clinical.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-READ.clinical.tsv.json",
+    "bytes": 390,
+    "sha256": "13582f7e2f36033cf1cc823e2a3caca59fd3199e6f0919f88af745d315cdad27"
+  },
+  "TCGA-READ.somaticmutation_wxs.tsv.gz": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-READ.somaticmutation_wxs.tsv.gz",
+    "bytes": 1432604,
+    "sha256": "314bfb15dbc01091ab14ffaf04143163f31bd3adee8788b4c86f816f0ac2bdfe"
+  },
+  "TCGA-READ.somaticmutation_wxs.tsv.json": {
+    "url": "https://gdc.xenahubs.net/download/TCGA-READ.somaticmutation_wxs.tsv.json",
+    "bytes": 927,
+    "sha256": "420c512d938953e3f2373b378bac9e5b246275bfb84607807043582ff307ed50"
+  }
+}

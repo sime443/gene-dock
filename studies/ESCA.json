@@ -1,0 +1,7 @@
+{
+  "project": "ESCA",
+  "name": "Esophageal carcinoma",
+  "group": "Digestive",
+  "review": "Check the histology definition and require overlap of both outcome groups within collection sites.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-ESCA"
+}

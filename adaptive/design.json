@@ -1,0 +1,27 @@
+{
+  "version": "3.3",
+  "status": "Exploratory retrospective comparison. V3.1 and V3.2 results informed the design. No prospective registration.",
+  "studies": ["LUAD","COAD","PRAD","OV","PAAD","COAD_READ"],
+  "basis": "Unchanged common features and counts (anchor A). E = exact rare cosine. P = unpropagated pathway cosine. F = P with direct fallback. S and D = physical and dependency propagated cosine. G = (S+D)/2. Q = elementwise G squared. Penalty 10 throughout.",
+  "candidates": {
+    "anchor": "A",
+    "genes": "A + E",
+    "path": "A + P",
+    "direct": "A + (E+F)/2",
+    "quarter": "A + G/4",
+    "physical": "A + S",
+    "dependency": "A + D",
+    "graph": "A + G",
+    "hybrid": "A + (E+G)/2",
+    "gene_physical": "A + (E+S)/2",
+    "gene_dependency": "A + (E+D)/2",
+    "squared": "A + Q",
+    "gene_squared": "A + (E+Q)/2"
+  },
+  "reference_menu": ["anchor","genes","path","direct"],
+  "selection": "Leave one outer tissue source site out. Within training, hold out each remaining site, rebuild feature masks, scaling and fits. Require V3.1 support on all training splits plus three inner informative sites and ten distinct paired people per class. If support fails use anchor for both selectors. Otherwise require positive pair-weighted AND equal-site inner AUROC changes vs anchor. Maximise their arithmetic mean using candidate order to break ties. Always allow anchor. COAD to READ uses full COAD site-out predictions to choose once, with no READ labels or data in the choice.",
+  "primary": "Outer within-site pair-weighted AUROC of adaptive menu minus nested reference menu. Also report adaptive minus anchor and graph. Retain all comparisons and selection counts. Fixed-prediction only uncertainty for nested selection.",
+  "dilution": "Square the graph cosine elementwise to downweight weak positive similarities including any partial diagonal entries. Post hoc clarification after scoring: the naive square changes a diagonal of 0.5 to 0.25. Repeat fixed squared versus graph with the original diagonal restored as a sensitivity check outside both selectors. Compare full and gene-mixed variants. Measure effective training neighbours from squared L1 divided by squared L2 norm per held-out profile, including zeros as zero.",
+  "network_control": "Using deterministic streams (33, draw, layer), independently permute node labels within exact unweighted degree in each layer, holding gene and pathway records fixed. Do not move isolates. Retain topology within each layer, the weight multiset and every node degree. Recompute both walks and refit the fixed graph model. Use the same draw across projects. Compare the original graph with 19 controls, not with the best of the adaptive candidates. Descriptive reference distribution only.",
+  "interpretation": "No change to the V3.1 default, no pooled winner, no clinical use. Same cases and outcomes as in V3.2. Report external replication separately if feasible."
+}

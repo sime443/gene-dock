@@ -1,0 +1,7 @@
+{
+  "project": "COAD",
+  "name": "Colon adenocarcinoma",
+  "group": "Digestive",
+  "review": "Keep colon and rectal projects separate. Define missing status explicitly and check how counts relate to the endpoint.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-COAD"
+}

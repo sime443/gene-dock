@@ -1,0 +1,7 @@
+{
+  "project": "CESC",
+  "name": "Cervical squamous cell carcinoma and endocervical adenocarcinoma",
+  "group": "Gynecologic",
+  "review": "Document how the two histologies are handled. Check for a site that contributes just one histology.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-CESC"
+}

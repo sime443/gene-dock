@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "version": "3.7",
+  "mode": "synthetic",
+  "project": "PRAD",
+  "method": "adaptive",
+  "status": "supported",
+  "models": {
+    "anchor": 0.602,
+    "genes": 0.593,
+    "path": 0.564,
+    "direct": 0.577,
+    "quarter": 0.598,
+    "physical": 0.581,
+    "dependency": 0.59,
+    "graph": 0.569,
+    "hybrid": 0.582,
+    "gene_physical": 0.593,
+    "gene_dependency": 0.593,
+    "squared": 0.577,
+    "gene_squared": 0.582,
+    "reference": 0.602,
+    "adaptive": 0.601
+  },
+  "comparisons": {
+    "primary": {
+      "delta": -0.001,
+      "equal": -0.001,
+      "fixed_95": [
+        -0.012,
+        0.008
+      ]
+    },
+    "adaptive_base": {
+      "delta": -0.001,
+      "equal": -0.001,
+      "fixed_95": [
+        -0.012,
+        0.008
+      ]
+    },
+    "adaptive_graph": {
+      "delta": 0.031,
+      "equal": 0.032,
+      "fixed_95": [
+        -0.016,
+        0.087
+      ]
+    },
+    "reference_base": {
+      "delta": 0.0,
+      "equal": 0.0,
+      "fixed_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "graph_base": {
+      "delta": -0.033,
+      "equal": -0.032,
+      "fixed_95": [
+        -0.09,
+        0.019
+      ]
+    },
+    "physical_vs_dependency": {
+      "delta": -0.009,
+      "equal": -0.008,
+      "fixed_95": [
+        -0.044,
+        0.021
+      ]
+    },
+    "squared_effect": {
+      "delta": 0.008,
+      "equal": 0.008,
+      "fixed_95": [
+        -0.012,
+        0.029
+      ]
+    },
+    "squared_base": {
+      "delta": -0.025,
+      "equal": -0.024,
+      "fixed_95": [
+        -0.069,
+        0.016
+      ]
+    },
+    "hybrid_effect": {
+      "delta": 0.013,
+      "equal": 0.013,
+      "fixed_95": [
+        0.001,
+        0.026
+      ]
+    },
+    "hybrid_genes": {
+      "delta": -0.01,
+      "equal": -0.011,
+      "fixed_95": [
+        -0.042,
+        0.02
+      ]
+    },
+    "retain_physical": {
+      "delta": 0.012,
+      "equal": 0.011,
+      "fixed_95": [
+        -0.001,
+        0.026
+      ]
+    },
+    "retain_dependency": {
+      "delta": 0.003,
+      "equal": 0.003,
+      "fixed_95": [
+        -0.017,
+        0.022
+      ]
+    },
+    "retain_squared": {
+      "delta": 0.005,
+      "equal": 0.005,
+      "fixed_95": [
+        -0.011,
+        0.027
+      ]
+    },
+    "hybrid_squared_effect": {
+      "delta": 0.0,
+      "equal": 0.0,
+      "fixed_95": [
+        -0.017,
+        0.014
+      ]
+    },
+    "hybrid_squared_base": {
+      "delta": -0.02,
+      "equal": -0.02,
+      "fixed_95": [
+        -0.056,
+        0.01
+      ]
+    },
+    "adaptive_genes": {
+      "delta": 0.008,
+      "equal": 0.008,
+      "fixed_95": [
+        -0.012,
+        0.029
+      ]
+    },
+    "gene_physical_genes": {
+      "delta": 0.0,
+      "equal": 0.0,
+      "fixed_95": [
+        -0.009,
+        0.009
+      ]
+    },
+    "gene_physical_base": {
+      "delta": -0.009,
+      "equal": -0.009,
+      "fixed_95": [
+        -0.037,
+        0.013
+      ]
+    },
+    "graph_path": {
+      "delta": 0.005,
+      "equal": 0.005,
+      "fixed_95": [
+        -0.021,
+        0.034
+      ]
+    }
+  }
+}

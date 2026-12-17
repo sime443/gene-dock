@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xu2ziVAiSKjcdJP82KkIZdOoAVMPNrQosmEzYSkfqr8='; style-src 'sha256-cPPhpYxIpdCfnfZXMxij3iIJsb4y5BFdKFXs3S6qVFE='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>Gene Dock V3.7.1 | Start here</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#14333d;font:16px/1.52 system-ui,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 26px}
+header{background:#12313c;color:white;padding:24px 0 31px}
+.brand,.actions,.runhead{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{padding-bottom:16px;border-bottom:1px solid #416068}
+.brand,.kicker{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+.brand,.brand a{color:#a7eadb}.kicker{color:#00685e}
+h1,h2,h3,p,ul,ol{margin:0}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.2}
+h1{font-size:clamp(2rem,4.2vw,3.25rem);margin:20px 0 9px}
+h2{font-size:clamp(1.37rem,2.7vw,1.82rem)}
+h3{font-size:1.12rem}p{max-width:82ch}p+p{margin-top:9px}
+header p{color:#d7e8ea;font-size:1.06rem}
+a{color:#00675b;text-decoration-thickness:1px;text-underline-offset:3px;font-weight:650}
+a:hover{text-decoration-thickness:2px}
+:focus-visible,input:focus-visible+span{outline:3px solid #ca771e;outline-offset:3px}
+#report{margin:23px 0 26px;padding:21px 23px;border-left:4px solid #087968;background:#deefea;border-radius:4px 10px 10px 4px}
+#report h2{font-size:1.3rem;margin-bottom:5px}#report p{max-width:65ch;font-size:.94rem}
+#report ~ .actions .primary{background:#05695f;color:white;border-radius:7px;padding:12px 18px;text-decoration:none}
+#report ~ .actions .primary:hover{background:#004d48}
+#report a b{padding-left:11px}
+#builder{margin-top:28px;border-top:1px solid #d2e2de;padding-top:22px}
+#audit-title{font-size:1.32rem;margin-bottom:6px}
+#audit-title~p{max-width:68ch;font-size:.95rem}
+#builder>p{margin-top:7px;color:#425e67}
+.tools{display:grid;grid-template-columns:35% minmax(0,1fr);background:white;border:1px solid #cbdcd9;border-radius:12px;margin:17px 0 16px}
+.controls,.preview{min-width:0;padding:23px}
+.controls{border-right:1px solid #d9e6e3;background:#fafcfb;border-radius:12px 0 0 12px}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend,.heading{display:block;padding:0;font-size:.97rem;font-weight:700;margin:0 0 9px}
+.picker{display:flex;gap:7px}
+.picker label{position:relative;cursor:pointer;flex:1;min-width:0}
+.picker input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.picker span{display:flex;align-items:center;justify-content:center;text-align:center;border:1px solid #97b4af;background:white;padding:10px 5px;border-radius:7px;font-weight:650;color:#24454c;font-size:.91rem;height:100%}
+.picker input:checked+span{border:1px solid #00685f;background:#00685f;color:white}
+.picker input:hover+span{box-shadow:0 0 0 2px #99cbc4}
+#method .picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#method .picker span{padding:9px 3px;font-size:.87rem;min-height:44px;line-height:1.22}
+select{width:100%;max-width:100%;border:1px solid #97b4af;background:#fff;border-radius:7px;padding:10px 8px;font:inherit;color:#153840;text-overflow:ellipsis}
+.heading,#method{margin-top:21px}
+.hint,.small,footer{font-size:.89rem;color:#435e65}
+.hint{margin-top:8px}
+.context{margin:21px 0 0;padding-top:16px;border-top:1px solid #d1e1dc}
+.context strong{display:block;margin:3px 0 5px}
+.preview h3{font-size:1.37rem;margin:5px 0 12px}
+.preview p{font-size:.96rem}
+.output{margin-top:15px}
+.steps{padding-left:1.4rem}
+li{padding-left:4px}
+li+li{margin-top:19px}
+li::marker{color:#00695e;font-weight:700}
+li strong{font-size:1rem}
+li p{margin-top:4px}
+code{overflow-wrap:anywhere;font: .92em/1.55 ui-monospace,Consolas,monospace}
+.command{display:block;background:#14343f;color:#e7faf5;padding:12px 14px;border-radius:7px;font-size:.91rem;white-space:pre-wrap;user-select:all}
+.runhead{margin:12px 0 7px;gap:6px}
+.runhead strong{font-size:.8rem;color:#48636a}
+button{font:inherit;font-weight:650;font-size:.82rem;background:white;color:#00665b;border:1px solid #a7c1bc;border-radius:6px;cursor:pointer;padding:6px 10px}
+button:hover{background:#edf7f3}
+.note{margin-top:17px;padding:13px 15px;background:#f2f7f5;border-radius:6px}
+.note p{font-size:.89rem;color:#33545d}
+.private{background:#fdf1e7;color:#73351c}
+.private p{color:inherit}
+.small{margin-bottom:26px}
+#guides{border-top:1px solid #cededb;padding:21px 0 30px}
+#guides h2{font-size:1.25rem}
+nav{display:flex;gap:9px 23px;flex-wrap:wrap;margin:12px 0;font-size:.94rem}
+footer{background:#e2eeeb;padding:17px 0}
+[hidden]{display:none!important}
+@media(max-width:880px){
+.tools{grid-template-columns:minmax(0,1fr)}
+.controls{border-right:0;border-bottom:1px solid #d9e6e3;border-radius:12px 12px 0 0}
+.context{margin-top:12px;padding-top:12px}
+.heading,#method{margin-top:16px}
+}
+@media(min-width:670px) and (max-width:880px){
+#method .picker{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:560px){
+.wrap{padding:0 15px}.brand{font-size:.68rem;letter-spacing:.08em}
+header{padding:17px 0 23px}header p{font-size:.96rem}
+#report{padding:15px;margin:15px 0 20px}
+#report ~ .actions .primary{padding:10px 13px;font-size:.94rem}
+.controls,.preview{padding:16px 13px}
+.picker span{font-size:.87rem}
+.command{padding:10px;font-size:.86rem}
+.steps{padding-left:1.15rem}li{padding-left:1px}.note{padding:12px}
+}
+@media print{
+body{background:white;font-size:10pt}
+header{background:white;color:#14333d;padding:8px 0}
+.brand,header p,.brand a{color:#14333d}
+h1{font-size:24pt}
+button{display:none}
+.tools{display:block}.controls{border:0}
+li,.command,.note{break-inside:avoid}
+.command{color:#14333d;background:white;border:1px solid #97b4af}
+.picker input:checked+span{color:#14333d;background:white;border:3px solid #00685f}
+.picker input:not(:checked)+span{color:#536b71}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><span>Gene Dock / V3.7.1</span><a href="#guides">Methods &amp; setup</a></div>
+<h1>Start a research comparison</h1>
+<p>Gene Dock compares how well different models rank a recorded outcome from tumour gene changes. Use this guide to read the results, try a demo or prepare a local study.</p>
+</div></header>
+<main class="wrap">
+<section id="report" class="actions" aria-labelledby="read-title">
+<div><h2 id="read-title">New to Gene Dock?</h2>
+<p><a href="DEMO.html">Try the five-minute walkthrough →</a> Compare eight fictional sites and see how one site changes the result. No installation or study files needed.</p></div>
+</section>
+<section class="actions" aria-labelledby="audit-title">
+<div><h2 id="audit-title">Does the record choice matter?</h2>
+<p>Explore four runs on the same ovarian cases. See who reached scoring and compare results across eight studies. All reports work offline without Python.</p>
+<p><a href="shift/results/index.html">V3.6 site report</a> &nbsp;·&nbsp; <a href="robustness/results/index.html">V3.5 robustness report</a> &nbsp;·&nbsp; <a href="adaptive/results/index.html">V3.4 snapshot</a></p></div>
+<a class="primary" href="audit/results/index.html">Open V3.7 report <b aria-hidden="true">→</b></a>
+</section>
+<section id="builder" aria-labelledby="builder-title">
+<h2 id="builder-title">Build your commands</h2>
+<p>This page only prepares text. You run each command in a terminal from the extracted folder containing this file. The page never reads your data or runs Python.</p>
+<noscript><div class="note"><p>The example below shows the fixed LUAD demo. For other commands, open the <a href="docs/STUDIES.md">study guide</a>, <a href="docs/ROBUSTNESS.md">robustness guide</a> or <a href="docs/SHIFT.md">site differences guide</a>.</p></div></noscript>
+<div class="tools">
+<div class="controls">
+<fieldset disabled id="route"><legend>1. Choose a workflow</legend>
+<div class="picker">
+<label><input type="radio" name="route" value="demo" checked><span>Try a demo</span></label>
+<label><input type="radio" name="route" value="local"><span>Local study</span></label>
+</div></fieldset>
+<label for="project" class="heading">2. Choose a project</label>
+<select id="project" disabled aria-describedby="which">
+<option value="ACC" data-review="Check whether each training fold can contain a gene seen below the selected frequency threshold.">ACC · Adrenocortical carcinoma</option>
+<option value="BLCA" data-review="Define the eligible pathology group before assigning labels. Check whether sample source differs by group.">BLCA · Bladder urothelial carcinoma</option>
+<option value="BRCA" data-review="Use the separate frozen benchmark for the established ER comparison. A locally defined endpoint is a new study.">BRCA · Breast invasive carcinoma</option>
+<option value="CESC" data-review="Document how the two histologies are handled. Check for a site that contributes just one histology.">CESC · Cervical squamous cell carcinoma and endocervical adenocarcinoma</option>
+<option value="CHOL" data-review="Review anatomical site definitions and sample size before attempting rare-feature comparisons.">CHOL · Cholangiocarcinoma</option>
+<option value="COAD" data-review="Keep colon and rectal projects separate. Define missing status explicitly and check how counts relate to the endpoint.">COAD · Colon adenocarcinoma</option>
+<option value="DLBC" data-review="Specify the tissue source, pathology definition and time of specimen collection before selecting one record per person.">DLBC · Diffuse large B-cell lymphoma</option>
+<option value="ESCA" data-review="Check the histology definition and require overlap of both outcome groups within collection sites.">ESCA · Esophageal carcinoma</option>
+<option value="GBM" data-review="Separate initial and recurrent samples. Review classification editions before interpreting historical labels.">GBM · Glioblastoma multiforme</option>
+<option value="HNSC" data-review="Check anatomical subsite mix and whether both outcomes were assessed in the same way at each site.">HNSC · Head and neck squamous cell carcinoma</option>
+<option value="KICH" data-review="Keep renal histologies separate. Check rare-feature feasibility after each site is held out.">KICH · Kidney chromophobe</option>
+<option value="KIRC" data-review="Restrict to the intended renal histology and document how grading systems were harmonized.">KIRC · Kidney renal clear cell carcinoma</option>
+<option value="KIRP" data-review="Define any subtype exclusions in advance and check the distribution of missing labels across sites.">KIRP · Kidney renal papillary cell carcinoma</option>
+<option value="LAML" data-review="Define eligible blood or marrow specimens and collection time. Use one specimen per participant.">LAML · Acute myeloid leukemia</option>
+<option value="LGG" data-review="Record the classification system and avoid using a label derived directly from the same input gene calls.">LGG · Brain lower grade glioma</option>
+<option value="LIHC" data-review="Check histology, baseline collection time and how missing assessments were recorded at each site.">LIHC · Liver hepatocellular carcinoma</option>
+<option value="LUAD" data-review="Keep adenocarcinoma separate from squamous disease. Check whether both outcomes occur at the same collection sites." selected>LUAD · Lung adenocarcinoma</option>
+<option value="LUSC" data-review="Use a single histology and verify that a difference in specimen processing does not define the outcome.">LUSC · Lung squamous cell carcinoma</option>
+<option value="MESO" data-review="Check primary site, histology and rare-feature feasibility before committing to a comparison.">MESO · Mesothelioma</option>
+<option value="OV" data-review="Define eligible serous tumors and check specimen timing. Missing follow-up cannot be coded as a negative event.">OV · Ovarian serous cystadenocarcinoma</option>
+<option value="PAAD" data-review="Predefine the eligible pathology group and document differences in specimen type or collection time.">PAAD · Pancreatic adenocarcinoma</option>
+<option value="PCPG" data-review="Check how anatomical site relates to the endpoint. Keep the somatic call definition independent of inherited findings.">PCPG · Pheochromocytoma and paraganglioma</option>
+<option value="PRAD" data-review="Document the grading convention and fixed binary definition if using grade. Keep outcome measurement separate from sequencing.">PRAD · Prostate adenocarcinoma</option>
+<option value="READ" data-review="Separate from the colon project and predefine how treatment before sampling affects eligibility.">READ · Rectal adenocarcinoma</option>
+<option value="SARC" data-review="Review histology composition by site. A model may separate histologies instead of the intended endpoint.">SARC · Sarcoma</option>
+<option value="SKCM" data-review="Specify how primary and metastatic specimens are handled. Never split specimens from the same patient across folds.">SKCM · Skin cutaneous melanoma</option>
+<option value="STAD" data-review="Document sampling location and check whether the endpoint was derived from mutation counts.">STAD · Stomach adenocarcinoma</option>
+<option value="TGCT" data-review="Define how mixed histologies and missing classifications are handled before selecting the endpoint.">TGCT · Testicular germ cell tumors</option>
+<option value="THCA" data-review="Check the pathology group and rare-feature coverage separately before interpreting the comparison.">THCA · Thyroid carcinoma</option>
+<option value="THYM" data-review="Review histology definitions and ensure there are enough informative sites for a paired analysis.">THYM · Thymoma</option>
+<option value="UCEC" data-review="Check whether molecular categories already incorporate the input variants or their total counts.">UCEC · Uterine corpus endometrial carcinoma</option>
+<option value="UCS" data-review="Keep carcinosarcoma separate from the endometrial project. Check training coverage before fitting.">UCS · Uterine carcinosarcoma</option>
+<option value="UVM" data-review="Keep uveal and cutaneous melanoma separate. Check the number of usable sites and training profiles.">UVM · Uveal melanoma</option>
+</select>
+<p class="hint">Each profile is a starting point for a research question. No study data come with the profile.</p>
+<fieldset id="method" disabled aria-describedby="explain"><legend>3. Choose a comparison</legend>
+<div class="picker">
+<label><input type="radio" name="method" value="fixed" checked><span>Fixed</span></label>
+<label><input type="radio" name="method" value="adaptive"><span>Adaptive</span></label>
+<label><input type="radio" name="method" value="robustness"><span>Robustness</span></label>
+<label><input type="radio" name="method" value="shift"><span>Site differences</span></label>
+</div></fieldset>
+<p class="hint" id="explain">Four fixed models. Start here for a simpler comparison.</p>
+<div class="context">
+<span class="kicker">Study design check</span>
+<strong id="which">Lung adenocarcinoma</strong>
+<p class="hint" id="review">Keep adenocarcinoma separate from squamous disease. Check whether both outcomes occur at the same collection sites.</p>
+</div></div>
+<div class="preview">
+<p class="kicker" role="status" id="status">LUAD · Demo · Fixed</p>
+<div id="demo">
+<h3>Try the software with fictional data</h3>
+<p>Use CPython 3.12 with the <a href="README.md">dependencies installed</a>. This example supplies a synthetic cohort and graph. It requires no study downloads.</p>
+<div class="runhead"><strong>Demo command</strong><button type="button" data-select="cmd-demo" hidden>Select command</button></div>
+<code id="cmd-demo" class="command" tabindex="0">python -B -m genedock studies demo LUAD ../demo-LUAD</code>
+<p class="output">Open <code>index.html</code> in <code data-dir="demo">../demo-LUAD</code>. Choose a new output folder each time you run a demo.</p>
+<div class="note"><p><strong>How to interpret the demo</strong></p>
+<p>All projects use the same fictional profiles. The fixed demo groups them into five sites. The other three demos use eight. Avoid comparing scores across different groupings or drawing conclusions about any disease.</p><p><a href="example/adaptive/index.html">Preview the eight-site adaptive PRAD demo</a> without installing Python.</p></div>
+</div>
+<div id="local" hidden>
+<h3>Analyse a local cohort</h3>
+<p>Use CPython 3.12 with the <a href="README.md">dependencies installed</a> and a <a href="docs/GRAPH.md">verified graph</a>. Keep the input and output folders separate, outside the checkout.</p>
+<div id="reserved" class="note private" hidden><p><strong>Saving this cohort for independent prostate validation?</strong> Skip this local analysis. Follow the <a href="docs/VALIDATION.md">validation plan</a> to bind the chosen inputs to the locked protocol before scoring.</p></div>
+<div class="note"><p><strong>Already sealed your study?</strong> Start at step 3. Replace <code data-dir="inputs">../inputs-LUAD</code> with the path to your existing input folder. Use quotes around paths containing spaces.</p></div>
+<details class="note"><summary><strong>Check the setup before you start</strong></summary>
+<p>Find missing packages and check the configured graph locally. This command reads no study files. It gives a status report and never installs anything.</p>
+<div class="runhead"><strong>Check setup</strong><button type="button" data-select="cmd-setup" hidden>Select command</button></div>
+<code id="cmd-setup" class="command" tabindex="0">python -B -m genedock check-setup</code>
+<p>If you are converting annotated mutation files, follow the <a href="docs/MAF.md">import guide</a> in place of step 1. Preserve <code>import.json</code> in the sealed input folder.</p></details>
+<ol class="steps">
+<li><strong>Create a fresh input folder</strong>
+<div class="runhead"><strong>Initialise</strong><button type="button" data-select="cmd-init" hidden>Select command</button></div>
+<code id="cmd-init" class="command" tabindex="0"></code>
+<p>Follow the <a href="docs/STUDIES.md">study guide</a> to fill in <code>participants.csv</code>, <code>hits.csv</code> and the outcome, positive and negative definitions in <code>study.json</code>.</p></li>
+<li><strong>Seal the completed study once</strong>
+<p>Review the outcome and inputs first. Sealing records checksums. Use a fresh folder if you need to revise the study.</p>
+<div class="runhead"><strong>Seal</strong><button type="button" data-select="cmd-seal" hidden>Select command</button></div>
+<code id="cmd-seal" class="command" tabindex="0"></code></li>
+<li><strong>Check mapping and study support</strong>
+<p>Set the graph environment variables in this terminal as described in <a href="docs/GRAPH.md">graph setup</a>. Read the people and pair counts before fitting. If selection is unavailable, interpret only fixed comparisons.</p>
+<div class="runhead"><strong>Check with graph</strong><button type="button" data-select="cmd-check" hidden>Select command</button></div>
+<code id="cmd-check" class="command" tabindex="0"></code></li>
+<li><strong>Fit the models</strong>
+<p>Choose a new output folder for each run.</p>
+<div class="runhead"><strong>Run study</strong><button type="button" data-select="cmd-run" hidden>Select command</button></div>
+<code id="cmd-run" class="command" tabindex="0"></code></li>
+<li><strong>Verify the completed run</strong>
+<p>Check every output against the receipt and recheck the sealed inputs. Use the <a href="docs/RECEIPTS.md">receipt guide</a> to check the graph as well.</p>
+<div class="runhead"><strong>Check results</strong><button type="button" data-select="cmd-verify" hidden>Select command</button></div>
+<code id="cmd-verify" class="command" tabindex="0"></code></li>
+</ol>
+<div id="standard-output">
+<p class="output">Inside <code data-dir="run">../run-LUAD</code>, open <code>private/index.html</code> first. The rounded report is <code>share/index.html</code>. Review all aggregate outputs before sharing.</p>
+<div class="note private"><p><strong>Never share the private folder.</strong> Keep <code>private/receipt.json</code><span id="metrics" hidden> and <code>private/metrics.json</code></span> with your protected study records. Never publish the parent run folder or raw inputs.</p></div>
+</div>
+<div id="private-output" hidden>
+<p class="output">Inside <code data-dir="run"></code>, open <code>index.html</code>.</p>
+<div class="note private"><p><strong>Keep the entire output folder private.</strong> Site summaries may reveal small groups. Store the report and all other outputs with your protected study records. Never publish raw inputs.</p></div>
+</div>
+</div>
+</div></div>
+<p class="small">Select a command, then use your device’s copy control. Run one command at a time. Read any error before continuing.</p>
+</section>
+<section id="guides" aria-labelledby="guides-title">
+<h2 id="guides-title">Methods and setup</h2>
+<nav aria-label="Documentation">
+<a href="README.md">Installation</a><a href="docs/STUDIES.md">Local studies</a>
+<a href="docs/AUDIT.md">Record audit</a><a href="docs/SHIFT.md">Site differences</a>
+<a href="docs/ROBUSTNESS.md">Robustness</a><a href="docs/GRAPH.md">Reference graph</a><a href="docs/ADAPTIVE.md">Frozen comparisons</a>
+<a href="docs/VALIDATION.md">Validation plan</a>
+<a href="docs/architecture.svg">Architecture</a><a href="ROADMAP.md">Roadmap</a><a href="CONTRIBUTING.md">Contribute</a>
+</nav>
+<p class="hint">If your browser downloads a guide, open the Markdown file in a text editor. Keep the extracted folder together so these links work.</p>
+</section>
+</main>
+<footer><div class="wrap">Gene Dock V3.7.1 · Offline command guide · Research use only. No diagnostic or treatment use.</div></footer>
+<script>
+"use strict";
+(() => {
+  const byId = id => document.getElementById(id);
+  const project = byId("project");
+  function update() {
+    const selected = project.selectedOptions[0];
+    if (!selected || !/^[A-Z]{2,4}$/.test(selected.value)) return;
+    const code = selected.value;
+    const method = document.querySelector('input[name="method"]:checked').value;
+    const adaptive = method === "adaptive";
+    const robust = method === "robustness";
+    const shift = method === "shift";
+    const privateRun = robust || shift;
+    const local = document.querySelector('input[name="route"]:checked').value === "local";
+    const flag = adaptive ? " --adaptive" : "";
+    const prefix = "python -B -m genedock studies ";
+    const analysis = shift ? "python -B -m genedock.shift " : robust ? "python -B -m genedock.robustness " : prefix;
+    const label = document.querySelector('input[name="method"]:checked + span').textContent;
+    const suffix = shift ? "-shift" : robust ? "-robustness" : adaptive ? "-adaptive" : "";
+    const dirs = {inputs: "../inputs-" + code, run: "../run-" + code + suffix, demo: "../demo-" + code + suffix};
+    const commands = {
+      demo: analysis + "demo " + code + " " + dirs.demo + flag,
+      init: prefix + "init " + code + " " + dirs.inputs,
+      seal: prefix + "seal " + code + " " + dirs.inputs,
+      check: prefix + "check " + code + " " + dirs.inputs + " --with-graph --method " + method,
+      verify: "python -B -m genedock verify-run " + dirs.run + " --inputs " + dirs.inputs,
+      run: analysis + (privateRun ? "study " : "run ") + code + " " + dirs.inputs + " " + dirs.run + flag
+    };
+    for (const key of Object.keys(commands)) byId("cmd-" + key).textContent = commands[key];
+    for (const el of document.querySelectorAll("[data-dir]")) el.textContent = dirs[el.dataset.dir];
+    byId("explain").textContent = shift
+      ? "Compare sites by outcome labels, genes represented and unmapped gene names. These differences cannot establish cause. Local studies and demos omit age and clinical intake fields absent from their inputs. Read the private site flow to check exclusions."
+      : robust
+      ? "Experimental. Test whether gains persist when each training site’s scores are omitted in turn. Two fallback rules use the same 13 models. Neither guarantees better performance on a new site."
+      : adaptive
+      ? "13 fixed models and two selection rules. Model choice uses training sites only. This takes more computation."
+      : "Four fixed models. Start here for a simpler comparison.";
+    byId("which").textContent = selected.textContent.slice(code.length + 3);
+    byId("review").textContent = selected.dataset.review;
+    byId("local").hidden = !local;
+    byId("demo").hidden = local;
+    byId("metrics").hidden = !adaptive;
+    byId("reserved").hidden = code !== "PRAD";
+    byId("standard-output").hidden = privateRun;
+    byId("private-output").hidden = !privateRun;
+    byId("status").textContent = [code, local ? "Local study" : "Demo", label].join(" · ");
+  }
+  for (const id of ["route", "method", "project"]) {
+    const control = byId(id);
+    control.disabled = false;
+    control.addEventListener("change", update);
+  }
+  for (const button of document.querySelectorAll("[data-select]")) {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const range = document.createRange();
+      range.selectNodeContents(byId(button.dataset.select));
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    });
+  }
+  update();
+  window.addEventListener("pageshow", update);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "project": "THYM",
+  "name": "Thymoma",
+  "group": "Thoracic",
+  "review": "Review histology definitions and ensure there are enough informative sites for a paired analysis.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-THYM"
+}

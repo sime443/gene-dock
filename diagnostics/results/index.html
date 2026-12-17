@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Gene Dock 3.2 · Understanding the graph results</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#18353c;font:16px/1.52 system-ui,sans-serif}
+main,header div,footer div{max-width:1110px;margin:auto;padding:0 28px}
+header{background:#102f38;color:#fff;padding:26px 0 43px;border-bottom:5px solid #57c9b0}
+.brand{display:flex;align-items:center;justify-content:space-between;letter-spacing:.11em;text-transform:uppercase;font-size:.8rem;font-weight:700;color:#9fe5d6}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.038em;line-height:1.12}
+h1{font-size:clamp(2rem,5vw,3.4rem);margin:35px 0 16px;max-width:900px}header p{color:#ddecf0;max-width:825px;font-size:1.1rem}
+h2{font-size:clamp(1.45rem,3vw,1.95rem);margin:0 0 14px}h3{font-size:1.02rem;margin:20px 0 7px}
+p+p{margin-top:13px}p{max-width:92ch}section{margin:32px 0}small{display:block;font-size:.8rem;color:#48636c}
+.finding{border-left:4px solid #07786d;padding:4px 20px}.tag{font-weight:700;letter-spacing:.12em;color:#00675c;text-transform:uppercase;font-size:.76rem;margin:0 0 10px}
+.card,details{background:white;border:1px solid #d6e0de;border-radius:12px}
+.card{padding:24px 27px}details{margin-bottom:9px}summary{padding:17px;cursor:pointer;font-weight:650}
+details[open] summary{color:#00665b}.inside{padding:0 17px 18px}summary:hover{text-decoration:underline}
+.scroll{max-width:100%;overflow:auto;margin:16px 0}table{font-size:.88rem;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:11px 10px;border-bottom:1px solid #dce5e4;white-space:nowrap;text-align:right}
+th:first-child{text-align:left}thead{background:#eaf0ef}thead th{color:#39575e}
+tbody tr:hover{background:#f3f8f7}tbody tr:last-child{border-top:2px solid #a5bfbd}
+input{position:absolute;opacity:0}label{display:inline-block;color:#173c46;font-weight:650;font-size:.88rem;border:1px solid #a9c0bf;border-radius:20px;margin:16px 6px 0 0;cursor:pointer;padding:7px 12px}
+input:checked+label{background:#125d59;color:white;border-color:#125d59}input:focus-visible+label{outline:3px solid #e89933}
+.view{display:none}#c0:checked~.v0,#c1:checked~.v1,#c2:checked~.v2{display:block}
+.plot{display:grid;grid-template-columns:152px 1fr 180px;gap:24px;align-items:center;padding:9px 0;border-top:1px solid #e1e8e6;font-variant-numeric:tabular-nums}
+.plot strong{font-size:.95rem}.value,.labels>span:last-child{text-align:right}.value b{font-size:1.05rem}
+.ticks{display:flex;justify-content:space-between;font-size:.75rem;position:relative;height:20px}
+.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:nth-child(2){left:25%}.ticks span:nth-child(3){left:50%}.ticks span:nth-child(4){left:75%}.ticks span:nth-child(5){left:100%}
+.labels{color:#50666b;font-size:.8rem;border:0}.track{position:relative;background:linear-gradient(to right,#dce6e4 1px,transparent 1px) 0 0/25% 100%;height:44px;border-right:1px solid #dce6e4}
+.track:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #506c72}
+.track span,.track i{position:absolute;top:50%;background:#00796b}.track span{height:3px;transform:translateY(-50%)}
+.track i{height:13px;width:13px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px white}
+.transfer{border-top:2px solid #a5bfbd}.transfer .track span,.transfer .track i{background:#944417}
+.note{color:#405b64;font-size:.91rem}.hint{font-size:.9rem;margin:14px 0 0;color:#435f68}
+footer{background:#deebe8;font-size:.86rem;padding:26px 0;color:#36545a}
+@media(max-width:740px){
+main,header div,footer div{padding:0 14px}.card{padding:18px 13px}body{font-size:15px}
+.brand{font-size:.69rem}label{font-size:.79rem;padding:6px 9px;margin:10px 4px 0 0}
+.plot{grid-template-columns:1fr auto;gap:1px 4px;padding:10px 0}.track,.ticks{grid-column:1/-1;grid-row:2;margin:0 20px;height:30px}
+.value small{font-size:.76rem}.labels>span{display:none}.labels{padding:4px 0 0}.ticks{height:20px}
+.plot strong{font-size:.86rem}.inside{padding:0 12px 15px}summary{padding:13px}
+}
+@media print{body{background:white;color:black;font-size:10pt}header{background:white;color:black;padding:7px 0}header p,.brand{color:black}input,label{display:none}
+.view{display:block!important;break-inside:avoid}.scroll{overflow:visible}table{font-size:8pt}td,th{padding:5px}details{break-inside:avoid}
+details::details-content{content-visibility:visible}.track i,.track span{print-color-adjust:exact}}
+
+header{background:#102f38;padding:23px 0 34px}header h1{font-size:clamp(2rem,4.4vw,3.12rem);margin:23px 0 12px}
+header p{max-width:888px}main>section{margin:28px 0}
+.insight{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.insight div{padding:1px 16px;border-left:4px solid #007a6d}
+.insight div+div{border-color:#bc6c32}.insight h2{font-size:1.26rem;margin-bottom:8px}
+.insight p{font-size:.96rem}.insight b{font-variant-numeric:tabular-nums}
+.panel{display:none}.panel h3{font-size:1.11rem;margin:17px 0 3px}
+.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0 17px}
+.step{background:#eef4f2;border-radius:9px;display:flex;gap:3px;flex-direction:column;padding:12px 16px;font-variant-numeric:tabular-nums}
+.step strong{font-size:1.9rem;line-height:1.15;letter-spacing:-.025em}.step span{font-size:.9rem;font-weight:650}
+.pos{color:#006559}.neg{color:#9b4117}.step:first-child .pos{color:#4d656c}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.88rem;margin:18px 0 5px}
+.legend b,.numbers b{color:#007164}.legend strong,.numbers strong{color:#99461d}
+.numbers{display:grid;grid-template-columns:1fr 1fr;text-align:right;gap:8px}.numbers strong{font-size:inherit}
+.plot{grid-template-columns:143px 1fr 179px;padding:6px 0}
+.track{height:32px}.plot .track span{background:#91a6a4;height:2px}
+.plot .track b{width:10px;height:10px;position:absolute;top:50%;transform:translate(-50%,-50%) rotate(45deg);
+background:#b55220;box-shadow:0 0 0 1px white}
+.plot .track i{background:#00796b;width:12px;height:12px}
+.labels{font-size:.84rem}.plot .numbers strong{font-size:inherit}
+details p,.foot{font-size:.94rem}footer{margin-top:32px}summary{padding:14px 17px}
+@media(max-width:740px){
+.insight{grid-template-columns:1fr;gap:14px}.insight div{padding:1px 12px}
+.steps{gap:5px}.step{padding:10px 6px}.step span,.step small{font-size:.75rem}
+.step span:first-child{min-height:2.8em;line-height:1.22}.step strong{font-size:1.53rem}
+.plot{grid-template-columns:1fr auto}.plot .numbers{font-size:.85rem;gap:10px}
+.labels .numbers{display:none}.legend{gap:6px 15px}.track{height:26px}
+}
+@media print{.panel{display:block!important;break-inside:avoid}.track b{print-color-adjust:exact}.insight{break-inside:avoid}}
+#sPAAD:checked~.pPAAD,#sOV:checked~.pOV,#sLUAD:checked~.pLUAD,#sCOAD:checked~.pCOAD,#sPRAD:checked~.pPRAD,#sCOAD_READ:checked~.pCOAD_READ{display:block}</style></head><body>
+<header><div><div class="brand" style="padding:0"><b>Gene Dock &nbsp; / &nbsp; 3.2</b><b>TCGA · Research</b></div>
+<h1>Where does the graph lose ground?</h1>
+<p>We revisited 2,094 eligible cases from the same six projects. This time we separated
+the effect of grouping rare gene changes into pathways from the effect of spreading their
+signal across a network.</p></div></header>
+<main>
+<section class="insight"><div><h2>The largest losses start early</h2>
+<p>In the pancreatic group the model lost <b>21 points</b> when it added pathway similarity,
+then regained <b>one</b> after network propagation. In the ovarian group both steps lost points.</p></div>
+<div><h2>The new comparison is uncertain</h2>
+<p>Propagation improved four of six pair-weighted scores. Zero remained inside every
+available refit interval. The evidence does not justify a general change to the default model.</p></div></section>
+<section class="card">
+<div class="tag">01 &nbsp; / &nbsp; Explore a study</div>
+<h2>Follow the change in ranking points</h2>
+<p>The baseline uses common changes and hit counts. The second model adds rare pathway similarity.
+The third replaces it with similarity after network propagation. Each change is measured against
+the previous step.</p>
+<input name="study" type="radio" id="sPAAD" checked><label for="sPAAD">Pancreas</label><input name="study" type="radio" id="sOV" ><label for="sOV">Ovary</label><input name="study" type="radio" id="sLUAD" ><label for="sLUAD">Lung</label><input name="study" type="radio" id="sCOAD" ><label for="sCOAD">Colon</label><input name="study" type="radio" id="sPRAD" ><label for="sPRAD">Prostate</label><input name="study" type="radio" id="sCOAD_READ" ><label for="sCOAD_READ">Colon → rectum</label><article class="panel pPAAD"><h3>Pancreatic ductal subset · pathological N category</h3>
+      <p class="note">113 people · 320 possible points ·
+      12 informative sites</p>
+      <div class="steps"><div class="step"><span>Baseline</span><strong>178</strong>
+            <span class="pos">Reference</span><small>AUROC 0.5563</small></div><div class="step"><span>+ rare pathways</span><strong>157</strong>
+            <span class="neg">−21 points</span><small>AUROC 0.4906</small></div><div class="step"><span>+ propagation</span><strong>158</strong>
+            <span class="pos">+1 point</span><small>AUROC 0.4938</small></div></div>
+      <p>Pathways alone lost 21 points. Propagation recovered one. Giving sites equal weight changes that small recovery to a loss. Only 7 of 23 site deletions allowed the full analysis.</p>
+      <p class="note">Compared with pathways alone, propagation gained 10 and lost
+      9 ranking points. Insufficient support for a full refit interval.</p></article><article class="panel pOV"><h3>Serous ovarian cancers · FIGO stage</h3>
+      <p class="note">368 people · 2,308 possible points ·
+      13 informative sites</p>
+      <div class="steps"><div class="step"><span>Baseline</span><strong>1,281</strong>
+            <span class="pos">Reference</span><small>AUROC 0.5550</small></div><div class="step"><span>+ rare pathways</span><strong>1,184</strong>
+            <span class="neg">−97 points</span><small>AUROC 0.5130</small></div><div class="step"><span>+ propagation</span><strong>1,157</strong>
+            <span class="neg">−27 points</span><small>AUROC 0.5013</small></div></div>
+      <p>Pathways alone lost 97 points. Propagation lost another 27. The second step changes sign with equal site weighting. The full model still trails the baseline under both weightings.</p>
+      <p class="note">Compared with pathways alone, propagation gained 90 and lost
+      117 ranking points. Approximate 95% interval after refitting with each site removed <b>−0.0896 to +0.0662</b>.</p></article><article class="panel pLUAD"><h3>Lung adenocarcinoma · pathological N category</h3>
+      <p class="note">476 people · 3,379 possible points ·
+      26 informative sites</p>
+      <div class="steps"><div class="step"><span>Baseline</span><strong>1,744</strong>
+            <span class="pos">Reference</span><small>AUROC 0.5161</small></div><div class="step"><span>+ rare pathways</span><strong>1,739</strong>
+            <span class="neg">−5 points</span><small>AUROC 0.5146</small></div><div class="step"><span>+ propagation</span><strong>1,770</strong>
+            <span class="pos">+31 points</span><small>AUROC 0.5238</small></div></div>
+      <p>The network more than recovered the 5 points lost by using pathways alone. The physical layer scored higher alone than the combined network. The refit interval still includes zero.</p>
+      <p class="note">Compared with pathways alone, propagation gained 153 and lost
+      122 ranking points. Approximate 95% interval after refitting with each site removed <b>−0.0399 to +0.0583</b>.</p></article><article class="panel pCOAD"><h3>Colon adenocarcinoma · pathological N category</h3>
+      <p class="note">413 people · 6,606 possible points ·
+      16 informative sites</p>
+      <div class="steps"><div class="step"><span>Baseline</span><strong>3,855</strong>
+            <span class="pos">Reference</span><small>AUROC 0.5836</small></div><div class="step"><span>+ rare pathways</span><strong>3,908</strong>
+            <span class="pos">+53 points</span><small>AUROC 0.5916</small></div><div class="step"><span>+ propagation</span><strong>3,914</strong>
+            <span class="pos">+6 points</span><small>AUROC 0.5925</small></div></div>
+      <p>Pathway features account for 53 of the 59 extra points. Propagation contributed another 6. One collection site supplied nearly three quarters of the pairs.</p>
+      <p class="note">Compared with pathways alone, propagation gained 116 and lost
+      110 ranking points. Approximate 95% interval after refitting with each site removed <b>−0.0407 to +0.0425</b>.</p></article><article class="panel pPRAD"><h3>Prostate adenocarcinoma · Gleason pattern sum</h3>
+      <p class="note">419 people · 3,295 possible points ·
+      21 informative sites</p>
+      <div class="steps"><div class="step"><span>Baseline</span><strong>2,385</strong>
+            <span class="pos">Reference</span><small>AUROC 0.7238</small></div><div class="step"><span>+ rare pathways</span><strong>2,380</strong>
+            <span class="neg">−5 points</span><small>AUROC 0.7223</small></div><div class="step"><span>+ propagation</span><strong>2,388</strong>
+            <span class="pos">+8 points</span><small>AUROC 0.7247</small></div></div>
+      <p>The two layers moved in different directions. The physical layer added 38 points above baseline and the dependency layer lost 19. Combining them gained only 3.</p>
+      <p class="note">Compared with pathways alone, propagation gained 59 and lost
+      51 ranking points. Approximate 95% interval after refitting with each site removed <b>−0.0261 to +0.0309</b>.</p></article><article class="panel pCOAD_READ"><h3>Colon training, rectal testing · pathological N category</h3>
+      <p class="note">140 people · 1,206 possible points ·
+      9 informative sites</p>
+      <div class="steps"><div class="step"><span>Baseline</span><strong>742</strong>
+            <span class="pos">Reference</span><small>AUROC 0.6153</small></div><div class="step"><span>+ rare pathways</span><strong>712</strong>
+            <span class="neg">−30 points</span><small>AUROC 0.5904</small></div><div class="step"><span>+ propagation</span><strong>688</strong>
+            <span class="neg">−24 points</span><small>AUROC 0.5705</small></div></div>
+      <p>Both steps lost points on the rectal cases. The loss from propagation remains with equal site weights and when any one site is omitted from scoring. One site supplied 81.6% of the pairs.</p>
+      <p class="note">Compared with pathways alone, propagation gained 28 and lost
+      52 ranking points. This project was used for testing only. No target-site refits were run.</p></article>
+<p class="hint">One correctly ordered pair of people with opposite labels at the same site earns a point.
+Ties earn half. AUROC is the fraction of possible points earned. A person can contribute to many pairs.</p>
+</section>
+<section class="card"><div class="tag">02 &nbsp; / &nbsp; The network effect</div>
+<h2>Do large sites change the answer?</h2>
+<p>Each row shows the change in AUROC from pathways alone to the graph. Positive means better ranking.
+The line connects two ways of weighting the same predictions.</p>
+<div class="legend"><b>● &nbsp; Each pair counts equally</b>
+    <strong>◆ &nbsp; Each site counts equally</strong></div>
+    <div class="plot labels"><span>Study</span><div class="ticks">
+    <span>−0.08</span><span>−0.04</span><span>0</span><span>+0.04</span><span>+0.08</span>
+    </div><div class="numbers"><b>Per pair</b><strong>Per site</strong></div></div><div class="plot"><strong>Lung</strong>
+        <div class="track" aria-hidden="true">
+        <span style="left:53.4992%;width:2.2347%"></span>
+        <i style="left:55.7339%"></i><b style="left:53.4992%"></b></div>
+        <div class="numbers"><b>+0.0092</b><strong>+0.0056</strong></div></div><div class="plot"><strong>Colon</strong>
+        <div class="track" aria-hidden="true">
+        <span style="left:50.5677%;width:7.3620%"></span>
+        <i style="left:50.5677%"></i><b style="left:57.9297%"></b></div>
+        <div class="numbers"><b>+0.0009</b><strong>+0.0127</strong></div></div><div class="plot"><strong>Prostate</strong>
+        <div class="track" aria-hidden="true">
+        <span style="left:51.5174%;width:9.6122%"></span>
+        <i style="left:51.5174%"></i><b style="left:61.1296%"></b></div>
+        <div class="numbers"><b>+0.0024</b><strong>+0.0178</strong></div></div><div class="plot"><strong>Ovary</strong>
+        <div class="track" aria-hidden="true">
+        <span style="left:42.6885%;width:43.3945%"></span>
+        <i style="left:42.6885%"></i><b style="left:86.0830%"></b></div>
+        <div class="numbers"><b>−0.0117</b><strong>+0.0577</strong></div></div><div class="plot"><strong>Pancreas</strong>
+        <div class="track" aria-hidden="true">
+        <span style="left:6.0185%;width:45.9346%"></span>
+        <i style="left:51.9531%"></i><b style="left:6.0185%"></b></div>
+        <div class="numbers"><b>+0.0031</b><strong>−0.0704</strong></div></div><div class="plot transfer"><strong>Colon → rectum</strong>
+        <div class="track" aria-hidden="true">
+        <span style="left:37.5622%;width:1.6586%"></span>
+        <i style="left:37.5622%"></i><b style="left:39.2208%"></b></div>
+        <div class="numbers"><b>−0.0199</b><strong>−0.0172</strong></div></div>
+<p class="hint">The sign reverses in ovarian and pancreatic cancer. A small site with few pairs can have a large
+effect when every site has the same weight. The last row is a separate test on rectal cases with training
+on colon cases only. Its largest site supplied 81.6% of the pairs.</p></section>
+<section><div class="tag">03 &nbsp; / &nbsp; Evidence and controls</div>
+<h2>Test the competing explanations</h2>
+<p class="note">Open a question for the underlying numbers. Scroll across wider tables on smaller screens.</p>
+<div style="margin-top:16px"><details><summary>How uncertain are the changes?</summary><div class="inside"><p>Each row compares the graph with pathways alone. Refits remove a site, rebuild the features and fit the models again. The fixed 95% interval resamples sites 10,000 times with the original predictions. The omission range drops one site from scoring at a time.</p><div class="scroll" role="region" tabindex="0" aria-label="How uncertain are the changes?"><table aria-label="How uncertain are the changes?"><thead><tr><th scope="col">Study</th><th scope="col">Change</th><th scope="col">Refit 95%</th><th scope="col">Fixed 95%</th><th scope="col">Omission range</th><th scope="col">Largest site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>+0.0092</td><td>−0.0399 to +0.0583</td><td>−0.0182 to +0.0265</td><td>+0.0052 to +0.0158</td><td>43.0%</td></tr><tr><th scope="row">Colon</th><td>+0.0009</td><td>−0.0407 to +0.0425</td><td>−0.0049 to +0.0110</td><td>+0.0000 to +0.0040</td><td>73.3%</td></tr><tr><th scope="row">Prostate</th><td>+0.0024</td><td>−0.0261 to +0.0309</td><td>−0.0015 to +0.0099</td><td>+0.0016 to +0.0041</td><td>41.2%</td></tr><tr><th scope="row">Ovary</th><td>−0.0117</td><td>−0.0896 to +0.0662</td><td>−0.0182 to +0.0140</td><td>−0.0135 to −0.0031</td><td>57.8%</td></tr><tr><th scope="row">Pancreas</th><td>+0.0031</td><td>Incomplete</td><td>−0.0174 to +0.0316</td><td>−0.0034 to +0.0070</td><td>46.9%</td></tr><tr><th scope="row">Colon → rectum</th><td>−0.0199</td><td>Transfer only</td><td>−0.0485 to −0.0152</td><td>−0.0360 to −0.0175</td><td>81.6%</td></tr></tbody></table></div><p class="note">All four complete refit intervals include zero. The largest site column gives its share of the pairs. An interval conditional on fixed predictions leaves out training uncertainty.</p></div></details><details><summary>What changed between the direct and graph models?</summary><div class="inside"><p>Start with the direct model. First remove the fallback that uses exact genes when both pathway profiles are empty. Then replace the remaining exact-gene component with pathway similarity. Finally propagate through the network. These stepwise changes in ranking points add up to the graph minus direct difference.</p><div class="scroll" role="region" tabindex="0" aria-label="What changed between the direct and graph models?"><table aria-label="What changed between the direct and graph models?"><thead><tr><th scope="col">Study</th><th scope="col">Remove fallback</th><th scope="col">Replace exact genes</th><th scope="col">Propagate</th><th scope="col">Total</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>+1</td><td>−19</td><td>+31</td><td>+13</td></tr><tr><th scope="row">Colon</th><td>−2</td><td>+21</td><td>+6</td><td>+25</td></tr><tr><th scope="row">Prostate</th><td>+1</td><td>−26</td><td>+8</td><td>−17</td></tr><tr><th scope="row">Ovary</th><td>−1</td><td>−42</td><td>−27</td><td>−70</td></tr><tr><th scope="row">Pancreas</th><td>−1</td><td>−12</td><td>+1</td><td>−12</td></tr><tr><th scope="row">Colon → rectum</th><td>0</td><td>0</td><td>−24</td><td>−24</td></tr></tbody></table></div><p class="note">The order matters. The full tables also apply propagation before removing the exact-gene component.</p></div></details><details><summary>How did the separate network layers perform?</summary><div class="inside"><p>All entries are within-site AUROCs. Each model starts with the same baseline. Direct blends exact genes with pathways and a fallback. The hybrid mixes exact-gene similarity and the combined graph equally.</p><div class="scroll" role="region" tabindex="0" aria-label="How did the separate network layers perform?"><table aria-label="How did the separate network layers perform?"><thead><tr><th scope="col">Study</th><th scope="col">Baseline</th><th scope="col">Direct</th><th scope="col">Genes</th><th scope="col">Pathways</th><th scope="col">Physical</th><th scope="col">Dependency</th><th scope="col">Graph</th><th scope="col">Hybrid</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>0.5161</td><td>0.5200</td><td>0.5247</td><td>0.5146</td><td>0.5324</td><td>0.5146</td><td>0.5238</td><td>0.5229</td></tr><tr><th scope="row">Colon</th><td>0.5836</td><td>0.5887</td><td>0.5863</td><td>0.5916</td><td>0.5926</td><td>0.5940</td><td>0.5925</td><td>0.5890</td></tr><tr><th scope="row">Prostate</th><td>0.7238</td><td>0.7299</td><td>0.7317</td><td>0.7223</td><td>0.7354</td><td>0.7181</td><td>0.7247</td><td>0.7326</td></tr><tr><th scope="row">Ovary</th><td>0.5550</td><td>0.5316</td><td>0.5442</td><td>0.5130</td><td>0.5078</td><td>0.5004</td><td>0.5013</td><td>0.5251</td></tr><tr><th scope="row">Pancreas</th><td>0.5563</td><td>0.5312</td><td>0.5625</td><td>0.4906</td><td>0.5031</td><td>0.5000</td><td>0.4938</td><td>0.5344</td></tr><tr><th scope="row">Colon → rectum</th><td>0.6153</td><td>0.5904</td><td>0.6053</td><td>0.5904</td><td>0.5813</td><td>0.5779</td><td>0.5705</td><td>0.5804</td></tr></tbody></table></div><p class="note">In prostate cancer, physical interactions added 38 ranking points and the dependency network lost 19 versus baseline. The two kernels are combined before fitting, so their changes do not add up.</p></div></details><details><summary>Does reducing the network weight help?</summary><div class="inside"><p>These changes compare each model with the baseline. Only the added graph similarity is scaled before refitting. The baseline stays at full weight and the ridge penalty stays at 10.</p><div class="scroll" role="region" tabindex="0" aria-label="Does reducing the network weight help?"><table aria-label="Does reducing the network weight help?"><thead><tr><th scope="col">Study</th><th scope="col">Quarter weight</th><th scope="col">Half weight</th><th scope="col">Full weight</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>+0.0065</td><td>+0.0047</td><td>+0.0077</td></tr><tr><th scope="row">Colon</th><td>+0.0074</td><td>+0.0065</td><td>+0.0089</td></tr><tr><th scope="row">Prostate</th><td>+0.0070</td><td>+0.0039</td><td>+0.0009</td></tr><tr><th scope="row">Ovary</th><td>−0.0095</td><td>−0.0295</td><td>−0.0537</td></tr><tr><th scope="row">Pancreas</th><td>−0.0156</td><td>−0.0250</td><td>−0.0625</td></tr><tr><th scope="row">Colon → rectum</th><td>−0.0166</td><td>−0.0373</td><td>−0.0448</td></tr></tbody></table></div><p class="note">Quarter weight reduced the three largest losses, but all three remained below baseline. The same data informed the investigation, so these settings need a fresh test.</p></div></details><details><summary>Do similarities between different people help?</summary><div class="inside"><p>Each model is compared with a control retaining only the diagonal of its own added similarity matrix. The control keeps the change in self-similarity during fitting and eliminates added links between people.</p><div class="scroll" role="region" tabindex="0" aria-label="Do similarities between different people help?"><table aria-label="Do similarities between different people help?"><thead><tr><th scope="col">Study</th><th scope="col">Direct change</th><th scope="col">Pathway change</th><th scope="col">Graph change</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>+0.0030</td><td>−0.0018</td><td>+0.0071</td></tr><tr><th scope="row">Colon</th><td>+0.0054</td><td>+0.0082</td><td>+0.0089</td></tr><tr><th scope="row">Prostate</th><td>+0.0046</td><td>−0.0030</td><td>−0.0006</td></tr><tr><th scope="row">Ovary</th><td>−0.0217</td><td>−0.0403</td><td>−0.0520</td></tr><tr><th scope="row">Pancreas</th><td>−0.0219</td><td>−0.0625</td><td>−0.0594</td></tr><tr><th scope="row">Colon → rectum</th><td>−0.0240</td><td>−0.0257</td><td>−0.0431</td></tr></tbody></table></div><p class="note">In the ovarian, pancreatic and transfer analyses the graph continued to lose ground against this control.</p></div></details><details><summary>Did the loss enter during fitting or scoring?</summary><div class="inside"><p>First refit with the graph but score only the shared baseline terms. Then score the graph component with rare features seen in training. Finally restore previously unseen features and recompute similarity. Changes are in ranking points.</p><div class="scroll" role="region" tabindex="0" aria-label="Did the loss enter during fitting or scoring?"><table aria-label="Did the loss enter during fitting or scoring?"><thead><tr><th scope="col">Study</th><th scope="col">Refit alone</th><th scope="col">Add seen</th><th scope="col">Restore unseen</th><th scope="col">Total vs baseline</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>+7</td><td>+46</td><td>−27</td><td>+26</td></tr><tr><th scope="row">Colon</th><td>+5</td><td>+29</td><td>+25</td><td>+59</td></tr><tr><th scope="row">Prostate</th><td>+12</td><td>−5</td><td>−4</td><td>+3</td></tr><tr><th scope="row">Ovary</th><td>−1</td><td>−180</td><td>+57</td><td>−124</td></tr><tr><th scope="row">Pancreas</th><td>−3</td><td>−5</td><td>−12</td><td>−20</td></tr><tr><th scope="row">Colon → rectum</th><td>0</td><td>−56</td><td>+2</td><td>−54</td></tr></tbody></table></div><p class="note">Restoring unseen features also changes the cosine normalisation. This sequence describes changes to the calculation, not causes of disease.</p></div></details><details><summary>Were pathway matches missing?</summary><div class="inside"><p>Unseen is the average fraction of rare hits absent in training. Pathway coverage counts paired people with a nonempty native pathway profile. The final three columns show the average fraction of training profiles with similarity above one trillionth.</p><div class="scroll" role="region" tabindex="0" aria-label="Were pathway matches missing?"><table aria-label="Were pathway matches missing?"><thead><tr><th scope="col">Study</th><th scope="col">Unseen</th><th scope="col">Pathway coverage</th><th scope="col">Gene contact</th><th scope="col">Path contact</th><th scope="col">Graph contact</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>10.2%</td><td>99.8%</td><td>19.9%</td><td>80.7%</td><td>99.2%</td></tr><tr><th scope="row">Colon</th><td>10.4%</td><td>98.5%</td><td>10.4%</td><td>43.0%</td><td>96.7%</td></tr><tr><th scope="row">Prostate</th><td>34.5%</td><td>100.0%</td><td>4.3%</td><td>64.8%</td><td>99.8%</td></tr><tr><th scope="row">Ovary</th><td>29.9%</td><td>100.0%</td><td>14.3%</td><td>93.0%</td><td>99.4%</td></tr><tr><th scope="row">Pancreas</th><td>48.3%</td><td>100.0%</td><td>4.2%</td><td>48.8%</td><td>96.6%</td></tr><tr><th scope="row">Colon → rectum</th><td>4.9%</td><td>97.1%</td><td>7.8%</td><td>39.9%</td><td>96.5%</td></tr></tbody></table></div><p class="note">Even extremely weak similarities count here. Greater reach alone does not establish useful information.</p></div></details><details><summary>Could one heavily altered training case explain the losses?</summary><div class="inside"><p>For each split, remove the training profile with the most mapped hits only from the model fit. Keep feature definitions, scaling and evaluation pairs unchanged. Top share averages that profile’s share of training hits across paired people.</p><div class="scroll" role="region" tabindex="0" aria-label="Could one heavily altered training case explain the losses?"><table aria-label="Could one heavily altered training case explain the losses?"><thead><tr><th scope="col">Study</th><th scope="col">Top share</th><th scope="col">Graph vs baseline</th><th scope="col">After removal</th><th scope="col">Graph vs path</th><th scope="col">After removal</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>1.2%</td><td>+0.0077</td><td>+0.0030</td><td>+0.0092</td><td>+0.0074</td></tr><tr><th scope="row">Colon</th><td>4.3%</td><td>+0.0089</td><td>+0.0100</td><td>+0.0009</td><td>+0.0020</td></tr><tr><th scope="row">Prostate</th><td>28.4%</td><td>+0.0009</td><td>+0.0049</td><td>+0.0024</td><td>+0.0058</td></tr><tr><th scope="row">Ovary</th><td>2.9%</td><td>−0.0537</td><td>−0.0568</td><td>−0.0117</td><td>−0.0091</td></tr><tr><th scope="row">Pancreas</th><td>49.5%</td><td>−0.0625</td><td>−0.0781</td><td>+0.0031</td><td>−0.0063</td></tr><tr><th scope="row">Colon → rectum</th><td>3.5%</td><td>−0.0448</td><td>−0.0431</td><td>−0.0199</td><td>−0.0174</td></tr></tbody></table></div><p class="note">This additional exploratory check was prompted by the coverage review. It tests influence on fitted coefficients while holding the input transformations fixed.</p></div></details><details><summary>What happens if the extra score is reassigned?</summary><div class="inside"><p>Keep each person’s shared score and shuffle only the extra graph score among paired people from the same site and rare-hit count band. Observed and shuffled changes are relative to the refitted shared terms. Movable counts people eligible to exchange scores.</p><div class="scroll" role="region" tabindex="0" aria-label="What happens if the extra score is reassigned?"><table aria-label="What happens if the extra score is reassigned?"><thead><tr><th scope="col">Study</th><th scope="col">Movable</th><th scope="col">Mean moved</th><th scope="col">Observed</th><th scope="col">Shuffle median</th><th scope="col">Central 95%</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>455</td><td>381.5</td><td>+0.0056</td><td>−0.0065</td><td>−0.0506 to +0.0367</td></tr><tr><th scope="row">Colon</th><td>395</td><td>348.0</td><td>+0.0082</td><td>+0.0000</td><td>−0.0217 to +0.0229</td></tr><tr><th scope="row">Prostate</th><td>405</td><td>357.3</td><td>−0.0027</td><td>−0.0109</td><td>−0.0331 to +0.0109</td></tr><tr><th scope="row">Ovary</th><td>358</td><td>322.7</td><td>−0.0533</td><td>−0.0420</td><td>−0.1005 to +0.0148</td></tr><tr><th scope="row">Pancreas</th><td>104</td><td>80.0</td><td>−0.0531</td><td>+0.0031</td><td>−0.0688 to +0.0656</td></tr><tr><th scope="row">Colon → rectum</th><td>129</td><td>108.7</td><td>−0.0448</td><td>−0.0033</td><td>−0.0639 to +0.0622</td></tr></tbody></table></div><p class="note">All observed changes fell inside the middle 95% of 999 reassignments. The bands are coarse. This is a descriptive check, with no randomisation of the network itself.</p></div></details></div></section>
+<section class="finding"><h2>What the results support</h2>
+<p>Keep the baseline as the reference and compare any future network with the same pathway features
+before propagation. In lung and prostate cancer, test the physical network separately in independent data.
+For ovarian and pancreatic cancer, investigate the loss that is already present with unpropagated pathways.</p>
+<p class="note">These checks use the same outcomes that prompted the investigation. The scores describe model
+behaviour under the chosen representation, weighting and penalty. They cannot establish a biological cause,
+a treatment effect or performance in a new population.</p></section></main>
+<footer><div><b>Gene Dock 3.2 · Retrospective research only</b>
+<p>Data generated by the TCGA Research Network, distributed by UCSC Xena from GDC releases 40.0 and 41.0.
+Reference network from STRING, Reactome and DepMap. The source distribution contains the original benchmarks,
+data checksums, diagnostic design, methods, credits and aggregate tables. This report works offline.</p>
+</div></footer></body></html>

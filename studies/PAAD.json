@@ -1,0 +1,7 @@
+{
+  "project": "PAAD",
+  "name": "Pancreatic adenocarcinoma",
+  "group": "Digestive",
+  "review": "Predefine the eligible pathology group and document differences in specimen type or collection time.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-PAAD"
+}

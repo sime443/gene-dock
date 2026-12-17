@@ -1,0 +1,7 @@
+{
+  "project": "KIRP",
+  "name": "Kidney renal papillary cell carcinoma",
+  "group": "Urinary",
+  "review": "Define any subtype exclusions in advance and check the distribution of missing labels across sites.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-KIRP"
+}

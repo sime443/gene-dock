@@ -1,0 +1,7 @@
+{
+  "project": "THCA",
+  "name": "Thyroid carcinoma",
+  "group": "Endocrine",
+  "review": "Check the pathology group and rare-feature coverage separately before interpreting the comparison.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-THCA"
+}

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Gene Dock V3.7 | Record choice and ranking stability</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f37;--teal:#06675c;--line:#cedbd8;--mint:#a4ebd4;--coral:#aa4530}
+body{margin:0;color:var(--ink);background:#f2f6f4;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1130px;margin:auto;padding:0 30px}
+h1,h2,h3,p,fieldset,dl{margin:0}h1,h2,h3{line-height:1.16;letter-spacing:-.032em}
+p{max-width:85ch}p+p,li+li{margin-top:10px}
+header,footer{background:#102f39;color:white}header{padding:23px 0 44px}
+.brand,nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px 18px}
+.eyebrow,.brand,legend{font-size:.775rem;letter-spacing:.11em;text-transform:uppercase;font-weight:720;color:var(--teal)}
+header .eyebrow,.brand{color:var(--mint)}
+.brand{padding-bottom:18px;border-bottom:1px solid #3e5b63}
+.hero{display:grid;grid-template-columns:1.65fr 1fr;gap:42px;margin-top:37px;align-items:center}
+h1{font-size:clamp(2rem,4.6vw,3.13rem);margin:12px 0 17px;max-width:21ch}
+h1+p,.score p:not(.eyebrow){color:#e0ebe9}
+.score{border-radius:17px;background:#1a424b;padding:25px 28px;font-size:.94rem}
+.big{font-weight:690;letter-spacing:-.06em;font-size:clamp(2rem,4.3vw,3rem);line-height:1.12;margin:13px 0 9px}
+.big span{color:#9bdacb}.score b{font-size:1.12rem;color:white}.line{height:1px;background:#46676b;margin:15px 0}
+nav{background:white;border-bottom:1px solid var(--line)}
+nav .wrap{justify-content:flex-start;gap:0 29px}a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;padding:15px 0;font-weight:630;font-size:.92rem}
+a:hover{color:#0e4541}a:focus-visible,input:focus-visible+label,summary:focus-visible,.scroll:focus-visible{outline:3px solid #c67a27;outline-offset:3px}
+main>section{margin:26px 0 36px;scroll-margin-top:15px}
+h2{font-size:clamp(1.4rem,3.05vw,2rem);margin:6px 0 13px}
+fieldset,.two article,details,.note{background:white;border-radius:14px;border:1px solid var(--line)}
+fieldset{margin-top:33px;padding:16px 24px 24px;min-inline-size:0}
+legend{padding:0 8px;background:#f2f6f4;border-radius:4px}
+input{position:absolute;opacity:0;width:1px;height:1px}
+label{display:inline-block;border-radius:8px;padding:8px 18px;font-size:.97rem;margin:0 7px 6px 0;background:#edf2f1;font-weight:640;cursor:pointer}
+label:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+input:checked+label{background:var(--teal);color:white}
+.group{display:none;margin-top:19px}
+#all:checked~#view-all,#largest:checked~#view-largest,#others:checked~#view-others{display:block}
+h3{font-size:1.23rem;margin:0 0 8px}
+.group p,.note,article p,details{font-size:.94rem}
+.bar,.scale{display:grid;grid-template-columns:222px 1fr 94px 88px;align-items:center;text-align:right;gap:12px;font-size:.94rem}
+.bar{padding:11px 0;border-top:1px solid #e6edeb}
+.bar span:first-child,.scale span:first-child{text-align:left;font-weight:600}
+.scale{margin-top:21px;margin-bottom:6px;font-size:.8rem;color:#435e64}
+.scale div{display:flex;justify-content:space-between}
+.track{position:relative;background:#eff3f4;height:18px;border-radius:4px}
+.track:after{content:'';position:absolute;width:1px;background:#63777b;left:50%;height:26px;top:-4px}
+.track i{display:block;position:absolute;height:100%;min-width:1px;border-radius:3px}
+.loss{background:#c15c3c}.gain{background:var(--teal)}
+.annotation,.note{padding:15px 19px;margin:19px 0;background:#e6f3ee;max-width:none;border-radius:8px}
+.note{border-left:4px solid var(--teal)}
+details{padding:14px 21px;margin:15px 0}summary{color:var(--teal);font-weight:680;cursor:pointer}
+details p,ol{margin:12px 0 0}ol{padding-left:22px}code{overflow-wrap:anywhere}
+.scroll{overflow:auto;margin-top:17px}
+table{width:100%;border-spacing:0;font-size:.92rem;line-height:1.4}
+th,td{white-space:nowrap;padding:11px 13px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;position:sticky;left:0;background:#f4f8f6}
+thead th,thead th:first-child{font-size:.84rem;color:white;background:#21434c}
+tbody td{background:white}.scroll+p{margin-top:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0}.two article{padding:22px}
+.counts{padding:0}.counts li{display:flex;align-items:baseline;gap:9px;font-size:.95rem}
+.counts strong{display:block;min-width:39px;font-size:1.2rem;color:var(--teal)}
+.cards h3{margin-top:6px}.cards article{min-width:0}dl{margin:15px 0}
+dl div{display:flex;gap:3px 12px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #d9e6e1;padding:6px 0;font-size:.93rem}
+dd{margin:0;font-weight:650}dt{color:#345559}footer{padding:22px 0;font-size:.89rem}
+@media(max-width:840px){
+ .hero{grid-template-columns:1fr;gap:20px}.score{padding:19px 22px}.line{margin:9px 0}.big{margin:8px 0}
+ .two{grid-template-columns:1fr}.bar,.scale{grid-template-columns:174px 1fr 85px 74px;font-size:.84rem}
+ .scale{font-size:.77rem}.wrap{padding:0 19px}header{padding:18px 0 24px}.hero{margin-top:22px}
+}
+@media(max-width:640px){
+ .wrap{padding:0 14px}fieldset{padding:12px 13px 17px}.eyebrow,.brand,legend{font-size:.69rem}
+ h1{font-size:2rem}nav .wrap{gap:0 15px}a{font-size:.84rem;padding:6px 0}nav{padding:6px 0}
+ label{padding:8px 11px;font-size:.88rem;margin:0 3px 4px 0}.two article,details,.note,.annotation{padding:14px}
+ .bar{grid-template-columns:1fr auto auto;gap:7px;font-size:.82rem}.bar span:first-child{grid-column:1/4}
+ .bar .track{grid-column:1}.bar b{min-width:59px}.scale{display:none}
+ .group p{margin-bottom:13px}th,td{padding:9px 7px;font-size:.82rem}th:first-child{white-space:normal;min-width:92px;max-width:135px}
+ .scroll{border-right:1px solid #a4bbb6}dd{overflow-wrap:anywhere}
+}
+@media print{
+ body{font-size:10pt;background:white}header,footer,.score{background:white;color:#142f37;padding:0}
+ header .eyebrow,.brand,.score p:not(.eyebrow),.score b,h1+p{color:#142f37}.hero{display:block}
+ nav,fieldset input,fieldset label,.scale,.bar{display:none}.group{display:block;break-inside:avoid}
+ .wrap,fieldset{padding:0}.scroll{overflow:visible}th,td,thead th{padding:4px;font-size:8pt;white-space:normal}
+ th:first-child{position:static}thead th,thead th:first-child{background:#e8eeec;color:#102f39}
+ .two{display:block}article{break-inside:avoid;margin-top:12px}
+}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><b>GENE DOCK &nbsp; / &nbsp; V3.7</b><span>RESEARCH REPORT</span></div>
+<div class="hero"><div><p class="eyebrow">TCGA · Serous ovarian cancers</p>
+<h1>How much does the record choice matter?</h1>
+<p>For 55 people, the data contained two eligible tumour records. Using the other record
+and repeating model selection doubled Adaptive’s deficit against Reference on the same 2,308 pairs.</p></div>
+<div class="score"><p class="eyebrow">Adaptive minus Reference</p><div class="big">−73 <span>→</span> −146</div>
+<p>Ranking points · original to full reselection</p><div class="line"></div>
+<p>Change in AUROC<br><b>−0.03163 to −0.06326</b></p></div></div>
+</div></header>
+<nav aria-label="Report sections"><div class="wrap"><a href="#compare">Record comparison</a>
+<a href="#intake">Who contributed</a><a href="#context">Eight studies</a><a href="#limits">Interpretation</a></div></nav>
+<main class="wrap">
+<section id="compare"><p class="eyebrow">01 &nbsp; / &nbsp; Sensitivity analysis</p>
+<h2>What changed across the four runs?</h2>
+<p>A model earns one point when it ranks a recorded stage IV case above a stage I–III case from the same site. A tie earns half a point.
+AUROC is the share of possible points earned. A person can appear in multiple pairs.</p>
+<p>Adaptive can choose among 13 models. Reference chooses among four without network propagation.
+The fixed baseline uses common changes and hit counts. A negative difference favours Reference in this chart.</p>
+<fieldset><legend>Compare scoring sites</legend><input name="group" type="radio" id="all" value="all" checked><label for="all">All sites</label><input name="group" type="radio" id="largest" value="largest"><label for="largest">Largest site</label><input name="group" type="radio" id="others" value="others"><label for="others">Other sites</label>
+<section class="group" id="view-all" aria-label="All sites">
+<h3>All sites · 368 people · 2,308 pairs</h3>
+<p>816 pairs (35.4%) included at least one person
+with two records. The same pairs contributed to every row.</p>
+<div class="scale" aria-hidden="true"><span>Δ AUROC</span><div><span>−0.125</span><span>0</span><span>+0.125</span></div><span></span><span></span></div>
+<div class="bar"><span>Original records</span><div class="track" aria-hidden="true"><i class="loss" style="left:37.348%;width:12.652%"></i></div><strong>−0.03163</strong><b>−73 pts</b></div><div class="bar"><span>Change test records</span><div class="track" aria-hidden="true"><i class="loss" style="left:34.402%;width:15.598%"></i></div><strong>−0.03899</strong><b>−90 pts</b></div><div class="bar"><span>Change both, refit</span><div class="track" aria-hidden="true"><i class="loss" style="left:33.709%;width:16.291%"></i></div><strong>−0.04073</strong><b>−94 pts</b></div><div class="bar"><span>Change both, reselect</span><div class="track" aria-hidden="true"><i class="loss" style="left:24.697%;width:25.303%"></i></div><strong>−0.06326</strong><b>−146 pts</b></div>
+<p class="annotation">From the original to full reselection, Adaptive changed by <b>−33 points</b>
+and Reference by <b>+40 points</b>. The net difference went from
+<b>−73</b> to <b>−146</b>.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="AUROC and changes for All sites"><table aria-label="AUROC and changes for All sites"><thead><tr><th scope="col">Run</th><th scope="col">Adaptive</th><th scope="col">Reference</th><th scope="col">Baseline</th><th scope="col">Δ vs Reference</th><th scope="col">Δ vs baseline</th></tr></thead><tbody><tr><th scope="row">Original records</th><td>0.50953</td><td>0.54116</td><td>0.55503</td><td>−0.03163</td><td>−0.04549</td></tr><tr><th scope="row">Change test records</th><td>0.50217</td><td>0.54116</td><td>0.56196</td><td>−0.03899</td><td>−0.05979</td></tr><tr><th scope="row">Change both, refit</th><td>0.49913</td><td>0.53986</td><td>0.55849</td><td>−0.04073</td><td>−0.05936</td></tr><tr><th scope="row">Change both, reselect</th><td>0.49523</td><td>0.55849</td><td>0.55849</td><td>−0.06326</td><td>−0.06326</td></tr></tbody></table></div></section><section class="group" id="view-largest" aria-label="Largest site">
+<h3>Largest site · 81 people · 1,334 pairs</h3>
+<p>637 pairs (47.8%) included at least one person
+with two records. The same pairs contributed to every row.</p>
+<div class="scale" aria-hidden="true"><span>Δ AUROC</span><div><span>−0.125</span><span>0</span><span>+0.125</span></div><span></span><span></span></div>
+<div class="bar"><span>Original records</span><div class="track" aria-hidden="true"><i class="loss" style="left:26.012%;width:23.988%"></i></div><strong>−0.05997</strong><b>−80 pts</b></div><div class="bar"><span>Change test records</span><div class="track" aria-hidden="true"><i class="loss" style="left:20.315%;width:29.685%"></i></div><strong>−0.07421</strong><b>−99 pts</b></div><div class="bar"><span>Change both, refit</span><div class="track" aria-hidden="true"><i class="loss" style="left:21.214%;width:28.786%"></i></div><strong>−0.07196</strong><b>−96 pts</b></div><div class="bar"><span>Change both, reselect</span><div class="track" aria-hidden="true"><i class="loss" style="left:7.721%;width:42.279%"></i></div><strong>−0.10570</strong><b>−141 pts</b></div>
+<p class="annotation">From the original to full reselection, Adaptive changed by <b>−20 points</b>
+and Reference by <b>+41 points</b>. The net difference went from
+<b>−80</b> to <b>−141</b>.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="AUROC and changes for Largest site"><table aria-label="AUROC and changes for Largest site"><thead><tr><th scope="col">Run</th><th scope="col">Adaptive</th><th scope="col">Reference</th><th scope="col">Baseline</th><th scope="col">Δ vs Reference</th><th scope="col">Δ vs baseline</th></tr></thead><tbody><tr><th scope="row">Original records</th><td>0.53898</td><td>0.59895</td><td>0.61319</td><td>−0.05997</td><td>−0.07421</td></tr><tr><th scope="row">Change test records</th><td>0.52624</td><td>0.60045</td><td>0.62744</td><td>−0.07421</td><td>−0.10120</td></tr><tr><th scope="row">Change both, refit</th><td>0.52399</td><td>0.59595</td><td>0.62969</td><td>−0.07196</td><td>−0.10570</td></tr><tr><th scope="row">Change both, reselect</th><td>0.52399</td><td>0.62969</td><td>0.62969</td><td>−0.10570</td><td>−0.10570</td></tr></tbody></table></div></section><section class="group" id="view-others" aria-label="Other sites">
+<h3>Other sites · 287 people · 974 pairs</h3>
+<p>179 pairs (18.4%) included at least one person
+with two records. The same pairs contributed to every row.</p>
+<div class="scale" aria-hidden="true"><span>Δ AUROC</span><div><span>−0.125</span><span>0</span><span>+0.125</span></div><span></span><span></span></div>
+<div class="bar"><span>Original records</span><div class="track" aria-hidden="true"><i class="gain" style="left:50.000%;width:2.875%"></i></div><strong>+0.00719</strong><b>+7 pts</b></div><div class="bar"><span>Change test records</span><div class="track" aria-hidden="true"><i class="gain" style="left:50.000%;width:3.696%"></i></div><strong>+0.00924</strong><b>+9 pts</b></div><div class="bar"><span>Change both, refit</span><div class="track" aria-hidden="true"><i class="gain" style="left:50.000%;width:0.821%"></i></div><strong>+0.00205</strong><b>+2 pts</b></div><div class="bar"><span>Change both, reselect</span><div class="track" aria-hidden="true"><i class="loss" style="left:47.947%;width:2.053%"></i></div><strong>−0.00513</strong><b>−5 pts</b></div>
+<p class="annotation">From the original to full reselection, Adaptive changed by <b>−13 points</b>
+and Reference by <b>−1 points</b>. The net difference went from
+<b>+7</b> to <b>−5</b>.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="AUROC and changes for Other sites"><table aria-label="AUROC and changes for Other sites"><thead><tr><th scope="col">Run</th><th scope="col">Adaptive</th><th scope="col">Reference</th><th scope="col">Baseline</th><th scope="col">Δ vs Reference</th><th scope="col">Δ vs baseline</th></tr></thead><tbody><tr><th scope="row">Original records</th><td>0.46920</td><td>0.46201</td><td>0.47536</td><td>+0.00719</td><td>−0.00616</td></tr><tr><th scope="row">Change test records</th><td>0.46920</td><td>0.45996</td><td>0.47228</td><td>+0.00924</td><td>−0.00308</td></tr><tr><th scope="row">Change both, refit</th><td>0.46509</td><td>0.46304</td><td>0.46099</td><td>+0.00205</td><td>+0.00411</td></tr><tr><th scope="row">Change both, reselect</th><td>0.45585</td><td>0.46099</td><td>0.46099</td><td>−0.00513</td><td>−0.00513</td></tr></tbody></table></div></section></fieldset>
+<details open><summary>How to read the four runs</summary>
+<ol><li><b>Original records.</b> Use the first eligible barcode in text order, following the frozen benchmark.</li>
+<li><b>Change test records.</b> Switch to the other eligible record for held-out people only, keeping training data and chosen models fixed.</li>
+<li><b>Change both, refit.</b> Switch training and test records. Refit coefficients using each site’s original model choices.</li>
+<li><b>Change both, reselect.</b> Also repeat model selection on the training sites. Adaptive changed its choice
+at 5 sites and Reference at 5 of 13.</li></ol></details>
+<p class="note">This retrospective test measures sensitivity. The result does not show which sample is more representative or why sites differ. The original benchmark remains the primary record.</p>
+</section>
+<section id="intake"><p class="eyebrow">02 &nbsp; / &nbsp; Record matching</p>
+<h2>Who reached the comparison?</h2>
+<p>Of 583 people who passed the initial study filters, 5 lacked a classifiable outcome.
+A usable mutation record was available for 401 of the 578 remaining people.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Ovarian cohort by outcome and stage of inclusion"><table aria-label="Ovarian cohort by outcome and stage of inclusion"><thead><tr><th scope="col">Cohort stage</th><th scope="col">People</th><th scope="col">Stage IV</th><th scope="col">Stages I–III</th><th scope="col">Sites</th><th scope="col">Sites with both outcomes</th></tr></thead><tbody><tr><th scope="row">Classifiable outcome</th><td>578</td><td>88</td><td>490</td><td>20</td><td>14</td></tr><tr><th scope="row">Matched record</th><td>401</td><td>63</td><td>338</td><td>20</td><td>13</td></tr><tr><th scope="row">Mapped gene present</th><td>401</td><td>63</td><td>338</td><td>20</td><td>13</td></tr><tr><th scope="row">Common and rare hits</th><td>397</td><td>63</td><td>334</td><td>20</td><td>13</td></tr><tr><th scope="row">Contributed to scoring</th><td>368</td><td>62</td><td>306</td><td>13</td><td>13</td></tr></tbody></table></div>
+<p>All matched people had at least one mapped gene. A mixed profile has both common and rare hits under the training rules.
+Only people with an opposite-outcome partner at the same site contributed to scoring.</p>
+<div class="two"><article><h3>177 unmatched people</h3>
+<ul class="counts"><li><strong>164</strong>No participant match in either mutation identifier field</li><li><strong>12</strong>Matching sample with blank tumour barcode, gene and effect</li><li><strong>1</strong>Record for a different specimen type only</li></ul><p>These file states cannot establish whether a sample was sequenced or why a record is absent.</p></article>
+<article><h3>55 matched people with two records</h3>
+<p>Both records were eligible under the existing specimen rules. All 55 had different sets of mapped genes between aliquots, or sample portions.</p>
+<p><b>50 of 368 scored people</b> had two records. They contributed to 816 pairs. They form a separate group from the unmatched people.</p>
+<p>The alternative rule changed mixed-profile eligibility for 0 people.</p></article></div></section>
+<section id="context"><p class="eyebrow">03 &nbsp; / &nbsp; Frozen V3.5 and V3.6 results</p>
+<h2>What do the original studies support?</h2>
+<p>Each card compares Adaptive with Reference. The first outcome listed is the positive class. The difference and interval concern pair-weighted AUROC.
+Intervals resample sites with predictions held fixed. They exclude uncertainty from refitting, choosing models and choosing records.</p>
+<p class="note"><b>Ovarian example.</b> The rules picked different models at just three of 13 scoring sites.
+The rank correlation for the gap in unclassified outcome rates was −0.595.
+For the gap in missing mutation matches it was +0.104. Ten sites had to tie because they used the same model. Treat both correlations as exploratory.</p>
+<details><summary>When does a baseline result count as selection?</summary>
+<p>Selection is supported when the training sites contain enough information to compare models.
+A selector may then deliberately choose the baseline. If those checks fail, both rules fall back to the baseline.</p>
+<p>With partial fallback, the overall scores combine supported pairs and pairs that used fallback.
+If every pair required fallback, selector comparisons are unavailable. A zero difference in that situation would give no evidence of equal performance.</p></details>
+<div class="two cards"><article><div class="eyebrow">Within study</div><h3>Lung</h3><p>Lung adenocarcinoma · pathological N1–3 vs N0</p><dl><div><dt>People · pairs</dt><dd>476 · 3,379</dd></div><div><dt>Scoring sites</dt><dd>26</dd></div><div><dt>Pairs supporting selection</dt><dd>3,379 / 3,379</dd></div><div><dt>Adaptive / Reference</dt><dd>0.52205 / 0.52205</dd></div><div><dt>Fixed baseline</dt><dd>0.51613</dd></div><div><dt>Δ AUROC</dt><dd>0.00000</dd></div><div><dt>95% interval</dt><dd>0.00000 to 0.00000</dd></div></dl><p>The two rules chose different models at 0 of 26 scoring sites (0 pairs). Adaptive gained at 0, lost at 0 and tied at 0 of those sites.</p></article><article><div class="eyebrow">Within study</div><h3>Colon</h3><p>Colon adenocarcinoma · pathological N1–3 vs N0</p><dl><div><dt>People · pairs</dt><dd>413 · 6,606</dd></div><div><dt>Scoring sites</dt><dd>16</dd></div><div><dt>Pairs supporting selection</dt><dd>6,606 / 6,606</dd></div><div><dt>Adaptive / Reference</dt><dd>0.58144 / 0.58250</dd></div><div><dt>Fixed baseline</dt><dd>0.58356</dd></div><div><dt>Δ AUROC</dt><dd>−0.00106</dd></div><div><dt>95% interval</dt><dd>−0.01013 to +0.00028</dd></div></dl><p>The two rules chose different models at 10 of 16 scoring sites (480 pairs). Adaptive gained at 2, lost at 4 and tied at 4 of those sites.</p></article><article><div class="eyebrow">Within study</div><h3>Prostate</h3><p>Prostate adenocarcinoma · Gleason pattern sum 8–10 vs 4–7</p><dl><div><dt>People · pairs</dt><dd>419 · 3,295</dd></div><div><dt>Scoring sites</dt><dd>21</dd></div><div><dt>Pairs supporting selection</dt><dd>3,295 / 3,295</dd></div><div><dt>Adaptive / Reference</dt><dd>0.73263 / 0.72838</dd></div><div><dt>Fixed baseline</dt><dd>0.72382</dd></div><div><dt>Δ AUROC</dt><dd>+0.00425</dd></div><div><dt>95% interval</dt><dd>0.00000 to +0.01313</dd></div></dl><p>The two rules chose different models at 10 of 21 scoring sites (779 pairs). Adaptive gained at 2, lost at 0 and tied at 8 of those sites.</p></article><article><div class="eyebrow">Within study</div><h3>Ovary</h3><p>Serous ovarian cancers · FIGO stage IV vs I–III</p><dl><div><dt>People · pairs</dt><dd>368 · 2,308</dd></div><div><dt>Scoring sites</dt><dd>13</dd></div><div><dt>Pairs supporting selection</dt><dd>2,308 / 2,308</dd></div><div><dt>Adaptive / Reference</dt><dd>0.50953 / 0.54116</dd></div><div><dt>Fixed baseline</dt><dd>0.55503</dd></div><div><dt>Δ AUROC</dt><dd>−0.03163</dd></div><div><dt>95% interval</dt><dd>−0.05303 to +0.01946</dd></div></dl><p>The two rules chose different models at 3 of 13 scoring sites (1,754 pairs). Adaptive gained at 1, lost at 2 and tied at 0 of those sites.</p></article><article><div class="eyebrow">Selection unavailable</div><h3>Pancreas</h3><p>Pancreatic ductal subset · pathological N1–3 vs N0</p><dl><div><dt>People · pairs</dt><dd>113 · 320</dd></div><div><dt>Scoring sites</dt><dd>12</dd></div><div><dt>Pairs supporting selection</dt><dd>0 / 320</dd></div><div><dt>Adaptive / Reference</dt><dd>Unavailable</dd></div><div><dt>Fixed baseline</dt><dd>0.55625</dd></div><div><dt>Δ AUROC</dt><dd>—</dd></div><div><dt>95% interval</dt><dd>—</dd></div></dl><p>All pairs used the fixed baseline. Only the fixed models can be assessed.</p></article><article><div class="eyebrow">Transfer by site</div><h3>Colon → rectum</h3><p>Fit on colon cases, score rectal cases · pathological N1–3 vs N0</p><dl><div><dt>People · pairs</dt><dd>140 · 1,206</dd></div><div><dt>Scoring sites</dt><dd>9</dd></div><div><dt>Pairs supporting selection</dt><dd>1,206 / 1,206</dd></div><div><dt>Adaptive / Reference</dt><dd>0.58706 / 0.60531</dd></div><div><dt>Fixed baseline</dt><dd>0.61526</dd></div><div><dt>Δ AUROC</dt><dd>−0.01824</dd></div><div><dt>95% interval</dt><dd>−0.11538 to −0.00447</dd></div></dl><p>One decision per rule on the colon cohort applies across all rectal scoring sites.</p></article><article><div class="eyebrow">Pooled transfer</div><h3>CPTAC-3 lung</h3><p>CPTAC-3 lung · pathological N1–3 vs N0</p><dl><div><dt>People · pairs</dt><dd>217 · 10,842</dd></div><div><dt>Scoring sites</dt><dd>Unavailable</dd></div><div><dt>Pairs supporting selection</dt><dd>10,842 / 10,842</dd></div><div><dt>Adaptive / Reference</dt><dd>0.58393 / 0.58393</dd></div><div><dt>Fixed baseline</dt><dd>0.58393</dd></div><div><dt>Δ AUROC</dt><dd>0.00000</dd></div><div><dt>95% interval</dt><dd>Unavailable</dd></div></dl><p>One model choice per rule on the source cohort. The rules selected the same model. No comparable target site codes or site interval are available.</p></article><article><div class="eyebrow">Pooled transfer</div><h3>CPTAC-3 pancreas</h3><p>CPTAC-3 pancreas · pathological N1–3 vs N0</p><dl><div><dt>People · pairs</dt><dd>150 · 3,776</dd></div><div><dt>Scoring sites</dt><dd>Unavailable</dd></div><div><dt>Pairs supporting selection</dt><dd>3,776 / 3,776</dd></div><div><dt>Adaptive / Reference</dt><dd>0.54661 / 0.54661</dd></div><div><dt>Fixed baseline</dt><dd>0.53549</dd></div><div><dt>Δ AUROC</dt><dd>0.00000</dd></div><div><dt>95% interval</dt><dd>Unavailable</dd></div></dl><p>One model choice per rule on the source cohort. The rules selected the same model. No comparable target site codes or site interval are available.</p></article></div>
+</section>
+<section id="limits"><p class="eyebrow">04 &nbsp; / &nbsp; What to do next</p><h2>Keep the default fixed</h2>
+<p>Agree a specimen rule before scoring, preserve the import history and review losses by outcome.
+The record comparison reused earlier data. No independent prostate cohort was scored. The ordinary four-model workflow remains unchanged.</p>
+<details><summary>Checks available in the V3.7 source package</summary>
+<p><code>python -B -m genedock.audit verify</code> checks this report and the aggregate tables. It does not fit models.</p>
+<p><code>python -B -m genedock check-setup</code> lists local prerequisites. For an exploratory cohort use the method-specific study check before fitting.
+Keep generated receipts and site breakdowns private.</p></details>
+</section></main>
+<footer><div class="wrap">Gene Dock V3.7 &nbsp; · &nbsp; Retrospective research only. No individual prediction or treatment guidance.</div></footer>
+</body></html>

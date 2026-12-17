@@ -1,0 +1,6 @@
+{
+  "purpose": "Additional exploratory check prompted by high-burden profiles in V3.1 and an initial PAAD and PRAD coverage review. Separate from the main design.",
+  "arms": ["trim_anchor", "trim_path", "trim_graph"],
+  "intervention": "Remove one training row with the most mapped distinct gene hits in each split from the ridge solve. Resolve ties by the first sorted case. Freeze the original training-derived feature classification, count scaling, kernel elements, held-out people and evaluation pairs. Compare reduced fits with each other.",
+  "caveat": "Tests coefficient influence only. No case is excluded from evaluation. This does not measure the effect of rebuilding all features or justify a deletion rule."
+}

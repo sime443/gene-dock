@@ -1,0 +1,16 @@
+project,mode,selection_status,model,within_site_auroc
+PRAD,synthetic,supported,anchor,0.602
+PRAD,synthetic,supported,genes,0.593
+PRAD,synthetic,supported,path,0.564
+PRAD,synthetic,supported,direct,0.577
+PRAD,synthetic,supported,quarter,0.598
+PRAD,synthetic,supported,physical,0.581
+PRAD,synthetic,supported,dependency,0.59
+PRAD,synthetic,supported,graph,0.569
+PRAD,synthetic,supported,hybrid,0.582
+PRAD,synthetic,supported,gene_physical,0.593
+PRAD,synthetic,supported,gene_dependency,0.593
+PRAD,synthetic,supported,squared,0.577
+PRAD,synthetic,supported,gene_squared,0.582
+PRAD,synthetic,supported,reference,0.602
+PRAD,synthetic,supported,adaptive,0.601

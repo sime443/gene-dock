@@ -1,0 +1,7 @@
+{
+  "project": "LUAD",
+  "name": "Lung adenocarcinoma",
+  "group": "Lung",
+  "review": "Keep adenocarcinoma separate from squamous disease. Check whether both outcomes occur at the same collection sites.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-LUAD"
+}

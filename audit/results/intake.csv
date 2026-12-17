@@ -1,0 +1,2 @@
+study,allowed,known,matched,unmatched,absent_from_sample_and_barcode,blank_tag_gene_effect,other_specimen_type_only,dual_aliquot,changed_mapped_gene_set,median_jaccard_in_dual
+OV,583,578,401,177,164,12,1,55,55,0.7391304

@@ -1,0 +1,8 @@
+analysis,status,primary,allowed,known,eligible,positive,mapped,sites,smallest_training,people,paired_people,informative_sites,pairs,effective_sites,maximum_share,supported_deletions
+LUAD,estimated,583,516,504,492,166,492,33,403,489,476,26,3379,4.6315817,0.4297129,33
+COAD,estimated,461,456,456,426,179,426,25,280,423,413,16,6606,1.8192305,0.7326673,25
+READ,insufficient_training,170,168,165,149,71,149,13,82,,,,,,,
+PRAD,estimated,500,498,498,488,203,486,32,392,435,419,21,3295,4.1488005,0.4118361,32
+OV,estimated,596,583,578,401,63,401,20,319,397,368,13,2308,2.7307029,0.5779896,20
+PAAD,estimated,185,149,148,138,103,136,23,102,128,113,12,320,3.5667015,0.46875,7
+COAD_READ,transfer,170,168,165,149,71,149,13,426,146,140,9,1206,1.483976,0.8159204,

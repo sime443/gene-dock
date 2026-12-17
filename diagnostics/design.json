@@ -1,0 +1,35 @@
+{
+  "version": "3.2",
+  "purpose": "Post hoc diagnosis of V3.1 ranking losses. The V3.1 results were known before this design. No model selection or clinical recommendation.",
+  "inputs": "Same pinned V3.1 case definitions, graph, coding rules, cohorts, splits, eligible pairs and labels. Standalone READ stays unsupported. COAD to READ is a separate test with no shared cases or tissue source codes.",
+  "analyses": ["LUAD", "COAD", "PRAD", "OV", "PAAD", "COAD_READ"],
+  "fitting": "Common features and counts form the unchanged anchor A. All fits use ridge penalty 10 with free intercept. Rare means strictly below 1% in training. Similarities are cosines with empty projections contributing zero unless specified. All folds refit separately.",
+  "components": "E = exact rare genes. P = rare pathway projection without a graph. F = P with V3.1 fallback to E where both pathway vectors are empty. S and D = propagated rare pathways using physical and dependency networks, restart 0.30. G = (S + D)/2.",
+  "arms": {
+    "anchor": "A",
+    "direct": "A + (E + F)/2",
+    "diagonal": "A + diag((E + F)/2)",
+    "raw_blend": "A + (E + P)/2",
+    "genes": "A + E",
+    "path": "A + P",
+    "path_diag": "A + diag(P)",
+    "graph": "A + G",
+    "graph_diag": "A + diag(G)",
+    "physical": "A + S",
+    "dependency": "A + D",
+    "hybrid": "A + (E + G)/2",
+    "quarter": "A + G/4",
+    "half": "A + G/2",
+    "fit_only": "Fit A + G, retain the fitted intercept and A contribution alone for held-out scoring.",
+    "seen": "Fit A + G, remove training-unseen rare features only from the held-out G projection and recompute its cosine. Keep all counts fixed."
+  },
+  "primary": "Graph minus pathway-only within-site AUROC, using the identical mixed-profile pairs. This measures the net change from propagation with no exact-gene blend or fallback in either arm.",
+  "checks": [
+    "Split graph minus direct into raw_blend minus direct, path minus raw_blend, graph minus path. Also change propagation first through hybrid.",
+    "Check graph and path against their own diagonals. Compare single layers, graph weights, the refitted shared component and novel features at scoring.",
+    "Report rare-hit novelty, representation coverage and contact with training profiles for distinct paired people.",
+    "Shuffle only the held-out graph score contribution 999 times among paired people within site and rare-count bands 1-4, 5-9, 10-19, 20-49, 50+. Keep the shared part and fits fixed. Report movement, median and central 95% range as descriptive controls.",
+    "Report pair-weighted differences, equal-site differences, fixed-prediction deletion ranges and fixed-prediction bootstrap intervals from 10000 site resamples. For the primary comparison, use a delete-site refit jackknife if all original project-site deletions remain supported. No training refits for the transfer test."
+  ],
+  "decision": "Retain every arm. Do not adopt an alternative on these data. No pooled ranking across different outcomes. No biological or clinical causal claims."
+}

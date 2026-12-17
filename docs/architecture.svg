@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="526" viewBox="0 0 960 526" role="img" aria-labelledby="title description" font-family="Arial, Liberation Sans, sans-serif" fill="#12313c">
+  <title id="title">Two paths through Gene Dock</title>
+  <desc id="description">To run a local comparison, use fictional profiles and a toy graph or sealed study data and a verified graph. Check pair counts, train on other sites and score the held-out site. Repeat by site, then compare opposite outcomes within each site and review the results locally. Separately, rebuild the ovarian report from saved totals without fitting models.</desc>
+  <rect width="960" height="526" rx="15" fill="#f3f8f7"/>
+  <g font-size="16" font-weight="700" letter-spacing="1.7">
+    <text x="26" y="38" fill="#00685e">RUN A LOCAL COMPARISON</text>
+    <path d="M304 32H934" stroke="#b6d6d0" stroke-width="1.5"/>
+    <text x="26" y="394" fill="#8f4719">REBUILD THE OVARIAN REPORT</text>
+    <path d="M345 388H934" stroke="#e1c6b3" stroke-width="1.5"/>
+  </g>
+
+  <g stroke="#00685e" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280 122H300Q310 122 310 132V278Q310 288 300 288H280M310 205H337"/>
+    <path d="M329 198L337 205 329 212M620 122H675M667 115L675 122 667 129M807 186V220M800 212L807 220 814 212"/>
+  </g>
+  <g stroke="#afcfc9" stroke-width="1.5">
+    <rect x="26" y="58" width="254" height="128" rx="11" fill="#fff"/>
+    <rect x="26" y="224" width="254" height="128" rx="11" fill="#fff"/>
+    <rect x="680" y="58" width="254" height="128" rx="11" fill="#e0f3ec"/>
+    <rect x="680" y="224" width="254" height="128" rx="11" fill="#fff"/>
+  </g>
+  <g stroke="#00685e" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" fill="#fff">
+    <path d="M50 99L61 82 72 99Z"/>
+    <circle cx="50" cy="99" r="3.4"/><circle cx="61" cy="82" r="3.4"/><circle cx="72" cy="99" r="3.4"/>
+    <path d="M54 256V252A7 7 0 0 1 68 252V256"/>
+    <rect x="50" y="256" width="22" height="15" rx="3"/>
+    <path d="M61 262V265"/>
+  </g>
+  <g font-size="22" font-weight="700">
+    <text x="86" y="100">Fictional demo</text>
+    <text x="86" y="267">Private study</text>
+    <text x="701" y="100">Compare rankings</text>
+    <text x="701" y="267">Review locally</text>
+  </g>
+  <g font-size="19">
+    <text x="47" y="134">Generated profiles</text>
+    <text x="47" y="159">and a toy graph</text>
+    <text x="47" y="300">Sealed tables and a</text>
+    <text x="47" y="325">verified reference graph</text>
+    <text x="701" y="134">Pair opposite outcomes</text>
+    <text x="701" y="159">within each site.</text>
+    <text x="701" y="300">Read HTML and CSV.</text>
+    <text x="701" y="325">Keep results private.</text>
+  </g>
+  <text x="153" y="211" fill="#42616a" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="2">OR</text>
+
+  <rect x="342" y="58" width="278" height="294" rx="12" fill="#12313c"/>
+  <text x="366" y="100" fill="#fff" font-size="22" font-weight="700">Hold out one site</text>
+  <path d="M366 121H596M366 287H596" stroke="#41636a" stroke-width="1.5"/>
+  <g stroke="#9fe5d2" fill="none" stroke-width="2">
+    <path d="M377 164V192M377 213V241" stroke="#48837e"/>
+    <circle cx="377" cy="154" r="9"/>
+    <circle cx="377" cy="203" r="9"/>
+    <circle cx="377" cy="252" r="9"/>
+    <path d="M373 154L376 157 381 151M373 203L376 206 381 200M373 252L376 255 381 249"/>
+  </g>
+  <g fill="#fff" font-size="19">
+    <text x="399" y="161">Check pair counts</text>
+    <text x="399" y="210">Fit on other sites</text>
+    <text x="399" y="259">Score held-out site</text>
+  </g>
+  <path d="M382 313A9 9 0 1 0 385 323M382 306V314H374" fill="none" stroke="#9fe5d2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="399" y="326" fill="#a4ecd9" font-size="18" font-weight="700">Repeat for each site</text>
+
+  <rect x="26" y="414" width="908" height="86" rx="11" fill="#fff3e7" stroke="#e1c6b3" stroke-width="1.5"/>
+  <path d="M280 457H337M329 450L337 457 329 464M620 457H675M667 450L675 457 667 464" fill="none" stroke="#9c5120" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g text-anchor="middle" font-size="20" font-weight="700">
+    <text x="153" y="451">Saved totals</text>
+    <text x="481" y="451">Verify the arithmetic</text>
+    <text x="807" y="451">Rebuild HTML and CSV</text>
+  </g>
+  <g text-anchor="middle" fill="#77411d" font-size="18">
+    <text x="153" y="478">Included in the release</text>
+    <text x="481" y="478">No model fitting</text>
+    <text x="807" y="478">Same aggregate results</text>
+  </g>
+</svg>

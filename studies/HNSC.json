@@ -1,0 +1,7 @@
+{
+  "project": "HNSC",
+  "name": "Head and neck squamous cell carcinoma",
+  "group": "Head and neck",
+  "review": "Check anatomical subsite mix and whether both outcomes were assessed in the same way at each site.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-HNSC"
+}

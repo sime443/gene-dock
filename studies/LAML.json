@@ -1,0 +1,7 @@
+{
+  "project": "LAML",
+  "name": "Acute myeloid leukemia",
+  "group": "Blood and lymph",
+  "review": "Define eligible blood or marrow specimens and collection time. Use one specimen per participant.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-LAML"
+}

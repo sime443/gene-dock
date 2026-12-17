@@ -1,0 +1,2703 @@
+{
+  "LUAD": {
+    "pairs": 3379,
+    "people": 476,
+    "sites": 26,
+    "status": "supported",
+    "largest_pairs": 1452,
+    "supported_pairs": 3379,
+    "any_shared_pairs": 3379,
+    "profiles": {
+      "target": {
+        "allowed": 516,
+        "known": 504,
+        "eligible": 492,
+        "missing_outcome": 0.0232558,
+        "missing_calls": 0.0238095,
+        "age": 65.7084777,
+        "age_missing": 0.0630081,
+        "female": 0.5365854,
+        "positive": 0.3373984,
+        "median_hits": 157.0,
+        "unmapped": 0.0210153,
+        "mixed": 0.9939024
+      },
+      "source": null
+    },
+    "strata": {
+      "both": {
+        "pairs": 3379,
+        "points": {
+          "anchor": 1744.0,
+          "genes": 1773.0,
+          "path": 1739.0,
+          "direct": 1757.0,
+          "quarter": 1766.0,
+          "physical": 1799.0,
+          "dependency": 1739.0,
+          "graph": 1770.0,
+          "hybrid": 1767.0,
+          "gene_physical": 1769.0,
+          "gene_dependency": 1758.0,
+          "squared": 1766.0,
+          "gene_squared": 1776.0,
+          "reference": 1764.0,
+          "adaptive": 1764.0,
+          "guarded": 1748.0,
+          "restricted": 1764.0
+        }
+      },
+      "one": {
+        "pairs": 0,
+        "points": {
+          "anchor": 0.0,
+          "genes": 0.0,
+          "path": 0.0,
+          "direct": 0.0,
+          "quarter": 0.0,
+          "physical": 0.0,
+          "dependency": 0.0,
+          "graph": 0.0,
+          "hybrid": 0.0,
+          "gene_physical": 0.0,
+          "gene_dependency": 0.0,
+          "squared": 0.0,
+          "gene_squared": 0.0,
+          "reference": 0.0,
+          "adaptive": 0.0,
+          "guarded": 0.0,
+          "restricted": 0.0
+        }
+      },
+      "neither": {
+        "pairs": 0,
+        "points": {
+          "anchor": 0.0,
+          "genes": 0.0,
+          "path": 0.0,
+          "direct": 0.0,
+          "quarter": 0.0,
+          "physical": 0.0,
+          "dependency": 0.0,
+          "graph": 0.0,
+          "hybrid": 0.0,
+          "gene_physical": 0.0,
+          "gene_dependency": 0.0,
+          "squared": 0.0,
+          "gene_squared": 0.0,
+          "reference": 0.0,
+          "adaptive": 0.0,
+          "guarded": 0.0,
+          "restricted": 0.0
+        }
+      }
+    },
+    "contrasts": {
+      "adaptive_anchor": {
+        "delta": 0.0059189,
+        "equal": 0.0005967,
+        "largest": 0.0,
+        "rest": 0.0103788,
+        "low": 0.0047755,
+        "high": 0.0103788,
+        "composition": 0.0,
+        "within": -0.0103788
+      },
+      "adaptive_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "largest": 0.0,
+        "rest": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "composition": 0.0,
+        "within": 0.0
+      },
+      "genes_anchor": {
+        "delta": 0.0085824,
+        "equal": -0.0006422,
+        "largest": 0.0082645,
+        "rest": 0.008822,
+        "low": 0.0076409,
+        "high": 0.0095952,
+        "composition": 0.0,
+        "within": -0.0005575
+      },
+      "gene_physical_genes": {
+        "delta": -0.0011838,
+        "equal": -0.0383351,
+        "largest": 0.0075758,
+        "rest": -0.0077841,
+        "low": -0.0077841,
+        "high": 0.0028499,
+        "composition": 0.0,
+        "within": 0.0153599
+      }
+    },
+    "associations": {
+      "adaptive_anchor": {
+        "median_hits": {
+          "n": 26,
+          "rho": -0.3741655,
+          "low": -0.5564254,
+          "high": -0.3315886,
+          "omissions": 26
+        },
+        "unmapped": {
+          "n": 26,
+          "rho": -0.1897188,
+          "low": -0.3046114,
+          "high": -0.0892844,
+          "omissions": 26
+        },
+        "mixed": {
+          "n": 26,
+          "rho": 0.1612921,
+          "low": 0.0969783,
+          "high": 0.2916323,
+          "omissions": 26
+        },
+        "positive": {
+          "n": 26,
+          "rho": 0.1552918,
+          "low": 0.1012267,
+          "high": 0.2432181,
+          "omissions": 26
+        },
+        "missing_outcome": {
+          "n": 26,
+          "rho": -0.1104526,
+          "low": -0.1798345,
+          "high": -0.0157177,
+          "omissions": 26
+        },
+        "missing_calls": {
+          "n": 26,
+          "rho": 0.0142296,
+          "low": -0.0328381,
+          "high": 0.1279374,
+          "omissions": 26
+        },
+        "age": {
+          "n": 24,
+          "rho": -0.0198606,
+          "low": -0.151607,
+          "high": 0.0773505,
+          "omissions": 24
+        },
+        "age_missing": {
+          "n": 26,
+          "rho": 0.3305239,
+          "low": 0.3074394,
+          "high": 0.4033134,
+          "omissions": 26
+        },
+        "female": {
+          "n": 26,
+          "rho": 0.0349257,
+          "low": -0.0929916,
+          "high": 0.1194766,
+          "omissions": 26
+        }
+      },
+      "adaptive_reference": {
+        "median_hits": {
+          "n": 26,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "unmapped": {
+          "n": 26,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "mixed": {
+          "n": 26,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "positive": {
+          "n": 26,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_outcome": {
+          "n": 26,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 26,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "age": {
+          "n": 24,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "age_missing": {
+          "n": 26,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 26,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "genes_anchor": {
+        "median_hits": {
+          "n": 26,
+          "rho": -0.3401359,
+          "low": -0.5003593,
+          "high": -0.3050861,
+          "omissions": 26
+        },
+        "unmapped": {
+          "n": 26,
+          "rho": -0.1741733,
+          "low": -0.2823459,
+          "high": -0.092272,
+          "omissions": 26
+        },
+        "mixed": {
+          "n": 26,
+          "rho": 0.0891016,
+          "low": 0.0299565,
+          "high": 0.2000233,
+          "omissions": 26
+        },
+        "positive": {
+          "n": 26,
+          "rho": 0.3416996,
+          "low": 0.2579573,
+          "high": 0.426582,
+          "omissions": 26
+        },
+        "missing_outcome": {
+          "n": 26,
+          "rho": -0.1825141,
+          "low": -0.2464573,
+          "high": -0.1074703,
+          "omissions": 26
+        },
+        "missing_calls": {
+          "n": 26,
+          "rho": -0.0789872,
+          "low": -0.1250402,
+          "high": 0.0119365,
+          "omissions": 26
+        },
+        "age": {
+          "n": 24,
+          "rho": 0.1043446,
+          "low": 0.0005012,
+          "high": 0.1979656,
+          "omissions": 24
+        },
+        "age_missing": {
+          "n": 26,
+          "rho": 0.2169977,
+          "low": 0.1936869,
+          "high": 0.3170032,
+          "omissions": 26
+        },
+        "female": {
+          "n": 26,
+          "rho": -0.1110458,
+          "low": -0.2382019,
+          "high": -0.0441984,
+          "omissions": 26
+        }
+      },
+      "gene_physical_genes": {
+        "median_hits": {
+          "n": 26,
+          "rho": -0.3986645,
+          "low": -0.4721283,
+          "high": -0.3201143,
+          "omissions": 26
+        },
+        "unmapped": {
+          "n": 26,
+          "rho": 0.0095988,
+          "low": -0.0779878,
+          "high": 0.1294436,
+          "omissions": 26
+        },
+        "mixed": {
+          "n": 26,
+          "rho": -0.0985947,
+          "low": -0.2230078,
+          "high": -0.0330084,
+          "omissions": 26
+        },
+        "positive": {
+          "n": 26,
+          "rho": -0.0341583,
+          "low": -0.1166919,
+          "high": 0.0555293,
+          "omissions": 26
+        },
+        "missing_outcome": {
+          "n": 26,
+          "rho": -0.2451989,
+          "low": -0.386365,
+          "high": -0.1464967,
+          "omissions": 26
+        },
+        "missing_calls": {
+          "n": 26,
+          "rho": -0.2358653,
+          "low": -0.3556407,
+          "high": -0.1649465,
+          "omissions": 26
+        },
+        "age": {
+          "n": 24,
+          "rho": 0.2081104,
+          "low": 0.0988241,
+          "high": 0.3280554,
+          "omissions": 24
+        },
+        "age_missing": {
+          "n": 26,
+          "rho": 0.2725081,
+          "low": 0.2039704,
+          "high": 0.3160036,
+          "omissions": 26
+        },
+        "female": {
+          "n": 26,
+          "rho": 0.0750257,
+          "low": 0.0128664,
+          "high": 0.2155129,
+          "omissions": 26
+        }
+      }
+    }
+  },
+  "COAD": {
+    "pairs": 6606,
+    "people": 413,
+    "sites": 16,
+    "status": "supported",
+    "largest_pairs": 4840,
+    "supported_pairs": 6606,
+    "any_shared_pairs": 6496,
+    "profiles": {
+      "target": {
+        "allowed": 456,
+        "known": 456,
+        "eligible": 426,
+        "missing_outcome": 0.0,
+        "missing_calls": 0.0657895,
+        "age": 67.2403657,
+        "age_missing": 0.0046948,
+        "female": 0.4812207,
+        "positive": 0.4201878,
+        "median_hits": 92.5,
+        "unmapped": 0.0173293,
+        "mixed": 0.9929577
+      },
+      "source": null
+    },
+    "strata": {
+      "both": {
+        "pairs": 6441,
+        "points": {
+          "anchor": 3845.0,
+          "genes": 3863.0,
+          "path": 3890.0,
+          "direct": 3873.0,
+          "quarter": 3890.0,
+          "physical": 3900.0,
+          "dependency": 3905.0,
+          "graph": 3897.0,
+          "hybrid": 3876.0,
+          "gene_physical": 3895.0,
+          "gene_dependency": 3875.0,
+          "squared": 3859.0,
+          "gene_squared": 3867.0,
+          "reference": 3838.0,
+          "adaptive": 3831.0,
+          "guarded": 3828.0,
+          "restricted": 3833.0
+        }
+      },
+      "one": {
+        "pairs": 165,
+        "points": {
+          "anchor": 10.0,
+          "genes": 10.0,
+          "path": 18.0,
+          "direct": 16.0,
+          "quarter": 14.0,
+          "physical": 15.0,
+          "dependency": 19.0,
+          "graph": 17.0,
+          "hybrid": 15.0,
+          "gene_physical": 12.0,
+          "gene_dependency": 17.0,
+          "squared": 16.0,
+          "gene_squared": 13.0,
+          "reference": 10.0,
+          "adaptive": 10.0,
+          "guarded": 10.0,
+          "restricted": 10.0
+        }
+      },
+      "neither": {
+        "pairs": 0,
+        "points": {
+          "anchor": 0.0,
+          "genes": 0.0,
+          "path": 0.0,
+          "direct": 0.0,
+          "quarter": 0.0,
+          "physical": 0.0,
+          "dependency": 0.0,
+          "graph": 0.0,
+          "hybrid": 0.0,
+          "gene_physical": 0.0,
+          "gene_dependency": 0.0,
+          "squared": 0.0,
+          "gene_squared": 0.0,
+          "reference": 0.0,
+          "adaptive": 0.0,
+          "guarded": 0.0,
+          "restricted": 0.0
+        }
+      }
+    },
+    "contrasts": {
+      "adaptive_anchor": {
+        "delta": -0.0021193,
+        "equal": -0.0110026,
+        "largest": 0.0,
+        "rest": -0.0079275,
+        "low": -0.0079275,
+        "high": -0.0007745,
+        "composition": null,
+        "within": null
+      },
+      "adaptive_reference": {
+        "delta": -0.0010596,
+        "equal": 0.0031269,
+        "largest": 0.0,
+        "rest": -0.0039638,
+        "low": -0.0039638,
+        "high": -0.0004569,
+        "composition": null,
+        "within": null
+      },
+      "genes_anchor": {
+        "delta": 0.0027248,
+        "equal": 0.0026807,
+        "largest": 0.0012397,
+        "rest": 0.006795,
+        "low": 0.0017196,
+        "high": 0.006795,
+        "composition": null,
+        "within": null
+      },
+      "gene_physical_genes": {
+        "delta": 0.0051468,
+        "equal": 0.0090055,
+        "largest": 0.0076446,
+        "rest": -0.0016988,
+        "low": -0.0016988,
+        "high": 0.006136,
+        "composition": null,
+        "within": null
+      }
+    },
+    "associations": {
+      "adaptive_anchor": {
+        "median_hits": {
+          "n": 16,
+          "rho": 0.1297362,
+          "low": 0.0282038,
+          "high": 0.2943883,
+          "omissions": 16
+        },
+        "unmapped": {
+          "n": 16,
+          "rho": 0.1069536,
+          "low": -0.0161165,
+          "high": 0.2014557,
+          "omissions": 16
+        },
+        "mixed": {
+          "n": 16,
+          "rho": 0.0356512,
+          "low": -0.0926696,
+          "high": 0.1611646,
+          "omissions": 16
+        },
+        "positive": {
+          "n": 16,
+          "rho": 0.1847381,
+          "low": 0.0846114,
+          "high": 0.4190279,
+          "omissions": 16
+        },
+        "missing_outcome": {
+          "n": 16,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 16,
+          "rho": -0.0681115,
+          "low": -0.2722084,
+          "high": 0.0120982,
+          "omissions": 16
+        },
+        "age": {
+          "n": 16,
+          "rho": 0.2009432,
+          "low": 0.0322329,
+          "high": 0.3223292,
+          "omissions": 16
+        },
+        "age_missing": {
+          "n": 16,
+          "rho": -0.3016366,
+          "low": -0.477877,
+          "high": -0.1330797,
+          "omissions": 16
+        },
+        "female": {
+          "n": 16,
+          "rho": -0.1652919,
+          "low": -0.3384456,
+          "high": 0.0,
+          "omissions": 16
+        }
+      },
+      "adaptive_reference": {
+        "median_hits": {
+          "n": 16,
+          "rho": 0.0777892,
+          "low": -0.0276655,
+          "high": 0.2447335,
+          "omissions": 16
+        },
+        "unmapped": {
+          "n": 16,
+          "rho": -0.0135186,
+          "low": -0.1445827,
+          "high": 0.0935535,
+          "omissions": 16
+        },
+        "mixed": {
+          "n": 16,
+          "rho": 0.0152084,
+          "low": -0.1339516,
+          "high": 0.1382041,
+          "omissions": 16
+        },
+        "positive": {
+          "n": 16,
+          "rho": 0.2957195,
+          "low": 0.1722235,
+          "high": 0.4188646,
+          "omissions": 16
+        },
+        "missing_outcome": {
+          "n": 16,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 16,
+          "rho": -0.1293668,
+          "low": -0.2713349,
+          "high": -0.0414983,
+          "omissions": 16
+        },
+        "age": {
+          "n": 16,
+          "rho": 0.1960198,
+          "low": 0.0403981,
+          "high": 0.3763403,
+          "omissions": 16
+        },
+        "age_missing": {
+          "n": 16,
+          "rho": -0.4557433,
+          "low": -0.5020733,
+          "high": -0.3181535,
+          "omissions": 16
+        },
+        "female": {
+          "n": 16,
+          "rho": -0.1537741,
+          "low": -0.3083014,
+          "high": 0.0255146,
+          "omissions": 16
+        }
+      },
+      "genes_anchor": {
+        "median_hits": {
+          "n": 16,
+          "rho": -0.287286,
+          "low": -0.5030256,
+          "high": -0.1959351,
+          "omissions": 16
+        },
+        "unmapped": {
+          "n": 16,
+          "rho": -0.1473752,
+          "low": -0.2785816,
+          "high": -0.0602339,
+          "omissions": 16
+        },
+        "mixed": {
+          "n": 16,
+          "rho": 0.2057113,
+          "low": 0.0828216,
+          "high": 0.4555186,
+          "omissions": 16
+        },
+        "positive": {
+          "n": 16,
+          "rho": -0.1504455,
+          "low": -0.3199924,
+          "high": 0.0414108,
+          "omissions": 16
+        },
+        "missing_outcome": {
+          "n": 16,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 16,
+          "rho": 0.1259757,
+          "low": -0.0188399,
+          "high": 0.2863666,
+          "omissions": 16
+        },
+        "age": {
+          "n": 16,
+          "rho": -0.3039614,
+          "low": -0.3952847,
+          "high": -0.1543493,
+          "omissions": 16
+        },
+        "age_missing": {
+          "n": 16,
+          "rho": 0.2120078,
+          "low": 0.1641407,
+          "high": 0.4860697,
+          "omissions": 16
+        },
+        "female": {
+          "n": 16,
+          "rho": -0.2179925,
+          "low": -0.3990493,
+          "high": -0.0602339,
+          "omissions": 16
+        }
+      },
+      "gene_physical_genes": {
+        "median_hits": {
+          "n": 16,
+          "rho": 0.371769,
+          "low": 0.2684976,
+          "high": 0.485622,
+          "omissions": 16
+        },
+        "unmapped": {
+          "n": 16,
+          "rho": -0.1178104,
+          "low": -0.2576049,
+          "high": 0.0096844,
+          "omissions": 16
+        },
+        "mixed": {
+          "n": 16,
+          "rho": -0.5560651,
+          "low": -0.8096155,
+          "high": -0.4609772,
+          "omissions": 16
+        },
+        "positive": {
+          "n": 16,
+          "rho": -0.0659738,
+          "low": -0.1898142,
+          "high": 0.1510766,
+          "omissions": 16
+        },
+        "missing_outcome": {
+          "n": 16,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 16,
+          "rho": 0.124971,
+          "low": -0.0281099,
+          "high": 0.2801293,
+          "omissions": 16
+        },
+        "age": {
+          "n": 16,
+          "rho": 0.1680762,
+          "low": 0.0464851,
+          "high": 0.3893127,
+          "omissions": 16
+        },
+        "age_missing": {
+          "n": 16,
+          "rho": -0.2758793,
+          "low": -0.4798062,
+          "high": -0.2266149,
+          "omissions": 16
+        },
+        "female": {
+          "n": 16,
+          "rho": 0.3628561,
+          "low": 0.2653524,
+          "high": 0.5830006,
+          "omissions": 16
+        }
+      }
+    }
+  },
+  "PRAD": {
+    "pairs": 3295,
+    "people": 419,
+    "sites": 21,
+    "status": "supported",
+    "largest_pairs": 1357,
+    "supported_pairs": 3295,
+    "any_shared_pairs": 3294,
+    "profiles": {
+      "target": {
+        "allowed": 498,
+        "known": 498,
+        "eligible": 488,
+        "missing_outcome": 0.0,
+        "missing_calls": 0.0200803,
+        "age": 61.5954683,
+        "age_missing": 0.022541,
+        "female": 0.0,
+        "positive": 0.4159836,
+        "median_hits": 20.0,
+        "unmapped": 0.0186151,
+        "mixed": 0.8913934
+      },
+      "source": null
+    },
+    "strata": {
+      "both": {
+        "pairs": 2732,
+        "points": {
+          "anchor": 1958.0,
+          "genes": 1984.0,
+          "path": 1949.0,
+          "direct": 1973.0,
+          "quarter": 1980.0,
+          "physical": 1981.0,
+          "dependency": 1944.0,
+          "graph": 1956.0,
+          "hybrid": 1981.0,
+          "gene_physical": 1994.0,
+          "gene_dependency": 1967.0,
+          "squared": 1966.0,
+          "gene_squared": 1981.0,
+          "reference": 1973.0,
+          "adaptive": 1986.0,
+          "guarded": 1961.0,
+          "restricted": 1973.0
+        }
+      },
+      "one": {
+        "pairs": 551,
+        "points": {
+          "anchor": 416.0,
+          "genes": 417.0,
+          "path": 420.0,
+          "direct": 422.0,
+          "quarter": 417.0,
+          "physical": 431.0,
+          "dependency": 411.0,
+          "graph": 421.0,
+          "hybrid": 422.0,
+          "gene_physical": 424.0,
+          "gene_dependency": 417.0,
+          "squared": 419.0,
+          "gene_squared": 417.0,
+          "reference": 417.0,
+          "adaptive": 418.0,
+          "guarded": 415.0,
+          "restricted": 417.0
+        }
+      },
+      "neither": {
+        "pairs": 12,
+        "points": {
+          "anchor": 11.0,
+          "genes": 10.0,
+          "path": 11.0,
+          "direct": 10.0,
+          "quarter": 11.0,
+          "physical": 11.0,
+          "dependency": 11.0,
+          "graph": 11.0,
+          "hybrid": 11.0,
+          "gene_physical": 11.0,
+          "gene_dependency": 11.0,
+          "squared": 11.0,
+          "gene_squared": 11.0,
+          "reference": 10.0,
+          "adaptive": 10.0,
+          "guarded": 10.0,
+          "restricted": 10.0
+        }
+      }
+    },
+    "contrasts": {
+      "adaptive_anchor": {
+        "delta": 0.0088012,
+        "equal": 0.0098641,
+        "largest": 0.0058954,
+        "rest": 0.0108359,
+        "low": 0.0060999,
+        "high": 0.0108359,
+        "composition": -0.0005158,
+        "within": -0.0044247
+      },
+      "adaptive_reference": {
+        "delta": 0.0042489,
+        "equal": 0.0033022,
+        "largest": 0.0,
+        "rest": 0.0072239,
+        "low": 0.0003812,
+        "high": 0.0072239,
+        "composition": -1.57e-05,
+        "within": -0.0072082
+      },
+      "genes_anchor": {
+        "delta": 0.0078907,
+        "equal": 0.0115931,
+        "largest": 0.0058954,
+        "rest": 0.0092879,
+        "low": 0.0064516,
+        "high": 0.0092879,
+        "composition": -0.0005136,
+        "within": -0.002879
+      },
+      "gene_physical_genes": {
+        "delta": 0.0054628,
+        "equal": -0.0010988,
+        "largest": 0.0022108,
+        "rest": 0.0077399,
+        "low": 0.0040074,
+        "high": 0.0077399,
+        "composition": 0.0004668,
+        "within": -0.005996
+      }
+    },
+    "associations": {
+      "adaptive_anchor": {
+        "median_hits": {
+          "n": 21,
+          "rho": -0.4693007,
+          "low": -0.5416616,
+          "high": -0.4207084,
+          "omissions": 21
+        },
+        "unmapped": {
+          "n": 21,
+          "rho": -0.1723947,
+          "low": -0.2206466,
+          "high": -0.0758724,
+          "omissions": 21
+        },
+        "mixed": {
+          "n": 21,
+          "rho": 0.1902287,
+          "low": 0.0405829,
+          "high": 0.3546596,
+          "omissions": 21
+        },
+        "positive": {
+          "n": 21,
+          "rho": -0.1189702,
+          "low": -0.2207254,
+          "high": 0.0335376,
+          "omissions": 21
+        },
+        "missing_outcome": {
+          "n": 21,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 21,
+          "rho": 0.1026452,
+          "low": 0.0326797,
+          "high": 0.2242571,
+          "omissions": 21
+        },
+        "age": {
+          "n": 20,
+          "rho": -0.1535094,
+          "low": -0.359363,
+          "high": -0.0850563,
+          "omissions": 20
+        },
+        "age_missing": {
+          "n": 21,
+          "rho": 0.6130952,
+          "low": 0.5425104,
+          "high": 0.6812305,
+          "omissions": 21
+        },
+        "female": {
+          "n": 21,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "adaptive_reference": {
+        "median_hits": {
+          "n": 21,
+          "rho": -0.120831,
+          "low": -0.3011223,
+          "high": 0.1004896,
+          "omissions": 21
+        },
+        "unmapped": {
+          "n": 21,
+          "rho": 0.1172189,
+          "low": -0.0596786,
+          "high": 0.2188215,
+          "omissions": 21
+        },
+        "mixed": {
+          "n": 21,
+          "rho": -0.3694942,
+          "low": -0.4271814,
+          "high": -0.2188215,
+          "omissions": 21
+        },
+        "positive": {
+          "n": 21,
+          "rho": -0.0101996,
+          "low": -0.1393549,
+          "high": 0.1393549,
+          "omissions": 21
+        },
+        "missing_outcome": {
+          "n": 21,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 21,
+          "rho": 0.0828985,
+          "low": -0.0796614,
+          "high": 0.2189863,
+          "omissions": 21
+        },
+        "age": {
+          "n": 20,
+          "rho": 0.0101023,
+          "low": -0.1290994,
+          "high": 0.1290994,
+          "omissions": 20
+        },
+        "age_missing": {
+          "n": 21,
+          "rho": 0.1875391,
+          "low": -0.0398457,
+          "high": 0.3385608,
+          "omissions": 21
+        },
+        "female": {
+          "n": 21,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "genes_anchor": {
+        "median_hits": {
+          "n": 21,
+          "rho": -0.317009,
+          "low": -0.5221869,
+          "high": -0.2594304,
+          "omissions": 21
+        },
+        "unmapped": {
+          "n": 21,
+          "rho": -0.1711364,
+          "low": -0.2567836,
+          "high": -0.0905327,
+          "omissions": 21
+        },
+        "mixed": {
+          "n": 21,
+          "rho": 0.0729434,
+          "low": -0.0872406,
+          "high": 0.1892956,
+          "omissions": 21
+        },
+        "positive": {
+          "n": 21,
+          "rho": 0.1270321,
+          "low": 0.0312985,
+          "high": 0.3112202,
+          "omissions": 21
+        },
+        "missing_outcome": {
+          "n": 21,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 21,
+          "rho": 0.0365073,
+          "low": -0.0090635,
+          "high": 0.1293121,
+          "omissions": 21
+        },
+        "age": {
+          "n": 20,
+          "rho": -0.100409,
+          "low": -0.279267,
+          "high": -0.0156233,
+          "omissions": 20
+        },
+        "age_missing": {
+          "n": 21,
+          "rho": 0.537253,
+          "low": 0.457467,
+          "high": 0.6418603,
+          "omissions": 21
+        },
+        "female": {
+          "n": 21,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "gene_physical_genes": {
+        "median_hits": {
+          "n": 21,
+          "rho": -0.1577969,
+          "low": -0.2885332,
+          "high": -0.0282713,
+          "omissions": 21
+        },
+        "unmapped": {
+          "n": 21,
+          "rho": 0.0547076,
+          "low": -0.0592578,
+          "high": 0.1086392,
+          "omissions": 21
+        },
+        "mixed": {
+          "n": 21,
+          "rho": -0.3029957,
+          "low": -0.3901135,
+          "high": -0.2288008,
+          "omissions": 21
+        },
+        "positive": {
+          "n": 21,
+          "rho": 0.0729908,
+          "low": -0.0164729,
+          "high": 0.2190893,
+          "omissions": 21
+        },
+        "missing_outcome": {
+          "n": 21,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 21,
+          "rho": -0.0344011,
+          "low": -0.1029943,
+          "high": 0.1194734,
+          "omissions": 21
+        },
+        "age": {
+          "n": 20,
+          "rho": -0.3382153,
+          "low": -0.5435004,
+          "high": -0.2191075,
+          "omissions": 20
+        },
+        "age_missing": {
+          "n": 21,
+          "rho": 0.4494666,
+          "low": 0.4004417,
+          "high": 0.5258809,
+          "omissions": 21
+        },
+        "female": {
+          "n": 21,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      }
+    }
+  },
+  "OV": {
+    "pairs": 2308,
+    "people": 368,
+    "sites": 13,
+    "status": "supported",
+    "largest_pairs": 1334,
+    "supported_pairs": 2308,
+    "any_shared_pairs": 2308,
+    "profiles": {
+      "target": {
+        "allowed": 583,
+        "known": 578,
+        "eligible": 401,
+        "missing_outcome": 0.0085763,
+        "missing_calls": 0.3062284,
+        "age": 60.2801598,
+        "age_missing": 0.0249377,
+        "female": 1.0,
+        "positive": 0.1571072,
+        "median_hits": 54.0,
+        "unmapped": 0.0201911,
+        "mixed": 0.9900249
+      },
+      "source": null
+    },
+    "strata": {
+      "both": {
+        "pairs": 2298,
+        "points": {
+          "anchor": 1278.0,
+          "genes": 1254.0,
+          "path": 1180.0,
+          "direct": 1225.0,
+          "quarter": 1256.0,
+          "physical": 1168.0,
+          "dependency": 1151.0,
+          "graph": 1153.0,
+          "hybrid": 1209.0,
+          "gene_physical": 1208.0,
+          "gene_dependency": 1197.0,
+          "squared": 1259.0,
+          "gene_squared": 1255.0,
+          "reference": 1245.0,
+          "adaptive": 1173.0,
+          "guarded": 1179.0,
+          "restricted": 1245.0
+        }
+      },
+      "one": {
+        "pairs": 10,
+        "points": {
+          "anchor": 3.0,
+          "genes": 2.0,
+          "path": 4.0,
+          "direct": 2.0,
+          "quarter": 3.0,
+          "physical": 4.0,
+          "dependency": 4.0,
+          "graph": 4.0,
+          "hybrid": 3.0,
+          "gene_physical": 3.0,
+          "gene_dependency": 3.0,
+          "squared": 3.0,
+          "gene_squared": 2.0,
+          "reference": 4.0,
+          "adaptive": 3.0,
+          "guarded": 3.0,
+          "restricted": 4.0
+        }
+      },
+      "neither": {
+        "pairs": 0,
+        "points": {
+          "anchor": 0.0,
+          "genes": 0.0,
+          "path": 0.0,
+          "direct": 0.0,
+          "quarter": 0.0,
+          "physical": 0.0,
+          "dependency": 0.0,
+          "graph": 0.0,
+          "hybrid": 0.0,
+          "gene_physical": 0.0,
+          "gene_dependency": 0.0,
+          "squared": 0.0,
+          "gene_squared": 0.0,
+          "reference": 0.0,
+          "adaptive": 0.0,
+          "guarded": 0.0,
+          "restricted": 0.0
+        }
+      }
+    },
+    "contrasts": {
+      "adaptive_anchor": {
+        "delta": -0.0454939,
+        "equal": -0.0093606,
+        "largest": -0.0742129,
+        "rest": -0.0061602,
+        "low": -0.0525526,
+        "high": -0.0061602,
+        "composition": null,
+        "within": null
+      },
+      "adaptive_reference": {
+        "delta": -0.0316291,
+        "equal": -0.0046808,
+        "largest": -0.05997,
+        "rest": 0.0071869,
+        "low": -0.042042,
+        "high": 0.0071869,
+        "composition": null,
+        "within": null
+      },
+      "genes_anchor": {
+        "delta": -0.0108319,
+        "equal": 0.0158917,
+        "largest": -0.0142429,
+        "rest": -0.0061602,
+        "low": -0.0136488,
+        "high": -0.0061602,
+        "composition": null,
+        "within": null
+      },
+      "gene_physical_genes": {
+        "delta": -0.0194974,
+        "equal": -0.0341861,
+        "largest": -0.0382309,
+        "rest": 0.0061602,
+        "low": -0.0285285,
+        "high": 0.0061602,
+        "composition": null,
+        "within": null
+      }
+    },
+    "associations": {
+      "adaptive_anchor": {
+        "median_hits": {
+          "n": 13,
+          "rho": 0.4694504,
+          "low": 0.3446393,
+          "high": 0.6217568,
+          "omissions": 13
+        },
+        "unmapped": {
+          "n": 13,
+          "rho": 0.0371555,
+          "low": -0.2849051,
+          "high": 0.2849051,
+          "omissions": 13
+        },
+        "mixed": {
+          "n": 13,
+          "rho": 0.0111466,
+          "low": -0.4031675,
+          "high": 0.236525,
+          "omissions": 13
+        },
+        "positive": {
+          "n": 13,
+          "rho": 0.1634841,
+          "low": -0.0860091,
+          "high": 0.4139187,
+          "omissions": 13
+        },
+        "missing_outcome": {
+          "n": 13,
+          "rho": -0.4911273,
+          "low": -0.6436527,
+          "high": -0.3931043,
+          "omissions": 13
+        },
+        "missing_calls": {
+          "n": 13,
+          "rho": 0.4012791,
+          "low": 0.3332852,
+          "high": 0.541558,
+          "omissions": 13
+        },
+        "age": {
+          "n": 13,
+          "rho": 0.2563727,
+          "low": 0.1128869,
+          "high": 0.3763369,
+          "omissions": 13
+        },
+        "age_missing": {
+          "n": 13,
+          "rho": -0.4495812,
+          "low": -0.5966317,
+          "high": -0.3117829,
+          "omissions": 13
+        },
+        "female": {
+          "n": 13,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "adaptive_reference": {
+        "median_hits": {
+          "n": 13,
+          "rho": 0.2794348,
+          "low": 0.0592349,
+          "high": 0.5178684,
+          "omissions": 13
+        },
+        "unmapped": {
+          "n": 13,
+          "rho": -0.2080706,
+          "low": -0.5913124,
+          "high": 0.1182625,
+          "omissions": 13
+        },
+        "mixed": {
+          "n": 13,
+          "rho": 0.2080706,
+          "low": -0.1182625,
+          "high": 0.5321812,
+          "omissions": 13
+        },
+        "positive": {
+          "n": 13,
+          "rho": 0.1003198,
+          "low": -0.1773937,
+          "high": 0.3547874,
+          "omissions": 13
+        },
+        "missing_outcome": {
+          "n": 13,
+          "rho": -0.5953058,
+          "low": -0.6988229,
+          "high": -0.4415692,
+          "omissions": 13
+        },
+        "missing_calls": {
+          "n": 13,
+          "rho": 0.1040353,
+          "low": -0.0591312,
+          "high": 0.5106789,
+          "omissions": 13
+        },
+        "age": {
+          "n": 13,
+          "rho": 0.2749505,
+          "low": 0.1182625,
+          "high": 0.3547874,
+          "omissions": 13
+        },
+        "age_missing": {
+          "n": 13,
+          "rho": -0.1188975,
+          "low": -0.4031675,
+          "high": 0.1773937,
+          "omissions": 13
+        },
+        "female": {
+          "n": 13,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "genes_anchor": {
+        "median_hits": {
+          "n": 13,
+          "rho": 0.2964869,
+          "low": 0.1995479,
+          "high": 0.5546283,
+          "omissions": 13
+        },
+        "unmapped": {
+          "n": 13,
+          "rho": 0.6152352,
+          "low": 0.4990718,
+          "high": 0.6606225,
+          "omissions": 13
+        },
+        "mixed": {
+          "n": 13,
+          "rho": -0.1194631,
+          "low": -0.3275159,
+          "high": 0.124768,
+          "omissions": 13
+        },
+        "positive": {
+          "n": 13,
+          "rho": -0.22698,
+          "low": -0.2963239,
+          "high": -0.015596,
+          "omissions": 13
+        },
+        "missing_outcome": {
+          "n": 13,
+          "rho": 0.1943948,
+          "low": -0.0507758,
+          "high": 0.3665059,
+          "omissions": 13
+        },
+        "missing_calls": {
+          "n": 13,
+          "rho": 0.3583894,
+          "low": 0.2183439,
+          "high": 0.5926478,
+          "omissions": 13
+        },
+        "age": {
+          "n": 13,
+          "rho": -0.0836242,
+          "low": -0.1793539,
+          "high": 0.1559599,
+          "omissions": 13
+        },
+        "age_missing": {
+          "n": 13,
+          "rho": -0.3822821,
+          "low": -0.4990718,
+          "high": -0.2651319,
+          "omissions": 13
+        },
+        "female": {
+          "n": 13,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "gene_physical_genes": {
+        "median_hits": {
+          "n": 13,
+          "rho": 0.3185608,
+          "low": 0.1943475,
+          "high": 0.5265051,
+          "omissions": 13
+        },
+        "unmapped": {
+          "n": 13,
+          "rho": 0.0276247,
+          "low": -0.098594,
+          "high": 0.197188,
+          "omissions": 13
+        },
+        "mixed": {
+          "n": 13,
+          "rho": 0.104974,
+          "low": -0.0070424,
+          "high": 0.2746547,
+          "omissions": 13
+        },
+        "positive": {
+          "n": 13,
+          "rho": 0.3867462,
+          "low": 0.2746547,
+          "high": 0.5140973,
+          "omissions": 13
+        },
+        "missing_outcome": {
+          "n": 13,
+          "rho": 0.0663906,
+          "low": -0.1022942,
+          "high": 0.2398623,
+          "omissions": 13
+        },
+        "missing_calls": {
+          "n": 13,
+          "rho": 0.104974,
+          "low": -0.0070424,
+          "high": 0.2816971,
+          "omissions": 13
+        },
+        "age": {
+          "n": 13,
+          "rho": 0.51382,
+          "low": 0.4084608,
+          "high": 0.676008,
+          "omissions": 13
+        },
+        "age_missing": {
+          "n": 13,
+          "rho": 0.1767983,
+          "low": 0.0211273,
+          "high": 0.2887396,
+          "omissions": 13
+        },
+        "female": {
+          "n": 13,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      }
+    }
+  },
+  "PAAD": {
+    "pairs": 320,
+    "people": 113,
+    "sites": 12,
+    "status": "fallback_only",
+    "largest_pairs": 150,
+    "supported_pairs": 0,
+    "any_shared_pairs": 320,
+    "profiles": {
+      "target": {
+        "allowed": 149,
+        "known": 148,
+        "eligible": 138,
+        "missing_outcome": 0.0067114,
+        "missing_calls": 0.0675676,
+        "age": 65.8228509,
+        "age_missing": 0.0,
+        "female": 0.4565217,
+        "positive": 0.7463768,
+        "median_hits": 28.5,
+        "unmapped": 0.0203108,
+        "mixed": 0.9275362
+      },
+      "source": null
+    },
+    "strata": {
+      "both": {
+        "pairs": 127,
+        "points": {
+          "anchor": 84.0,
+          "genes": 85.0,
+          "path": 72.0,
+          "direct": 80.0,
+          "quarter": 82.0,
+          "physical": 77.0,
+          "dependency": 73.0,
+          "graph": 74.0,
+          "hybrid": 81.0,
+          "gene_physical": 80.0,
+          "gene_dependency": 79.0,
+          "squared": 76.0,
+          "gene_squared": 79.0,
+          "reference": 84.0,
+          "adaptive": 84.0,
+          "guarded": 84.0,
+          "restricted": 84.0
+        }
+      },
+      "one": {
+        "pairs": 53,
+        "points": {
+          "anchor": 36.0,
+          "genes": 36.0,
+          "path": 33.0,
+          "direct": 34.0,
+          "quarter": 35.0,
+          "physical": 30.0,
+          "dependency": 32.0,
+          "graph": 31.0,
+          "hybrid": 34.0,
+          "gene_physical": 32.0,
+          "gene_dependency": 34.0,
+          "squared": 36.0,
+          "gene_squared": 36.0,
+          "reference": 36.0,
+          "adaptive": 36.0,
+          "guarded": 36.0,
+          "restricted": 36.0
+        }
+      },
+      "neither": {
+        "pairs": 140,
+        "points": {
+          "anchor": 58.0,
+          "genes": 59.0,
+          "path": 52.0,
+          "direct": 56.0,
+          "quarter": 56.0,
+          "physical": 54.0,
+          "dependency": 55.0,
+          "graph": 53.0,
+          "hybrid": 56.0,
+          "gene_physical": 56.0,
+          "gene_dependency": 56.0,
+          "squared": 55.0,
+          "gene_squared": 57.0,
+          "reference": 58.0,
+          "adaptive": 58.0,
+          "guarded": 58.0,
+          "restricted": 58.0
+        }
+      }
+    },
+    "contrasts": {
+      "adaptive_anchor": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "largest": 0.0,
+        "rest": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "composition": null,
+        "within": null
+      },
+      "adaptive_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "largest": 0.0,
+        "rest": 0.0,
+        "low": 0.0,
+        "high": 0.0,
+        "composition": null,
+        "within": null
+      },
+      "genes_anchor": {
+        "delta": 0.00625,
+        "equal": 0.007037,
+        "largest": 0.0066667,
+        "rest": 0.0058824,
+        "low": 0.0,
+        "high": 0.0140845,
+        "composition": null,
+        "within": null
+      },
+      "gene_physical_genes": {
+        "delta": -0.0375,
+        "equal": -0.0470833,
+        "largest": -0.04,
+        "rest": -0.0352941,
+        "low": -0.0538462,
+        "high": -0.0316901,
+        "composition": null,
+        "within": null
+      }
+    },
+    "associations": {
+      "adaptive_anchor": {
+        "median_hits": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "unmapped": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "mixed": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "positive": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_outcome": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "age": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "age_missing": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "adaptive_reference": {
+        "median_hits": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "unmapped": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "mixed": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "positive": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_outcome": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "missing_calls": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "age": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "age_missing": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        }
+      },
+      "genes_anchor": {
+        "median_hits": {
+          "n": 12,
+          "rho": -0.0399456,
+          "low": -0.1754416,
+          "high": 0.0438604,
+          "omissions": 12
+        },
+        "unmapped": {
+          "n": 12,
+          "rho": 0.407725,
+          "low": 0.1849989,
+          "high": 0.5264616,
+          "omissions": 12
+        },
+        "mixed": {
+          "n": 12,
+          "rho": 0.0875228,
+          "low": -0.260748,
+          "high": 0.3418696,
+          "omissions": 12
+        },
+        "positive": {
+          "n": 12,
+          "rho": -0.1917166,
+          "low": -0.3013088,
+          "high": 0.0173832,
+          "omissions": 12
+        },
+        "missing_outcome": {
+          "n": 12,
+          "rho": 0.5334723,
+          "low": 0.3592528,
+          "high": 0.7764496,
+          "omissions": 12
+        },
+        "missing_calls": {
+          "n": 12,
+          "rho": 0.377845,
+          "low": 0.1713264,
+          "high": 0.6301327,
+          "omissions": 12
+        },
+        "age": {
+          "n": 12,
+          "rho": -0.0374441,
+          "low": -0.4335912,
+          "high": 0.1040619,
+          "omissions": 12
+        },
+        "age_missing": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 12,
+          "rho": -0.3709299,
+          "low": -0.6257952,
+          "high": -0.1796264,
+          "omissions": 12
+        }
+      },
+      "gene_physical_genes": {
+        "median_hits": {
+          "n": 12,
+          "rho": -0.0917779,
+          "low": -0.2016065,
+          "high": 0.1986783,
+          "omissions": 12
+        },
+        "unmapped": {
+          "n": 12,
+          "rho": 0.0581185,
+          "low": -0.0839437,
+          "high": 0.3154322,
+          "omissions": 12
+        },
+        "mixed": {
+          "n": 12,
+          "rho": 0.0509428,
+          "low": -0.1337892,
+          "high": 0.301781,
+          "omissions": 12
+        },
+        "positive": {
+          "n": 12,
+          "rho": 0.1018856,
+          "low": 0.0139906,
+          "high": 0.4215354,
+          "omissions": 12
+        },
+        "missing_outcome": {
+          "n": 12,
+          "rho": -0.3893484,
+          "low": -0.6754147,
+          "high": -0.2634596,
+          "omissions": 12
+        },
+        "missing_calls": {
+          "n": 12,
+          "rho": 0.2077747,
+          "low": -0.0432103,
+          "high": 0.3927944,
+          "omissions": 12
+        },
+        "age": {
+          "n": 12,
+          "rho": 0.6828918,
+          "low": 0.6069681,
+          "high": 0.7646842,
+          "omissions": 12
+        },
+        "age_missing": {
+          "n": 12,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 12,
+          "rho": 0.0400265,
+          "low": -0.0794609,
+          "high": 0.3688435,
+          "omissions": 12
+        }
+      }
+    }
+  },
+  "COAD_READ": {
+    "pairs": 1206,
+    "people": 140,
+    "sites": 9,
+    "status": "supported",
+    "largest_pairs": 984,
+    "supported_pairs": 1206,
+    "any_shared_pairs": 1206,
+    "profiles": {
+      "target": {
+        "allowed": 168,
+        "known": 165,
+        "eligible": 149,
+        "missing_outcome": 0.0178571,
+        "missing_calls": 0.0969697,
+        "age": 64.6193068,
+        "age_missing": 0.0,
+        "female": 0.4697987,
+        "positive": 0.4765101,
+        "median_hits": 74.0,
+        "unmapped": 0.0187292,
+        "mixed": 0.9798658
+      },
+      "source": {
+        "allowed": 456,
+        "known": 456,
+        "eligible": 426,
+        "missing_outcome": 0.0,
+        "missing_calls": 0.0657895,
+        "age": 67.2403657,
+        "age_missing": 0.0046948,
+        "female": 0.4812207,
+        "positive": 0.4201878,
+        "median_hits": 92.5,
+        "unmapped": 0.0173293,
+        "mixed": 0.971831
+      }
+    },
+    "strata": {
+      "both": {
+        "pairs": 1206,
+        "points": {
+          "anchor": 742.0,
+          "genes": 730.0,
+          "path": 712.0,
+          "direct": 712.0,
+          "quarter": 722.0,
+          "physical": 701.0,
+          "dependency": 697.0,
+          "graph": 688.0,
+          "hybrid": 700.0,
+          "gene_physical": 708.0,
+          "gene_dependency": 706.0,
+          "squared": 726.0,
+          "gene_squared": 725.0,
+          "reference": 730.0,
+          "adaptive": 708.0,
+          "guarded": 708.0,
+          "restricted": 730.0
+        }
+      },
+      "one": {
+        "pairs": 0,
+        "points": {
+          "anchor": 0.0,
+          "genes": 0.0,
+          "path": 0.0,
+          "direct": 0.0,
+          "quarter": 0.0,
+          "physical": 0.0,
+          "dependency": 0.0,
+          "graph": 0.0,
+          "hybrid": 0.0,
+          "gene_physical": 0.0,
+          "gene_dependency": 0.0,
+          "squared": 0.0,
+          "gene_squared": 0.0,
+          "reference": 0.0,
+          "adaptive": 0.0,
+          "guarded": 0.0,
+          "restricted": 0.0
+        }
+      },
+      "neither": {
+        "pairs": 0,
+        "points": {
+          "anchor": 0.0,
+          "genes": 0.0,
+          "path": 0.0,
+          "direct": 0.0,
+          "quarter": 0.0,
+          "physical": 0.0,
+          "dependency": 0.0,
+          "graph": 0.0,
+          "hybrid": 0.0,
+          "gene_physical": 0.0,
+          "gene_dependency": 0.0,
+          "squared": 0.0,
+          "gene_squared": 0.0,
+          "reference": 0.0,
+          "adaptive": 0.0,
+          "guarded": 0.0,
+          "restricted": 0.0
+        }
+      }
+    },
+    "contrasts": {
+      "adaptive_anchor": {
+        "delta": -0.0281924,
+        "equal": -0.0593783,
+        "largest": -0.0101626,
+        "rest": -0.1081081,
+        "low": -0.1081081,
+        "high": -0.0165794,
+        "composition": 0.0,
+        "within": 0.0979455
+      },
+      "adaptive_reference": {
+        "delta": -0.0182421,
+        "equal": -0.0180777,
+        "largest": -0.0060976,
+        "rest": -0.0720721,
+        "low": -0.0720721,
+        "high": -0.0095986,
+        "composition": 0.0,
+        "within": 0.0659745
+      },
+      "genes_anchor": {
+        "delta": -0.0099502,
+        "equal": -0.0413006,
+        "largest": -0.004065,
+        "rest": -0.036036,
+        "low": -0.036036,
+        "high": -0.0069808,
+        "composition": 0.0,
+        "within": 0.031971
+      },
+      "gene_physical_genes": {
+        "delta": -0.0182421,
+        "equal": -0.0180777,
+        "largest": -0.0060976,
+        "rest": -0.0720721,
+        "low": -0.0720721,
+        "high": -0.0095986,
+        "composition": 0.0,
+        "within": 0.0659745
+      }
+    },
+    "associations": {
+      "adaptive_anchor": {
+        "median_hits": {
+          "n": 9,
+          "rho": 0.4255666,
+          "low": 0.1963523,
+          "high": 0.687233,
+          "omissions": 9
+        },
+        "unmapped": {
+          "n": 9,
+          "rho": 0.3729349,
+          "low": 0.146385,
+          "high": 0.6227657,
+          "omissions": 9
+        },
+        "mixed": {
+          "n": 9,
+          "rho": -0.3713907,
+          "low": -0.591608,
+          "high": 0.0845154,
+          "omissions": 9
+        },
+        "positive": {
+          "n": 9,
+          "rho": 0.1702266,
+          "low": -0.1707825,
+          "high": 0.3674699,
+          "omissions": 9
+        },
+        "missing_outcome": {
+          "n": 9,
+          "rho": -0.557086,
+          "low": -0.591608,
+          "high": -0.5808179,
+          "omissions": 8
+        },
+        "missing_calls": {
+          "n": 9,
+          "rho": 0.3342516,
+          "low": 0.1118034,
+          "high": 0.5488213,
+          "omissions": 9
+        },
+        "age": {
+          "n": 9,
+          "rho": 0.1864675,
+          "low": 0.0239525,
+          "high": 0.4635525,
+          "omissions": 9
+        },
+        "age_missing": {
+          "n": 9,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 9,
+          "rho": 0.4085439,
+          "low": 0.1963523,
+          "high": 0.6099375,
+          "omissions": 9
+        }
+      },
+      "adaptive_reference": {
+        "median_hits": {
+          "n": 9,
+          "rho": 0.1005143,
+          "low": -0.312616,
+          "high": 0.3381357,
+          "omissions": 9
+        },
+        "unmapped": {
+          "n": 9,
+          "rho": 0.5831601,
+          "low": 0.4566117,
+          "high": 0.8539126,
+          "omissions": 9
+        },
+        "mixed": {
+          "n": 9,
+          "rho": 0.2383656,
+          "low": 0.0845154,
+          "high": 0.2906191,
+          "omissions": 9
+        },
+        "positive": {
+          "n": 9,
+          "rho": 0.1529566,
+          "low": -0.2029385,
+          "high": 0.3381357,
+          "omissions": 9
+        },
+        "missing_outcome": {
+          "n": 9,
+          "rho": 0.2145291,
+          "low": 0.1757499,
+          "high": 0.3514998,
+          "omissions": 8
+        },
+        "missing_calls": {
+          "n": 9,
+          "rho": 0.3718504,
+          "low": 0.0435929,
+          "high": 0.6248311,
+          "omissions": 9
+        },
+        "age": {
+          "n": 9,
+          "rho": 0.3829708,
+          "low": 0.2790405,
+          "high": 0.7356521,
+          "omissions": 9
+        },
+        "age_missing": {
+          "n": 9,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 9,
+          "rho": 0.7341917,
+          "low": 0.6762713,
+          "high": 0.7911098,
+          "omissions": 9
+        }
+      },
+      "genes_anchor": {
+        "median_hits": {
+          "n": 9,
+          "rho": 0.3846716,
+          "low": 0.1481933,
+          "high": 0.6421711,
+          "omissions": 9
+        },
+        "unmapped": {
+          "n": 9,
+          "rho": 0.3490152,
+          "low": 0.1104814,
+          "high": 0.5904043,
+          "omissions": 9
+        },
+        "mixed": {
+          "n": 9,
+          "rho": -0.3730019,
+          "low": -0.5953406,
+          "high": 0.0850487,
+          "omissions": 9
+        },
+        "positive": {
+          "n": 9,
+          "rho": 0.2137064,
+          "low": -0.1104814,
+          "high": 0.4303109,
+          "omissions": 9
+        },
+        "missing_outcome": {
+          "n": 9,
+          "rho": -0.5595029,
+          "low": -0.5953406,
+          "high": -0.5843487,
+          "omissions": 8
+        },
+        "missing_calls": {
+          "n": 9,
+          "rho": 0.2984015,
+          "low": 0.0562544,
+          "high": 0.5107458,
+          "omissions": 9
+        },
+        "age": {
+          "n": 9,
+          "rho": 0.2128141,
+          "low": 0.048795,
+          "high": 0.4910286,
+          "omissions": 9
+        },
+        "age_missing": {
+          "n": 9,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 9,
+          "rho": 0.3932198,
+          "low": 0.1728922,
+          "high": 0.5892343,
+          "omissions": 9
+        }
+      },
+      "gene_physical_genes": {
+        "median_hits": {
+          "n": 9,
+          "rho": 0.1005143,
+          "low": -0.312616,
+          "high": 0.3381357,
+          "omissions": 9
+        },
+        "unmapped": {
+          "n": 9,
+          "rho": 0.5831601,
+          "low": 0.4566117,
+          "high": 0.8539126,
+          "omissions": 9
+        },
+        "mixed": {
+          "n": 9,
+          "rho": 0.2383656,
+          "low": 0.0845154,
+          "high": 0.2906191,
+          "omissions": 9
+        },
+        "positive": {
+          "n": 9,
+          "rho": 0.1529566,
+          "low": -0.2029385,
+          "high": 0.3381357,
+          "omissions": 9
+        },
+        "missing_outcome": {
+          "n": 9,
+          "rho": 0.2145291,
+          "low": 0.1757499,
+          "high": 0.3514998,
+          "omissions": 8
+        },
+        "missing_calls": {
+          "n": 9,
+          "rho": 0.3718504,
+          "low": 0.0435929,
+          "high": 0.6248311,
+          "omissions": 9
+        },
+        "age": {
+          "n": 9,
+          "rho": 0.3829708,
+          "low": 0.2790405,
+          "high": 0.7356521,
+          "omissions": 9
+        },
+        "age_missing": {
+          "n": 9,
+          "rho": null,
+          "low": null,
+          "high": null,
+          "omissions": 0
+        },
+        "female": {
+          "n": 9,
+          "rho": 0.7341917,
+          "low": 0.6762713,
+          "high": 0.7911098,
+          "omissions": 9
+        }
+      }
+    }
+  },
+  "CPTAC_LUAD": {
+    "pairs": 10842,
+    "people": 217,
+    "sites": null,
+    "status": "source_selection",
+    "largest_pairs": null,
+    "supported_pairs": 10842,
+    "any_shared_pairs": 10842,
+    "profiles": {
+      "target": {
+        "allowed": 228,
+        "known": 220,
+        "eligible": 219,
+        "missing_outcome": 0.0350877,
+        "missing_calls": 0.0045455,
+        "age": 63.3713642,
+        "age_missing": 0.0,
+        "female": 0.369863,
+        "positive": 0.3561644,
+        "median_hits": 90.0,
+        "unmapped": 0.0242994,
+        "mixed": 0.9908676
+      },
+      "source": {
+        "allowed": 516,
+        "known": 504,
+        "eligible": 492,
+        "missing_outcome": 0.0232558,
+        "missing_calls": 0.0238095,
+        "age": 65.7084777,
+        "age_missing": 0.0630081,
+        "female": 0.5365854,
+        "positive": 0.3373984,
+        "median_hits": 157.0,
+        "unmapped": 0.0210153,
+        "mixed": 0.9918699
+      }
+    },
+    "strata": {
+      "both": {
+        "pairs": 10764,
+        "points": {
+          "anchor": 6304.0,
+          "genes": 6340.0,
+          "path": 6253.0,
+          "direct": 6353.0,
+          "quarter": 6375.0,
+          "physical": 6087.0,
+          "dependency": 6320.0,
+          "graph": 6225.0,
+          "hybrid": 6329.0,
+          "gene_physical": 6258.0,
+          "gene_dependency": 6378.0,
+          "squared": 6359.0,
+          "gene_squared": 6339.0,
+          "reference": 6304.0,
+          "adaptive": 6304.0,
+          "guarded": 6304.0,
+          "restricted": 6304.0
+        }
+      },
+      "one": {
+        "pairs": 78,
+        "points": {
+          "anchor": 27.0,
+          "genes": 29.0,
+          "path": 43.0,
+          "direct": 35.0,
+          "quarter": 29.0,
+          "physical": 38.0,
+          "dependency": 38.0,
+          "graph": 40.0,
+          "hybrid": 33.0,
+          "gene_physical": 34.0,
+          "gene_dependency": 33.0,
+          "squared": 32.0,
+          "gene_squared": 32.0,
+          "reference": 27.0,
+          "adaptive": 27.0,
+          "guarded": 27.0,
+          "restricted": 27.0
+        }
+      },
+      "neither": {
+        "pairs": 0,
+        "points": {
+          "anchor": 0.0,
+          "genes": 0.0,
+          "path": 0.0,
+          "direct": 0.0,
+          "quarter": 0.0,
+          "physical": 0.0,
+          "dependency": 0.0,
+          "graph": 0.0,
+          "hybrid": 0.0,
+          "gene_physical": 0.0,
+          "gene_dependency": 0.0,
+          "squared": 0.0,
+          "gene_squared": 0.0,
+          "reference": 0.0,
+          "adaptive": 0.0,
+          "guarded": 0.0,
+          "restricted": 0.0
+        }
+      }
+    },
+    "contrasts": {
+      "adaptive_anchor": {
+        "delta": 0.0,
+        "equal": null,
+        "largest": null,
+        "rest": null,
+        "low": null,
+        "high": null,
+        "composition": null,
+        "within": null
+      },
+      "adaptive_reference": {
+        "delta": 0.0,
+        "equal": null,
+        "largest": null,
+        "rest": null,
+        "low": null,
+        "high": null,
+        "composition": null,
+        "within": null
+      },
+      "genes_anchor": {
+        "delta": 0.0035049,
+        "equal": null,
+        "largest": null,
+        "rest": null,
+        "low": null,
+        "high": null,
+        "composition": null,
+        "within": null
+      },
+      "gene_physical_genes": {
+        "delta": -0.007102,
+        "equal": null,
+        "largest": null,
+        "rest": null,
+        "low": null,
+        "high": null,
+        "composition": null,
+        "within": null
+      }
+    },
+    "associations": {}
+  },
+  "CPTAC_PAAD": {
+    "pairs": 3776,
+    "people": 150,
+    "sites": null,
+    "status": "source_selection",
+    "largest_pairs": null,
+    "supported_pairs": 3776,
+    "any_shared_pairs": 3776,
+    "profiles": {
+      "target": {
+        "allowed": 161,
+        "known": 153,
+        "eligible": 153,
+        "missing_outcome": 0.0496894,
+        "missing_calls": 0.0,
+        "age": 64.7258662,
+        "age_missing": 0.0,
+        "female": 0.4640523,
+        "positive": 0.7777778,
+        "median_hits": 27.0,
+        "unmapped": 0.0213488,
+        "mixed": 0.9803922
+      },
+      "source": {
+        "allowed": 149,
+        "known": 148,
+        "eligible": 138,
+        "missing_outcome": 0.0067114,
+        "missing_calls": 0.0675676,
+        "age": 65.8228509,
+        "age_missing": 0.0,
+        "female": 0.4565217,
+        "positive": 0.7463768,
+        "median_hits": 28.5,
+        "unmapped": 0.0203108,
+        "mixed": 0.9202899
+      }
+    },
+    "strata": {
+      "both": {
+        "pairs": 2350,
+        "points": {
+          "anchor": 1298.0,
+          "genes": 1318.0,
+          "path": 1463.0,
+          "direct": 1402.0,
+          "quarter": 1332.0,
+          "physical": 1407.0,
+          "dependency": 1439.0,
+          "graph": 1419.0,
+          "hybrid": 1381.0,
+          "gene_physical": 1375.0,
+          "gene_dependency": 1381.0,
+          "squared": 1347.0,
+          "gene_squared": 1333.0,
+          "reference": 1318.0,
+          "adaptive": 1318.0,
+          "guarded": 1298.0,
+          "restricted": 1318.0
+        }
+      },
+      "one": {
+        "pairs": 1258,
+        "points": {
+          "anchor": 646.0,
+          "genes": 665.0,
+          "path": 677.0,
+          "direct": 670.0,
+          "quarter": 660.0,
+          "physical": 673.0,
+          "dependency": 695.0,
+          "graph": 686.0,
+          "hybrid": 672.0,
+          "gene_physical": 657.0,
+          "gene_dependency": 677.0,
+          "squared": 654.0,
+          "gene_squared": 661.0,
+          "reference": 665.0,
+          "adaptive": 665.0,
+          "guarded": 646.0,
+          "restricted": 665.0
+        }
+      },
+      "neither": {
+        "pairs": 168,
+        "points": {
+          "anchor": 78.0,
+          "genes": 81.0,
+          "path": 85.0,
+          "direct": 83.0,
+          "quarter": 82.0,
+          "physical": 84.0,
+          "dependency": 83.0,
+          "graph": 84.0,
+          "hybrid": 82.0,
+          "gene_physical": 83.0,
+          "gene_dependency": 84.0,
+          "squared": 81.0,
+          "gene_squared": 81.0,
+          "reference": 81.0,
+          "adaptive": 81.0,
+          "guarded": 78.0,
+          "restricted": 81.0
+        }
+      }
+    },
+    "contrasts": {
+      "adaptive_anchor": {
+        "delta": 0.0111229,
+        "equal": null,
+        "largest": null,
+        "rest": null,
+        "low": null,
+        "high": null,
+        "composition": null,
+        "within": null
+      },
+      "adaptive_reference": {
+        "delta": 0.0,
+        "equal": null,
+        "largest": null,
+        "rest": null,
+        "low": null,
+        "high": null,
+        "composition": null,
+        "within": null
+      },
+      "genes_anchor": {
+        "delta": 0.0111229,
+        "equal": null,
+        "largest": null,
+        "rest": null,
+        "low": null,
+        "high": null,
+        "composition": null,
+        "within": null
+      },
+      "gene_physical_genes": {
+        "delta": 0.0135064,
+        "equal": null,
+        "largest": null,
+        "rest": null,
+        "low": null,
+        "high": null,
+        "composition": null,
+        "within": null
+      }
+    },
+    "associations": {}
+  }
+}

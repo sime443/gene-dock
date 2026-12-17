@@ -1,0 +1,7 @@
+{
+  "project": "BLCA",
+  "name": "Bladder urothelial carcinoma",
+  "group": "Urinary",
+  "review": "Define the eligible pathology group before assigning labels. Check whether sample source differs by group.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-BLCA"
+}

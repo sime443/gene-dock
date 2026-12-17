@@ -1,0 +1,7 @@
+{
+  "project": "READ",
+  "name": "Rectal adenocarcinoma",
+  "group": "Digestive",
+  "review": "Separate from the colon project and predefine how treatment before sampling affects eligibility.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-READ"
+}

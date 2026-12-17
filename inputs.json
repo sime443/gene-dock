@@ -1,0 +1,22 @@
+{
+  "TCGA-BRCA.somaticmutation_wxs.tsv.gz": {
+    "bytes": 2454755,
+    "sha256": "bb4a54c215e676e3378798d479cbbb78f7a0ac38b7345c58816730944e58291d",
+    "url": "https://gdc.xenahubs.net/download/TCGA-BRCA.somaticmutation_wxs.tsv.gz"
+  },
+  "TCGA-BRCA.somaticmutation_wxs.tsv.json": {
+    "bytes": 927,
+    "sha256": "a1f2fa582882e62798f1e8fa14bd9fe362fed84393c269363501e7da5685aafe",
+    "url": "https://gdc.xenahubs.net/download/TCGA-BRCA.somaticmutation_wxs.tsv.json"
+  },
+  "data_clinical_patient.txt": {
+    "bytes": 1703839,
+    "sha256": "973b6e03436330e0563a15989d04fb3566a2c7cdc66db9aaa3badbb32c58badc",
+    "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/brca_tcga/data_clinical_patient.txt"
+  },
+  "data_clinical_sample.txt": {
+    "bytes": 459870,
+    "sha256": "32dab97607211f492afdc9fb957610fa30de23c2aca315ba07e33803e1752e66",
+    "url": "https://media.githubusercontent.com/media/cBioPortal/datahub/d5f07cdbc33a25089222f91c6ec07a972da783a4/public/brca_tcga/data_clinical_sample.txt"
+  }
+}

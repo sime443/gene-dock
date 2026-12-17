@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Gene Dock | Rare features and recorded ER status</title><style>
+*{box-sizing:border-box}body{margin:0;color:#16323d;background:#f4f6f4;font:16px/1.55 system-ui,sans-serif}
+main{max-width:940px;margin:auto;padding:44px 5%}header{border-top:5px solid #02736b}
+small{display:block;margin:19px 0;color:#086b63;font-weight:700;letter-spacing:.1em}
+h1,h2{line-height:1.15;letter-spacing:-.025em}h1{font:normal clamp(2.1rem,5vw,3.5rem)/1.05 Georgia,serif}
+h2{margin-top:2em;font-size:1.25rem}p{max-width:78ch}.intro{font-size:1.12rem}
+figure{margin:20px 0;background:white;padding:20px;border:1px solid #d4e2df}
+.line{position:relative;height:28px;margin:4px 5px 14px;background:#f3f7f7}
+.line:before{position:absolute;content:"";left:50%;height:100%;border-left:1px dashed #425d62}
+.bar,.point{position:absolute;top:13px;height:3px;background:#00776e}
+.point{height:13px;width:13px;top:8px;border-radius:50%;transform:translateX(-50%);background:#183744}
+.axis{display:flex;justify-content:space-between;font-size:.85rem}.wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+td,th{text-align:right;padding:.52em .7em;border-bottom:1px solid #cad9d6;white-space:nowrap}
+thead{background:#193e48;color:white}th:first-child{text-align:left}tbody th{font-weight:500}
+figcaption,footer{color:#4f616a;font-size:.92rem}footer{margin-top:40px;border-top:1px solid #96b0af}
+@media print{body{background:white;font-size:10pt}main{padding:0}h2{break-after:avoid}
+figure,tr{break-inside:avoid}*{print-color-adjust:exact}table{font-size:9pt}}
+</style></head>
+<body><main><header><small>GENE DOCK &nbsp; / &nbsp; TCGA-BRCA &nbsp; / &nbsp; DEVELOPMENT STUDY</small>
+<h1>Do rare gene hits improve ranking?</h1>
+<p class="intro">The anchor combines common hits and three counts. Direct adds rare gene and
+pathway similarities. Graph adds propagated rare similarities. Higher scores indicate
+recorded ER-negative status.</p>
+<p>Research screen &nbsp; / &nbsp; <b>Direct did not pass · Graph did not pass</b></p></header>
+<p>Of 891 mixed profiles, 869 contributed to
+9,109 opposite-class pairs within 22 informative sites.</p>
+<h2>Change in within-site AUROC</h2>
+<figure><b>Direct vs anchor</b> &nbsp; -0.00011 &nbsp; [-0.01871, +0.01849]
+<div class="line" aria-hidden="true">
+<span class="bar" style="left:12.575%;width:74.412%"></span>
+<span class="point" style="left:49.780%"></span></div><b>Graph vs anchor</b> &nbsp; +0.00044 &nbsp; [-0.01947, +0.02035]
+<div class="line" aria-hidden="true">
+<span class="bar" style="left:11.060%;width:79.636%"></span>
+<span class="point" style="left:50.878%"></span></div><b>Graph vs direct</b> &nbsp; +0.00055 &nbsp; [-0.00848, +0.00958]
+<div class="line" aria-hidden="true">
+<span class="bar" style="left:33.045%;width:36.106%"></span>
+<span class="point" style="left:51.098%"></span></div><b>Unscaled vs common</b> &nbsp; +0.00274 &nbsp; [-0.00772, +0.01321]
+<div class="line" aria-hidden="true">
+<span class="bar" style="left:34.554%;width:41.869%"></span>
+<span class="point" style="left:55.489%"></span></div>
+<div class="axis"><span>−0.025</span><span>0</span><span>+0.025</span></div>
+<figcaption>Dots show the first model minus the second. Lines show approximate 95% intervals
+after deleting each site and refitting. The last comparison removes count adjustment and is
+exploratory. Positive values favor the first model.</figcaption></figure>
+<h2>Rankings on the same profiles</h2>
+<p>Each correct ordering earns one point. Ties earn half. AUROC weights each pair equally.
+Equal site gives each informative site the same weight. AP is average precision.</p>
+<div class="wrap"><table><thead><tr><th scope="col">Model</th><th scope="col">Points</th><th scope="col">AUROC</th><th scope="col">Equal site</th><th scope="col">AP</th></tr></thead><tbody><tr><th scope="row">Anchor</th><td>7745</td><td>0.85026</td><td>0.860</td><td>0.561</td></tr><tr><th scope="row">Direct</th><td>7744</td><td>0.85015</td><td>0.862</td><td>0.564</td></tr><tr><th scope="row">Graph</th><td>7749</td><td>0.85070</td><td>0.861</td><td>0.559</td></tr><tr><th scope="row">Diagonal</th><td>7753</td><td>0.85114</td><td>0.862</td><td>0.560</td></tr><tr><th scope="row">Common</th><td>7779</td><td>0.85399</td><td>0.859</td><td>0.557</td></tr><tr><th scope="row">Counts</th><td>6310</td><td>0.69272</td><td>0.708</td><td>0.349</td></tr><tr><th scope="row">Half</th><td>7779</td><td>0.85399</td><td>0.856</td><td>0.553</td></tr><tr><th scope="row">Half direct</th><td>7798</td><td>0.85608</td><td>0.852</td><td>0.552</td></tr><tr><th scope="row">Half graph</th><td>7796</td><td>0.85586</td><td>0.855</td><td>0.553</td></tr><tr><th scope="row">Half split</th><td>7798</td><td>0.85608</td><td>0.853</td><td>0.553</td></tr><tr><th scope="row">Unscaled</th><td>7804</td><td>0.85674</td><td>0.861</td><td>0.559</td></tr><tr><th scope="row">Rare gene</th><td>7748</td><td>0.85059</td><td>0.867</td><td>0.567</td></tr><tr><th scope="row">Rare path</th><td>7755</td><td>0.85136</td><td>0.857</td><td>0.565</td></tr><tr><th scope="row">Seen direct</th><td>7746</td><td>0.85037</td><td>0.862</td><td>0.563</td></tr><tr><th scope="row">Seen graph</th><td>7747</td><td>0.85048</td><td>0.856</td><td>0.557</td></tr><tr><th scope="row">Unseen</th><td>7745</td><td>0.85026</td><td>0.860</td><td>0.561</td></tr></tbody></table></div>
+<h2>Exploratory count weights</h2>
+<p>One is the primary weight. Zero omits count adjustment. The intervals here resample
+sites with predictions fixed, so they exclude refitting uncertainty.</p>
+<div class="wrap"><table><thead><tr><th scope="col">Weight</th><th scope="col">Baseline</th><th scope="col">Direct</th><th scope="col">Change</th><th scope="col">Fixed 95% interval</th></tr></thead><tbody><tr><th scope="row">Zero</th><td>0.85399</td><td>0.85674</td><td>+0.00274</td><td>-0.00018 to +0.00725</td></tr><tr><th scope="row">Hundredth</th><td>0.85454</td><td>0.85641</td><td>+0.00187</td><td>-0.00164 to +0.00576</td></tr><tr><th scope="row">Tenth</th><td>0.85114</td><td>0.85300</td><td>+0.00187</td><td>-0.00176 to +0.00679</td></tr><tr><th scope="row">One</th><td>0.85026</td><td>0.85015</td><td>-0.00011</td><td>-0.00518 to +0.00399</td></tr><tr><th scope="row">Ten</th><td>0.85114</td><td>0.84949</td><td>-0.00165</td><td>-0.00670 to +0.00196</td></tr><tr><th scope="row">Common count</th><td>0.84927</td><td>0.85158</td><td>+0.00231</td><td>-0.00038 to +0.00645</td></tr><tr><th scope="row">Rare count</th><td>0.84982</td><td>0.85114</td><td>+0.00132</td><td>-0.00138 to +0.00503</td></tr><tr><th scope="row">Unresolved count</th><td>0.85147</td><td>0.85476</td><td>+0.00329</td><td>-0.00011 to +0.00629</td></tr><tr><th scope="row">Both counts</th><td>0.85004</td><td>0.85037</td><td>+0.00033</td><td>-0.00282 to +0.00449</td></tr></tbody></table></div>
+<footer><p>These are development results. They have no established clinical use.
+See the methods and source credits included with the software.</p></footer>
+</main></body></html>

@@ -1,0 +1,7 @@
+{
+  "project": "CHOL",
+  "name": "Cholangiocarcinoma",
+  "group": "Digestive",
+  "review": "Review anatomical site definitions and sample size before attempting rare-feature comparisons.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-CHOL"
+}

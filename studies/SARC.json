@@ -1,0 +1,7 @@
+{
+  "project": "SARC",
+  "name": "Sarcoma",
+  "group": "Soft tissue",
+  "review": "Review histology composition by site. A model may separate histologies instead of the intended endpoint.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-SARC"
+}

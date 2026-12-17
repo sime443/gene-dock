@@ -1,0 +1,7 @@
+{
+  "project": "LGG",
+  "name": "Brain lower grade glioma",
+  "group": "Brain",
+  "review": "Record the classification system and avoid using a label derived directly from the same input gene calls.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-LGG"
+}

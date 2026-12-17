@@ -1,0 +1,7 @@
+{
+  "project": "KICH",
+  "name": "Kidney chromophobe",
+  "group": "Urinary",
+  "review": "Keep renal histologies separate. Check rare-feature feasibility after each site is held out.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-KICH"
+}

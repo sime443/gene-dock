@@ -1,0 +1,7 @@
+{
+  "project": "ACC",
+  "name": "Adrenocortical carcinoma",
+  "group": "Adrenal",
+  "review": "Check whether each training fold can contain a gene seen below the selected frequency threshold.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-ACC"
+}

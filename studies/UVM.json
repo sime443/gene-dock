@@ -1,0 +1,7 @@
+{
+  "project": "UVM",
+  "name": "Uveal melanoma",
+  "group": "Eye",
+  "review": "Keep uveal and cutaneous melanoma separate. Check the number of usable sites and training profiles.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-UVM"
+}

@@ -1,0 +1,17 @@
+study,status,adaptive_against,tested_decisions,tested_pairs,better,even,worse,inner_delta,outer_delta
+LUAD,supported,anchor,16,1804,10,2,4,0.0113664,0.0110865
+LUAD,supported,reference,0,0,0,0,0,,
+COAD,supported,anchor,12,966,2,5,5,0.0042681,-0.0144928
+COAD,supported,reference,10,480,2,4,4,0.0055698,-0.0145833
+PRAD,supported,anchor,20,3247,6,12,2,0.0047663,0.0089313
+PRAD,supported,reference,10,779,2,8,0,0.0049383,0.0179718
+OV,supported,anchor,6,2115,0,3,3,0.0539549,-0.0496454
+OV,supported,reference,3,1754,1,0,2,0.0604934,-0.0416192
+PAAD,fallback_only,anchor,0,0,0,0,0,,
+PAAD,fallback_only,reference,0,0,0,0,0,,
+COAD_READ,supported,anchor,1,1206,0,0,1,0.0078716,-0.0281924
+COAD_READ,supported,reference,1,1206,0,0,1,0.0051468,-0.0182421
+CPTAC_LUAD,source_selection,anchor,0,0,0,0,0,,
+CPTAC_LUAD,source_selection,reference,0,0,0,0,0,,
+CPTAC_PAAD,source_selection,anchor,1,3776,1,0,0,0.00625,0.0111229
+CPTAC_PAAD,source_selection,reference,0,0,0,0,0,,

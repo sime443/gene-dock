@@ -1,0 +1,50 @@
+{
+  "LUAD": {
+    "positive_known": 171,
+    "positive_matched": 166,
+    "negative_known": 333,
+    "negative_matched": 326
+  },
+  "COAD": {
+    "positive_known": 188,
+    "positive_matched": 179,
+    "negative_known": 268,
+    "negative_matched": 247
+  },
+  "READ": {
+    "positive_known": 79,
+    "positive_matched": 71,
+    "negative_known": 86,
+    "negative_matched": 78
+  },
+  "PRAD": {
+    "positive_known": 204,
+    "positive_matched": 203,
+    "negative_known": 294,
+    "negative_matched": 285
+  },
+  "OV": {
+    "positive_known": 88,
+    "positive_matched": 63,
+    "negative_known": 490,
+    "negative_matched": 338
+  },
+  "PAAD": {
+    "positive_known": 110,
+    "positive_matched": 103,
+    "negative_known": 38,
+    "negative_matched": 35
+  },
+  "CPTAC_LUAD": {
+    "positive_known": 78,
+    "positive_matched": 78,
+    "negative_known": 142,
+    "negative_matched": 141
+  },
+  "CPTAC_PAAD": {
+    "positive_known": 119,
+    "positive_matched": 119,
+    "negative_known": 34,
+    "negative_matched": 34
+  }
+}

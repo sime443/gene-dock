@@ -1,0 +1,730 @@
+{
+  "LUAD": {
+    "flow": {
+      "primary": 583,
+      "allowed": 516,
+      "known": 504,
+      "eligible": 492,
+      "positive": 166,
+      "mapped": 492,
+      "sites": 33,
+      "smallest_training": 403
+    },
+    "status": "estimated",
+    "result": {
+      "sample": {
+        "people": 489,
+        "paired_people": 476,
+        "informative_sites": 26,
+        "pairs": 3379,
+        "effective_sites": 4.6315817,
+        "maximum_share": 0.4297129
+      },
+      "valid_deletions": 33,
+      "models": {
+        "anchor": {
+          "points": 1744.0,
+          "auc": 0.516129
+        },
+        "direct": {
+          "points": 1757.0,
+          "auc": 0.5199763
+        },
+        "graph": {
+          "points": 1770.0,
+          "auc": 0.5238236
+        },
+        "diagonal": {
+          "points": 1747.0,
+          "auc": 0.5170169
+        }
+      },
+      "comparisons": {
+        "direct_added": {
+          "delta": 0.0038473,
+          "equal": -0.0363318,
+          "fixed_95": [
+            -0.0261844,
+            0.0231129
+          ],
+          "omitted": [
+            -0.003829,
+            0.0069819
+          ],
+          "refit_95": [
+            -0.1057554,
+            0.11345
+          ]
+        },
+        "graph_added": {
+          "delta": 0.0076946,
+          "equal": -0.0374956,
+          "fixed_95": [
+            -0.04,
+            0.0335329
+          ],
+          "omitted": [
+            -0.0062273,
+            0.0136162
+          ],
+          "refit_95": [
+            -0.1634969,
+            0.1788861
+          ]
+        },
+        "graph_vs_direct": {
+          "delta": 0.0038473,
+          "equal": -0.0011637,
+          "fixed_95": [
+            -0.0248784,
+            0.0169973
+          ],
+          "omitted": [
+            -0.0031136,
+            0.0104497
+          ],
+          "refit_95": [
+            -0.0737484,
+            0.081443
+          ]
+        },
+        "direct_vs_diag": {
+          "delta": 0.0029595,
+          "equal": -0.0369287,
+          "fixed_95": [
+            -0.0258495,
+            0.0229641
+          ],
+          "omitted": [
+            -0.0051053,
+            0.0053951
+          ],
+          "refit_95": [
+            -0.1120853,
+            0.1180042
+          ]
+        },
+        "graph_vs_diag": {
+          "delta": 0.0068067,
+          "equal": -0.0380924,
+          "fixed_95": [
+            -0.0404601,
+            0.0333825
+          ],
+          "omitted": [
+            -0.0062273,
+            0.0126662
+          ],
+          "refit_95": [
+            -0.1703144,
+            0.1839279
+          ]
+        }
+      }
+    }
+  },
+  "COAD": {
+    "flow": {
+      "primary": 461,
+      "allowed": 456,
+      "known": 456,
+      "eligible": 426,
+      "positive": 179,
+      "mapped": 426,
+      "sites": 25,
+      "smallest_training": 280
+    },
+    "status": "estimated",
+    "result": {
+      "sample": {
+        "people": 423,
+        "paired_people": 413,
+        "informative_sites": 16,
+        "pairs": 6606,
+        "effective_sites": 1.8192305,
+        "maximum_share": 0.7326673
+      },
+      "valid_deletions": 25,
+      "models": {
+        "anchor": {
+          "points": 3855.0,
+          "auc": 0.5835604
+        },
+        "direct": {
+          "points": 3889.0,
+          "auc": 0.5887072
+        },
+        "graph": {
+          "points": 3914.0,
+          "auc": 0.5924917
+        },
+        "diagonal": {
+          "points": 3853.0,
+          "auc": 0.5832576
+        }
+      },
+      "comparisons": {
+        "direct_added": {
+          "delta": 0.0051468,
+          "equal": -0.0008285,
+          "fixed_95": [
+            -0.0145803,
+            0.0090529
+          ],
+          "omitted": [
+            -0.00453,
+            0.0066605
+          ],
+          "refit_95": [
+            -0.0443187,
+            0.0546123
+          ]
+        },
+        "graph_added": {
+          "delta": 0.0089313,
+          "equal": 0.0019278,
+          "fixed_95": [
+            -0.0159155,
+            0.0132227
+          ],
+          "omitted": [
+            -0.002265,
+            0.0105328
+          ],
+          "refit_95": [
+            -0.0566866,
+            0.0745492
+          ]
+        },
+        "graph_vs_direct": {
+          "delta": 0.0037844,
+          "equal": 0.0027563,
+          "fixed_95": [
+            -0.00712,
+            0.0093726
+          ],
+          "omitted": [
+            0.002265,
+            0.0046168
+          ],
+          "refit_95": [
+            -0.0285818,
+            0.0361507
+          ]
+        },
+        "direct_vs_diag": {
+          "delta": 0.0054496,
+          "equal": 0.0003694,
+          "fixed_95": [
+            -0.0129956,
+            0.0095331
+          ],
+          "omitted": [
+            -0.0033975,
+            0.0068154
+          ],
+          "refit_95": [
+            -0.0441729,
+            0.0550721
+          ]
+        },
+        "graph_vs_diag": {
+          "delta": 0.009234,
+          "equal": 0.0031257,
+          "fixed_95": [
+            -0.014678,
+            0.0140044
+          ],
+          "omitted": [
+            -0.0011325,
+            0.0106877
+          ],
+          "refit_95": [
+            -0.0564152,
+            0.0748833
+          ]
+        }
+      }
+    }
+  },
+  "READ": {
+    "flow": {
+      "primary": 170,
+      "allowed": 168,
+      "known": 165,
+      "eligible": 149,
+      "positive": 71,
+      "mapped": 149,
+      "sites": 13,
+      "smallest_training": 82
+    },
+    "status": "insufficient_training",
+    "result": null
+  },
+  "PRAD": {
+    "flow": {
+      "primary": 500,
+      "allowed": 498,
+      "known": 498,
+      "eligible": 488,
+      "positive": 203,
+      "mapped": 486,
+      "sites": 32,
+      "smallest_training": 392
+    },
+    "status": "estimated",
+    "result": {
+      "sample": {
+        "people": 435,
+        "paired_people": 419,
+        "informative_sites": 21,
+        "pairs": 3295,
+        "effective_sites": 4.1488005,
+        "maximum_share": 0.4118361
+      },
+      "valid_deletions": 32,
+      "models": {
+        "anchor": {
+          "points": 2385.0,
+          "auc": 0.723824
+        },
+        "direct": {
+          "points": 2405.0,
+          "auc": 0.7298938
+        },
+        "graph": {
+          "points": 2388.0,
+          "auc": 0.7247344
+        },
+        "diagonal": {
+          "points": 2390.0,
+          "auc": 0.7253414
+        }
+      },
+      "comparisons": {
+        "direct_added": {
+          "delta": 0.0060698,
+          "equal": -0.0012615,
+          "fixed_95": [
+            -0.0062691,
+            0.0270401
+          ],
+          "omitted": [
+            0.0022875,
+            0.0170279
+          ],
+          "refit_95": [
+            -0.024257,
+            0.0363966
+          ]
+        },
+        "graph_added": {
+          "delta": 0.0009105,
+          "equal": 0.0030337,
+          "fixed_95": [
+            -0.0153343,
+            0.0343487
+          ],
+          "omitted": [
+            -0.0041935,
+            0.0165119
+          ],
+          "refit_95": [
+            -0.0457112,
+            0.0475321
+          ]
+        },
+        "graph_vs_direct": {
+          "delta": -0.0051593,
+          "equal": 0.0042953,
+          "fixed_95": [
+            -0.010349,
+            0.0106534
+          ],
+          "omitted": [
+            -0.0080645,
+            -0.000516
+          ],
+          "refit_95": [
+            -0.0447964,
+            0.0344777
+          ]
+        },
+        "direct_vs_diag": {
+          "delta": 0.0045524,
+          "equal": -0.00258,
+          "fixed_95": [
+            -0.0074652,
+            0.0237251
+          ],
+          "omitted": [
+            0.0003812,
+            0.0149639
+          ],
+          "refit_95": [
+            -0.02706,
+            0.0361647
+          ]
+        },
+        "graph_vs_diag": {
+          "delta": -0.000607,
+          "equal": 0.0017153,
+          "fixed_95": [
+            -0.01616,
+            0.0286313
+          ],
+          "omitted": [
+            -0.0042442,
+            0.0144479
+          ],
+          "refit_95": [
+            -0.0491035,
+            0.0478895
+          ]
+        }
+      }
+    }
+  },
+  "OV": {
+    "flow": {
+      "primary": 596,
+      "allowed": 583,
+      "known": 578,
+      "eligible": 401,
+      "positive": 63,
+      "mapped": 401,
+      "sites": 20,
+      "smallest_training": 319
+    },
+    "status": "estimated",
+    "result": {
+      "sample": {
+        "people": 397,
+        "paired_people": 368,
+        "informative_sites": 13,
+        "pairs": 2308,
+        "effective_sites": 2.7307029,
+        "maximum_share": 0.5779896
+      },
+      "valid_deletions": 20,
+      "models": {
+        "anchor": {
+          "points": 1281.0,
+          "auc": 0.555026
+        },
+        "direct": {
+          "points": 1227.0,
+          "auc": 0.5316291
+        },
+        "graph": {
+          "points": 1157.0,
+          "auc": 0.5012998
+        },
+        "diagonal": {
+          "points": 1277.0,
+          "auc": 0.5532929
+        }
+      },
+      "comparisons": {
+        "direct_added": {
+          "delta": -0.0233969,
+          "equal": -0.0228372,
+          "fixed_95": [
+            -0.0483281,
+            0.0114173
+          ],
+          "omitted": [
+            -0.0285974,
+            -0.0197368
+          ],
+          "refit_95": [
+            -0.143006,
+            0.0962123
+          ]
+        },
+        "graph_added": {
+          "delta": -0.0537262,
+          "equal": -0.0548636,
+          "fixed_95": [
+            -0.086023,
+            0.0048029
+          ],
+          "omitted": [
+            -0.0621879,
+            -0.0441478
+          ],
+          "refit_95": [
+            -0.3193858,
+            0.2119335
+          ]
+        },
+        "graph_vs_direct": {
+          "delta": -0.0303293,
+          "equal": -0.0320264,
+          "fixed_95": [
+            -0.0407802,
+            -0.0040313
+          ],
+          "omitted": [
+            -0.0335906,
+            -0.0225873
+          ],
+          "refit_95": [
+            -0.189264,
+            0.1286055
+          ]
+        },
+        "direct_vs_diag": {
+          "delta": -0.0216638,
+          "equal": -0.0299836,
+          "fixed_95": [
+            -0.0550523,
+            0.0113454
+          ],
+          "omitted": [
+            -0.0272356,
+            -0.0173872
+          ],
+          "refit_95": [
+            -0.1399372,
+            0.0966096
+          ]
+        },
+        "graph_vs_diag": {
+          "delta": -0.0519931,
+          "equal": -0.06201,
+          "fixed_95": [
+            -0.0918801,
+            0.0044413
+          ],
+          "omitted": [
+            -0.0608261,
+            -0.0441478
+          ],
+          "refit_95": [
+            -0.3159658,
+            0.2119797
+          ]
+        }
+      }
+    }
+  },
+  "PAAD": {
+    "flow": {
+      "primary": 185,
+      "allowed": 149,
+      "known": 148,
+      "eligible": 138,
+      "positive": 103,
+      "mapped": 136,
+      "sites": 23,
+      "smallest_training": 102
+    },
+    "status": "estimated",
+    "result": {
+      "sample": {
+        "people": 128,
+        "paired_people": 113,
+        "informative_sites": 12,
+        "pairs": 320,
+        "effective_sites": 3.5667015,
+        "maximum_share": 0.46875
+      },
+      "valid_deletions": 7,
+      "models": {
+        "anchor": {
+          "points": 178.0,
+          "auc": 0.55625
+        },
+        "direct": {
+          "points": 170.0,
+          "auc": 0.53125
+        },
+        "graph": {
+          "points": 158.0,
+          "auc": 0.49375
+        },
+        "diagonal": {
+          "points": 177.0,
+          "auc": 0.553125
+        }
+      },
+      "comparisons": {
+        "direct_added": {
+          "delta": -0.025,
+          "equal": -0.04,
+          "fixed_95": [
+            -0.0833333,
+            0.0044645
+          ],
+          "omitted": [
+            -0.0384615,
+            -0.0168919
+          ],
+          "refit_95": null
+        },
+        "graph_added": {
+          "delta": -0.0625,
+          "equal": -0.1484259,
+          "fixed_95": [
+            -0.1239669,
+            -0.033557
+          ],
+          "omitted": [
+            -0.0769231,
+            -0.056338
+          ],
+          "refit_95": null
+        },
+        "graph_vs_direct": {
+          "delta": -0.0375,
+          "equal": -0.1084259,
+          "fixed_95": [
+            -0.0671642,
+            -0.0137615
+          ],
+          "omitted": [
+            -0.0439189,
+            -0.0322581
+          ],
+          "refit_95": null
+        },
+        "direct_vs_diag": {
+          "delta": -0.021875,
+          "equal": -0.0394444,
+          "fixed_95": [
+            -0.0833333,
+            0.0059524
+          ],
+          "omitted": [
+            -0.0352941,
+            -0.0135135
+          ],
+          "refit_95": null
+        },
+        "graph_vs_diag": {
+          "delta": -0.059375,
+          "equal": -0.1478704,
+          "fixed_95": [
+            -0.1239669,
+            -0.0323876
+          ],
+          "omitted": [
+            -0.0730769,
+            -0.0528169
+          ],
+          "refit_95": null
+        }
+      }
+    }
+  },
+  "COAD_READ": {
+    "flow": {
+      "primary": 170,
+      "allowed": 168,
+      "known": 165,
+      "eligible": 149,
+      "positive": 71,
+      "mapped": 149,
+      "sites": 13,
+      "smallest_training": 426
+    },
+    "status": "transfer",
+    "result": {
+      "sample": {
+        "people": 146,
+        "paired_people": 140,
+        "informative_sites": 9,
+        "pairs": 1206,
+        "effective_sites": 1.483976,
+        "maximum_share": 0.8159204
+      },
+      "valid_deletions": null,
+      "models": {
+        "anchor": {
+          "points": 742.0,
+          "auc": 0.615257
+        },
+        "direct": {
+          "points": 712.0,
+          "auc": 0.5903814
+        },
+        "graph": {
+          "points": 688.0,
+          "auc": 0.5704809
+        },
+        "diagonal": {
+          "points": 741.0,
+          "auc": 0.6144279
+        }
+      },
+      "comparisons": {
+        "direct_added": {
+          "delta": -0.0248756,
+          "equal": -0.0937679,
+          "fixed_95": [
+            -0.116469,
+            -0.0111592
+          ],
+          "omitted": [
+            -0.0765766,
+            -0.0191972
+          ],
+          "refit_95": null
+        },
+        "graph_added": {
+          "delta": -0.0447761,
+          "equal": -0.1046207,
+          "fixed_95": [
+            -0.1791931,
+            -0.0253827
+          ],
+          "omitted": [
+            -0.1171171,
+            -0.034904
+          ],
+          "refit_95": null
+        },
+        "graph_vs_direct": {
+          "delta": -0.0199005,
+          "equal": -0.0108528,
+          "fixed_95": [
+            -0.0676329,
+            -0.009901
+          ],
+          "omitted": [
+            -0.0405405,
+            -0.0157068
+          ],
+          "refit_95": null
+        },
+        "direct_vs_diag": {
+          "delta": -0.0240464,
+          "equal": -0.093655,
+          "fixed_95": [
+            -0.116469,
+            -0.0102988
+          ],
+          "omitted": [
+            -0.0765766,
+            -0.0183246
+          ],
+          "refit_95": null
+        },
+        "graph_vs_diag": {
+          "delta": -0.0439469,
+          "equal": -0.1045078,
+          "fixed_95": [
+            -0.1791931,
+            -0.0245293
+          ],
+          "omitted": [
+            -0.1171171,
+            -0.0340314
+          ],
+          "refit_95": null
+        }
+      }
+    }
+  }
+}

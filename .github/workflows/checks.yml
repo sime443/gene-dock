@@ -1,0 +1,42 @@
+name: Gene Dock checks
+
+'on':
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # The checksum manifest describes a release snapshot. Ordinary changes can
+      # be tested before a maintainer reviews and refreshes that manifest.
+      - name: Check release contents
+        if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')
+        run: python -B -m genedock verify --strict
+
+      - name: Install pinned dependencies
+        run: "python -m pip install --only-binary=:all: -r requirements.txt"
+      - name: Run tests
+        run: python -B -m unittest discover -s tests
+      - name: Rebuild the audit and verify a fictional study
+        run: |
+          python -B -m genedock.audit tables "$RUNNER_TEMP/audit"
+          diff -r audit/results "$RUNNER_TEMP/audit"
+          python -B -m genedock.shift demo OV "$RUNNER_TEMP/demo"
+          python -B -m genedock verify-run "$RUNNER_TEMP/demo"

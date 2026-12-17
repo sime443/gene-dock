@@ -1,0 +1,6 @@
+stage,people,positive,negative,sites,sites_with_both_labels,opposite_label_pairs
+classified,578,88,490,20,14,4556
+matched,401,63,338,20,13,2340
+mapped,401,63,338,20,13,2340
+mixed,397,63,334,20,13,2308
+scored,368,62,306,13,13,2308

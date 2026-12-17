@@ -1,0 +1,7 @@
+{
+  "project": "LIHC",
+  "name": "Liver hepatocellular carcinoma",
+  "group": "Digestive",
+  "review": "Check histology, baseline collection time and how missing assessments were recorded at each site.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-LIHC"
+}

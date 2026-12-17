@@ -1,0 +1,7 @@
+{
+  "project": "LUSC",
+  "name": "Lung squamous cell carcinoma",
+  "group": "Lung",
+  "review": "Use a single histology and verify that a difference in specimen processing does not define the outcome.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-LUSC"
+}

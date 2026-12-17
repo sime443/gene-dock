@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Gene Dock V3.5 | Model selection and robustness</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:#16323b;font:16px/1.5 system-ui,sans-serif}
+.wrap{width:min(1090px,100%);margin:auto;padding:0 26px}
+header{background:#102f38;color:white;padding:24px 0 34px;border-bottom:4px solid #66cfb7}
+.brand,nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+.brand,.kicker{font-size:.76rem;text-transform:uppercase;letter-spacing:.11em;font-weight:720}
+.brand{color:#a6eddf}.kicker{color:#09685d;margin:0 0 7px}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{line-height:1.16;letter-spacing:-.035em}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);margin:24px 0 14px}
+h2{font-size:clamp(1.38rem,3vw,1.85rem);margin-bottom:10px}
+h3{font-size:1.25rem;margin:0 0 5px}h4{font-size:1.01rem;margin:18px 0 6px}
+p{max-width:92ch}p+p{margin-top:11px}
+header p{color:#e2f1f3;font-size:1.06rem;max-width:82ch}
+nav{background:white;border-bottom:1px solid #d4e0de}nav .wrap{justify-content:flex-start;gap:0 24px}
+nav a{padding:12px 0;color:#155950;text-decoration:none;font-weight:660;font-size:.9rem}
+nav a:hover,summary:hover{text-decoration:underline}
+section{margin:28px 0;scroll-margin-top:14px}
+.box,.duo article,details{background:white;border:1px solid #cededb;border-radius:12px;padding:22px 24px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}
+.duo article{min-width:0;padding:18px 20px}.duo p{font-size:.94rem}
+.duo strong{display:block;font-size:1.53rem;line-height:1.17;letter-spacing:-.03em;margin:6px 0 10px}
+.duo h3{color:#075d55;font-size:.99rem;letter-spacing:normal}
+.note,small{font-size:.88rem;color:#425f67}small{display:block;font-size:.8rem}
+fieldset{border:0;padding:0;margin:8px 0 0;min-width:0}
+legend{font-size:.88rem;font-weight:650;padding:0;margin-bottom:14px}
+.control{display:inline-block;font-weight:660;font-size:.88rem;margin:0 10px 8px 0;min-width:86px}
+input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+label{display:inline-block;font-size:.89rem;font-weight:630;padding:6px 14px;background:#f8faf9;
+border:1px solid #a7bfbb;border-radius:20px;margin:0 6px 8px 0;cursor:pointer}
+label:hover{border-color:#09685d}input:checked+label{background:#105e57;color:#fff;border-color:#105e57}
+input:focus-visible+label,:focus-visible{outline:3px solid #de8a22;outline-offset:2px}
+.view{display:none;margin-top:10px;border-top:1px solid #cadbd7;padding-top:18px}
+.figure{margin:14px 0;font-variant-numeric:tabular-nums}
+.plot{display:grid;grid-template-columns:153px minmax(0,1fr) 186px;align-items:center;
+padding:6px 0;border-top:1px solid #dde8e6;gap:18px;font-size:.93rem}
+.plot .estimate{text-align:right}.estimate b{font-size:1.02rem}
+.plot.axis{border:0;font-size:.79rem;color:#466067}
+.ticks{position:relative;display:flex;justify-content:space-between;font-size:.75rem}
+.ticks span:first-child{transform:translateX(-50%)}.ticks span:last-child{transform:translateX(50%)}
+.ticks span:nth-child(2){position:absolute;left:50%;transform:translateX(-50%)}
+.track{position:relative;height:32px;border-right:1px solid #c8d9d6;
+background:linear-gradient(90deg,#dce6e4 1px,transparent 1px) 0 0/25% 100%}
+.track:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #45666e}
+.track span,.track i{position:absolute;top:50%;background:#017664}
+.track span{height:3px;transform:translateY(-50%)}
+.track i{height:12px;width:12px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px white}
+.loss .track span,.loss .track i{background:#a84926}
+.tie .track i{border:2px solid #496469;background:white}
+.unavailable{color:#597178;background:#f5f7f7;font-size:.85rem;padding:4px 9px}
+.plot.transfer{border-top:2px solid #abc4be}
+.insight{border-left:4px solid #108273;background:#eef7f5;padding:11px 14px;font-size:.94rem;margin:13px 0}
+details{padding:0;margin:10px 0}
+summary{padding:14px 18px;font-weight:660;cursor:pointer}
+details[open] summary{color:#085e56}
+.inside{padding:0 18px 16px}
+.scroll{max-width:100%;overflow:auto;margin:12px 0}
+table{font-size:.86rem;border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums}
+td,th{white-space:nowrap;text-align:right;padding:9px 10px;border-bottom:1px solid #dee9e6}
+th:first-child{text-align:left;position:sticky;left:0;background:white;box-shadow:1px 0 #deebe8}
+thead th,thead th:first-child{background:#e9f1ef;color:#33545d}
+tbody tr:hover td,tbody tr:hover th{background:#f2f8f6}
+tbody th{font-weight:610}
+footer{padding:24px 0;background:#deebe8;font-size:.86rem;color:#35555d}
+@media(max-width:755px){
+body{font-size:15px}.wrap{padding:0 15px}
+header{padding:18px 0 23px}header p{font-size:.98rem}.brand{font-size:.69rem}h1{margin:15px 0 12px}
+nav .wrap{gap:0 16px}nav a{font-size:.79rem;padding:8px 0}
+section{margin:21px 0}.duo{grid-template-columns:1fr;gap:10px}.box,.duo article{padding:15px 14px}
+.duo strong{font-size:1.3rem}.plot{grid-template-columns:1fr auto;gap:3px 5px;font-size:.86rem}
+.track,.ticks{grid-column:1/-1;grid-row:2;margin:0 20px;height:28px}
+.axis .ticks{height:17px}.axis>span{display:none}.plot.axis{padding-bottom:3px}
+.unavailable{display:none}.estimate b{font-size:.93rem}.estimate small{font-size:.74rem}
+.control{display:block;font-size:.82rem;margin:3px 0 6px}
+label{font-size:.8rem;padding:6px 9px;margin:0 5px 6px 0}
+summary{padding:13px}.inside{padding:0 12px 14px}.note{font-size:.85rem}
+}
+@media print{
+*{print-color-adjust:exact}body{font-size:9pt;background:white}.wrap{padding:0}
+header{background:white;color:#16323b;padding:0 0 10px}header p,.brand{color:#285158;font-size:9pt}
+h1{font-size:20pt;margin:9px 0}h2{font-size:15pt}h3{font-size:12pt}
+nav,.control,label,legend,fieldset>br{display:none}.box,.duo article{padding:8px 10px}
+.duo{grid-template-columns:1fr 1fr;gap:10px}.duo strong{font-size:13pt}
+.duo p,.note,.insight{font-size:9pt}section{margin:14px 0}
+.figure,.duo article,tr{break-inside:avoid}
+.plot{grid-template-columns:110px 1fr 150px;padding:3px 0}
+.track,.ticks{grid-column:auto;grid-row:auto;margin:0;height:18px}
+.plot.axis>span{display:block}.unavailable{display:block}
+.estimate b,.plot{font-size:9pt}.estimate small{font-size:7pt}
+.scroll{overflow:visible}td,th{font-size:7.5pt;padding:3px 4px;white-space:normal}
+th:first-child{position:static}footer{font-size:8pt}
+}
+#restricted:checked~#adaptive:checked~#v-restricted_adaptive{display:block}#restricted:checked~#anchor:checked~#v-restricted_anchor{display:block}#restricted:checked~#reference:checked~#v-restricted_reference{display:block}#restricted:checked~#genes:checked~#v-restricted_genes{display:block}#guarded:checked~#adaptive:checked~#v-guarded_adaptive{display:block}#guarded:checked~#anchor:checked~#v-guarded_anchor{display:block}#guarded:checked~#reference:checked~#v-guarded_reference{display:block}#guarded:checked~#genes:checked~#v-guarded_genes{display:block}</style></head><body>
+<header><div class="wrap"><div class="brand"><span>Gene Dock &nbsp; / &nbsp; V3.5</span>
+<span>Retrospective research</span></div>
+<h1>When should a model selector fall back?</h1>
+<p>Neither fallback beat the four-choice selector on pair-weighted AUROC in any of the seven
+supported comparisons. Both used the same 13 models and study records as V3.4.
+The four-model workflow remains the default.</p>
+</div></header>
+<nav aria-label="Report sections"><div class="wrap">
+<a href="#compare">Compare rules</a><a href="#sites">Site effects</a>
+<a href="#scores">Model scores</a><a href="#methods">Methods</a></div></nav>
+<main class="wrap">
+<section id="compare"><div class="kicker">01 &nbsp; / &nbsp; Model selection</div>
+<h2>Two ways to handle an unstable choice</h2>
+<p><b>Adaptive</b> chooses among 13 fixed models. <b>Reference</b> chooses among four without
+network propagation. A choice is stable if its advantage holds when each training site’s
+validation results are left out in turn. The figures below compare each new rule with Adaptive.
+One correctly ordered pair earns one point.</p>
+<div class="duo"><article><h3>Restricted · return to Reference</h3>
+<strong>+73 points in ovarian cancer</strong>
+<p>Keep the Adaptive choice only when it consistently beats Reference. Returning to Reference
+also recovered 22 points in the rectal transfer,
+but the rule lost 14 points in prostate.</p></article>
+<article><h3>Guarded · return to baseline</h3>
+<strong>+6 points in ovarian cancer</strong>
+<p>Keep the Adaptive choice only when it consistently beats the baseline of common gene changes
+and counts. This rule lost 42 points in the
+CPTAC-3 pancreatic study.</p></article></div>
+<p class="insight"><b>The comparator matters.</b> In ovarian cancer, Restricted tied Reference
+and still finished 32 points below baseline.
+Its 95% interval against Adaptive includes zero.</p>
+<div class="box">
+<h3>Change in ranking performance</h3>
+<p class="note">Dots show changes in AUROC. Lines show 95% intervals with predictions held fixed.
+The scale adjusts to each comparison. Open the table below the chart for exact scores and site effects.</p>
+<fieldset><legend>Choose the two approaches to compare</legend>
+<span class="control">Test rule</span><input type="radio" id="restricted" name="rule" aria-controls="v-restricted_adaptive v-restricted_anchor v-restricted_reference v-restricted_genes" checked><label for="restricted">Restricted</label><input type="radio" id="guarded" name="rule" aria-controls="v-guarded_adaptive v-guarded_anchor v-guarded_reference v-guarded_genes"><label for="guarded">Guarded</label><br><span class="control">Compare to</span><input type="radio" id="adaptive" name="other" aria-controls="v-restricted_adaptive v-guarded_adaptive" checked><label for="adaptive">Adaptive</label><input type="radio" id="anchor" name="other" aria-controls="v-restricted_anchor v-guarded_anchor"><label for="anchor">Baseline</label><input type="radio" id="reference" name="other" aria-controls="v-restricted_reference v-guarded_reference"><label for="reference">Reference</label><input type="radio" id="genes" name="other" aria-controls="v-restricted_genes v-guarded_genes"><label for="genes">Exact genes</label><br><div class="view" id="v-restricted_adaptive" role="region" aria-label="Restricted − Adaptive">
+<h3>Restricted − Adaptive</h3><p class="note">A positive change in AUROC favours Restricted.
+A negative change favours Adaptive.</p>
+<div class="figure"><div class="plot axis"><span>Study</span><div class="ticks">
+<span>−0.12</span><span>0</span><span>+0.12</span>
+</div><span class="estimate">Change &amp; 95% interval</span></div><div class="plot tie"><b>Lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot gain"><b>Colon</b>
+<div class="track" aria-hidden="true">
+<span style="left:49.70775%;width:1.87912%"></span>
+<i style="left:50.12617%"></i></div>
+<div class="estimate"><b>+0.00030</b><small>−0.00070 to +0.00381</small></div></div><div class="plot loss"><b>Prostate</b>
+<div class="track" aria-hidden="true">
+<span style="left:44.53088%;width:5.46913%"></span>
+<i style="left:48.22962%"></i></div>
+<div class="estimate"><b>−0.00425</b><small>−0.01313 to 0.00000</small></div></div><div class="plot gain"><b>Ovary</b>
+<div class="track" aria-hidden="true">
+<span style="left:41.89262%;width:30.20142%"></span>
+<i style="left:63.17879%"></i></div>
+<div class="estimate"><b>+0.03163</b><small>−0.01946 to +0.05303</small></div></div><div class="plot"><b>Pancreas</b><div class="unavailable">No supported pairs</div><div class="estimate">Fallback only</div></div><div class="plot gain transfer"><b>Colon → rectum</b>
+<div class="track" aria-hidden="true">
+<span style="left:51.86292%;width:46.21400%"></span>
+<i style="left:57.60088%"></i></div>
+<div class="estimate"><b>+0.01824</b><small>+0.00447 to +0.11538</small></div></div><div class="plot tie transfer"><b>CPTAC-3 lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot tie"><b>CPTAC-3 pancreas</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div></div>
+<p class="insight"><b>Restricted against Adaptive</b> &nbsp;·&nbsp;
+Higher in <b>3</b> comparisons, lower in <b>1</b> and tied in <b>3</b>.
+These counts describe the direction of the estimates. Studies differ in size and share some training data.</p>
+<details><summary>Restricted − Adaptive · scores, ranking points and site sensitivity</summary><div class="inside">
+<p class="note">The first two scores are AUROCs. Each correctly ordered pair earns one point and a tie earns half.
+The last two columns show changes in AUROC when sites count equally and the range after omitting one scoring site at a time.
+Dashes mark unavailable comparisons.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Restricted − Adaptive details"><table aria-label="Restricted − Adaptive details"><thead><tr><th scope="col">Study</th><th scope="col">Pairs</th><th scope="col">Restricted</th><th scope="col">Adaptive</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>3,379</td><td>0.52205</td><td>0.52205</td><td>0</td><td>0</td><td>0</td><td>0.00000</td><td>0.00000 to 0.00000</td></tr><tr><th scope="row">Colon</th><td>6,606</td><td>0.58174</td><td>0.58144</td><td>19</td><td>17</td><td>+2</td><td>−0.00012</td><td>0.00000 to +0.00113</td></tr><tr><th scope="row">Prostate</th><td>3,295</td><td>0.72838</td><td>0.73263</td><td>9</td><td>23</td><td>−14</td><td>−0.00330</td><td>−0.00722 to −0.00038</td></tr><tr><th scope="row">Ovary</th><td>2,308</td><td>0.54116</td><td>0.50953</td><td>250</td><td>177</td><td>+73</td><td>+0.00468</td><td>−0.00719 to +0.04204</td></tr><tr><th scope="row">Pancreas</th><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1,206</td><td>0.60531</td><td>0.58706</td><td>63</td><td>41</td><td>+22</td><td>+0.01808</td><td>+0.00960 to +0.07207</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>10,842</td><td>0.58393</td><td>0.58393</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>3,776</td><td>0.54661</td><td>0.54661</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr></tbody></table></div></div></details></div><div class="view" id="v-restricted_anchor" role="region" aria-label="Restricted − Baseline">
+<h3>Restricted − Baseline</h3><p class="note">A positive change in AUROC favours Restricted.
+A negative change favours Baseline.</p>
+<div class="figure"><div class="plot axis"><span>Study</span><div class="ticks">
+<span>−0.06</span><span>0</span><span>+0.06</span>
+</div><span class="estimate">Change &amp; 95% interval</span></div><div class="plot gain"><b>Lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.54275%;width:11.51475%"></span>
+<i style="left:54.93242%"></i></div>
+<div class="estimate"><b>+0.00592</b><small>+0.00065 to +0.01447</small></div></div><div class="plot loss"><b>Colon</b>
+<div class="track" aria-hidden="true">
+<span style="left:33.27292%;width:17.89125%"></span>
+<i style="left:48.48625%"></i></div>
+<div class="estimate"><b>−0.00182</b><small>−0.02007 to +0.00140</small></div></div><div class="plot gain"><b>Prostate</b>
+<div class="track" aria-hidden="true">
+<span style="left:48.51950%;width:10.68225%"></span>
+<i style="left:53.79367%"></i></div>
+<div class="estimate"><b>+0.00455</b><small>−0.00178 to +0.01104</small></div></div><div class="plot loss"><b>Ovary</b>
+<div class="track" aria-hidden="true">
+<span style="left:31.37750%;width:18.62250%"></span>
+<i style="left:38.44600%"></i></div>
+<div class="estimate"><b>−0.01386</b><small>−0.02235 to 0.00000</small></div></div><div class="plot"><b>Pancreas</b><div class="unavailable">No supported pairs</div><div class="estimate">Fallback only</div></div><div class="plot loss transfer"><b>Colon → rectum</b>
+<div class="track" aria-hidden="true">
+<span style="left:3.50500%;width:43.41142%"></span>
+<i style="left:41.70817%"></i></div>
+<div class="estimate"><b>−0.00995</b><small>−0.05579 to −0.00370</small></div></div><div class="plot tie transfer"><b>CPTAC-3 lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot gain"><b>CPTAC-3 pancreas</b>
+<div class="track" aria-hidden="true">
+<span style="left:42.49650%;width:36.41417%"></span>
+<i style="left:59.26908%"></i></div>
+<div class="estimate"><b>+0.01112</b><small>−0.00900 to +0.03469</small></div></div></div>
+<p class="insight"><b>Restricted against Baseline</b> &nbsp;·&nbsp;
+Higher in <b>3</b> comparisons, lower in <b>3</b> and tied in <b>1</b>.
+These counts describe the direction of the estimates. Studies differ in size and share some training data.</p>
+<details><summary>Restricted − Baseline · scores, ranking points and site sensitivity</summary><div class="inside">
+<p class="note">The first two scores are AUROCs. Each correctly ordered pair earns one point and a tie earns half.
+The last two columns show changes in AUROC when sites count equally and the range after omitting one scoring site at a time.
+Dashes mark unavailable comparisons.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Restricted − Baseline details"><table aria-label="Restricted − Baseline details"><thead><tr><th scope="col">Study</th><th scope="col">Pairs</th><th scope="col">Restricted</th><th scope="col">Baseline</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>3,379</td><td>0.52205</td><td>0.51613</td><td>74</td><td>54</td><td>+20</td><td>+0.00060</td><td>+0.00478 to +0.01038</td></tr><tr><th scope="row">Colon</th><td>6,606</td><td>0.58174</td><td>0.58356</td><td>17</td><td>29</td><td>−12</td><td>−0.01112</td><td>−0.00679 to −0.00046</td></tr><tr><th scope="row">Prostate</th><td>3,295</td><td>0.72838</td><td>0.72382</td><td>38</td><td>23</td><td>+15</td><td>+0.00656</td><td>+0.00290 to +0.00572</td></tr><tr><th scope="row">Ovary</th><td>2,308</td><td>0.54116</td><td>0.55503</td><td>69</td><td>101</td><td>−32</td><td>−0.00468</td><td>−0.01456 to −0.01051</td></tr><tr><th scope="row">Pancreas</th><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1,206</td><td>0.60531</td><td>0.61526</td><td>31</td><td>43</td><td>−12</td><td>−0.04130</td><td>−0.03604 to −0.00698</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>10,842</td><td>0.58393</td><td>0.58393</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>3,776</td><td>0.54661</td><td>0.53549</td><td>99</td><td>57</td><td>+42</td><td>—</td><td>—</td></tr></tbody></table></div></div></details></div><div class="view" id="v-restricted_reference" role="region" aria-label="Restricted − Reference">
+<h3>Restricted − Reference</h3><p class="note">A positive change in AUROC favours Restricted.
+A negative change favours Reference.</p>
+<div class="figure"><div class="plot axis"><span>Study</span><div class="ticks">
+<span>−0.01</span><span>0</span><span>+0.01</span>
+</div><span class="estimate">Change &amp; 95% interval</span></div><div class="plot tie"><b>Lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot loss"><b>Colon</b>
+<div class="track" aria-hidden="true">
+<span style="left:8.01850%;width:44.63850%"></span>
+<i style="left:46.21550%"></i></div>
+<div class="estimate"><b>−0.00076</b><small>−0.00840 to +0.00053</small></div></div><div class="plot tie"><b>Prostate</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot tie"><b>Ovary</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot"><b>Pancreas</b><div class="unavailable">No supported pairs</div><div class="estimate">Fallback only</div></div><div class="plot tie transfer"><b>Colon → rectum</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot tie transfer"><b>CPTAC-3 lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot tie"><b>CPTAC-3 pancreas</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div></div>
+<p class="insight"><b>Restricted against Reference</b> &nbsp;·&nbsp;
+Higher in <b>0</b> comparisons, lower in <b>1</b> and tied in <b>6</b>.
+These counts describe the direction of the estimates. Studies differ in size and share some training data.</p>
+<details><summary>Restricted − Reference · scores, ranking points and site sensitivity</summary><div class="inside">
+<p class="note">The first two scores are AUROCs. Each correctly ordered pair earns one point and a tie earns half.
+The last two columns show changes in AUROC when sites count equally and the range after omitting one scoring site at a time.
+Dashes mark unavailable comparisons.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Restricted − Reference details"><table aria-label="Restricted − Reference details"><thead><tr><th scope="col">Study</th><th scope="col">Pairs</th><th scope="col">Restricted</th><th scope="col">Reference</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>3,379</td><td>0.52205</td><td>0.52205</td><td>0</td><td>0</td><td>0</td><td>0.00000</td><td>0.00000 to 0.00000</td></tr><tr><th scope="row">Colon</th><td>6,606</td><td>0.58174</td><td>0.58250</td><td>5</td><td>10</td><td>−5</td><td>+0.00301</td><td>−0.00283 to −0.00015</td></tr><tr><th scope="row">Prostate</th><td>3,295</td><td>0.72838</td><td>0.72838</td><td>1</td><td>1</td><td>0</td><td>0.00000</td><td>0.00000 to 0.00000</td></tr><tr><th scope="row">Ovary</th><td>2,308</td><td>0.54116</td><td>0.54116</td><td>0</td><td>0</td><td>0</td><td>0.00000</td><td>0.00000 to 0.00000</td></tr><tr><th scope="row">Pancreas</th><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1,206</td><td>0.60531</td><td>0.60531</td><td>0</td><td>0</td><td>0</td><td>0.00000</td><td>0.00000 to 0.00000</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>10,842</td><td>0.58393</td><td>0.58393</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>3,776</td><td>0.54661</td><td>0.54661</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr></tbody></table></div></div></details></div><div class="view" id="v-restricted_genes" role="region" aria-label="Restricted − Exact genes">
+<h3>Restricted − Exact genes</h3><p class="note">A positive change in AUROC favours Restricted.
+A negative change favours Exact genes.</p>
+<div class="figure"><div class="plot axis"><span>Study</span><div class="ticks">
+<span>−0.03</span><span>0</span><span>+0.03</span>
+</div><span class="estimate">Change &amp; 95% interval</span></div><div class="plot loss"><b>Lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:39.92583%;width:18.05283%"></span>
+<i style="left:45.56083%"></i></div>
+<div class="estimate"><b>−0.00266</b><small>−0.00604 to +0.00479</small></div></div><div class="plot loss"><b>Colon</b>
+<div class="track" aria-hidden="true">
+<span style="left:9.13050%;width:37.65950%"></span>
+<i style="left:42.43117%"></i></div>
+<div class="estimate"><b>−0.00454</b><small>−0.02452 to −0.00193</small></div></div><div class="plot loss"><b>Prostate</b>
+<div class="track" aria-hidden="true">
+<span style="left:33.61983%;width:16.38017%"></span>
+<i style="left:44.43600%"></i></div>
+<div class="estimate"><b>−0.00334</b><small>−0.00983 to 0.00000</small></div></div><div class="plot loss"><b>Ovary</b>
+<div class="track" aria-hidden="true">
+<span style="left:22.67767%;width:28.30417%"></span>
+<i style="left:44.94517%"></i></div>
+<div class="estimate"><b>−0.00303</b><small>−0.01639 to +0.00059</small></div></div><div class="plot"><b>Pancreas</b><div class="unavailable">No supported pairs</div><div class="estimate">Fallback only</div></div><div class="plot tie transfer"><b>Colon → rectum</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot loss transfer"><b>CPTAC-3 lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:13.10267%;width:61.80050%"></span>
+<i style="left:44.15850%"></i></div>
+<div class="estimate"><b>−0.00350</b><small>−0.02214 to +0.01494</small></div></div><div class="plot tie"><b>CPTAC-3 pancreas</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div></div>
+<p class="insight"><b>Restricted against Exact genes</b> &nbsp;·&nbsp;
+Higher in <b>0</b> comparisons, lower in <b>5</b> and tied in <b>2</b>.
+These counts describe the direction of the estimates. Studies differ in size and share some training data.</p>
+<details><summary>Restricted − Exact genes · scores, ranking points and site sensitivity</summary><div class="inside">
+<p class="note">The first two scores are AUROCs. Each correctly ordered pair earns one point and a tie earns half.
+The last two columns show changes in AUROC when sites count equally and the range after omitting one scoring site at a time.
+Dashes mark unavailable comparisons.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Restricted − Exact genes details"><table aria-label="Restricted − Exact genes details"><thead><tr><th scope="col">Study</th><th scope="col">Pairs</th><th scope="col">Restricted</th><th scope="col">Exact genes</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>3,379</td><td>0.52205</td><td>0.52471</td><td>55</td><td>64</td><td>−9</td><td>+0.00124</td><td>−0.00358 to +0.00156</td></tr><tr><th scope="row">Colon</th><td>6,606</td><td>0.58174</td><td>0.58629</td><td>97</td><td>127</td><td>−30</td><td>−0.01380</td><td>−0.01359 to −0.00360</td></tr><tr><th scope="row">Prostate</th><td>3,295</td><td>0.72838</td><td>0.73171</td><td>2</td><td>13</td><td>−11</td><td>−0.00503</td><td>−0.00568 to −0.00076</td></tr><tr><th scope="row">Ovary</th><td>2,308</td><td>0.54116</td><td>0.54419</td><td>44</td><td>51</td><td>−7</td><td>−0.02057</td><td>−0.00719 to −0.00091</td></tr><tr><th scope="row">Pancreas</th><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1,206</td><td>0.60531</td><td>0.60531</td><td>0</td><td>0</td><td>0</td><td>0.00000</td><td>0.00000 to 0.00000</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>10,842</td><td>0.58393</td><td>0.58744</td><td>298</td><td>336</td><td>−38</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>3,776</td><td>0.54661</td><td>0.54661</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr></tbody></table></div></div></details></div><div class="view" id="v-guarded_adaptive" role="region" aria-label="Guarded − Adaptive">
+<h3>Guarded − Adaptive</h3><p class="note">A positive change in AUROC favours Guarded.
+A negative change favours Adaptive.</p>
+<div class="figure"><div class="plot axis"><span>Study</span><div class="ticks">
+<span>−0.04</span><span>0</span><span>+0.04</span>
+</div><span class="estimate">Change &amp; 95% interval</span></div><div class="plot loss"><b>Lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:33.75163%;width:15.85350%"></span>
+<i style="left:44.08113%"></i></div>
+<div class="estimate"><b>−0.00474</b><small>−0.01300 to −0.00032</small></div></div><div class="plot loss"><b>Colon</b>
+<div class="track" aria-hidden="true">
+<span style="left:44.35263%;width:6.59300%"></span>
+<i style="left:49.43238%"></i></div>
+<div class="estimate"><b>−0.00045</b><small>−0.00452 to +0.00076</small></div></div><div class="plot loss"><b>Prostate</b>
+<div class="track" aria-hidden="true">
+<span style="left:29.31162%;width:19.29688%"></span>
+<i style="left:39.37788%"></i></div>
+<div class="estimate"><b>−0.00850</b><small>−0.01655 to −0.00111</small></div></div><div class="plot gain"><b>Ovary</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:16.63000%"></span>
+<i style="left:53.24963%"></i></div>
+<div class="estimate"><b>+0.00260</b><small>0.00000 to +0.01330</small></div></div><div class="plot"><b>Pancreas</b><div class="unavailable">No supported pairs</div><div class="estimate">Fallback only</div></div><div class="plot tie transfer"><b>Colon → rectum</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot tie transfer"><b>CPTAC-3 lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot loss"><b>CPTAC-3 pancreas</b>
+<div class="track" aria-hidden="true">
+<span style="left:6.63400%;width:54.62125%"></span>
+<i style="left:36.09638%"></i></div>
+<div class="estimate"><b>−0.01112</b><small>−0.03469 to +0.00900</small></div></div></div>
+<p class="insight"><b>Guarded against Adaptive</b> &nbsp;·&nbsp;
+Higher in <b>1</b> comparisons, lower in <b>4</b> and tied in <b>2</b>.
+These counts describe the direction of the estimates. Studies differ in size and share some training data.</p>
+<details><summary>Guarded − Adaptive · scores, ranking points and site sensitivity</summary><div class="inside">
+<p class="note">The first two scores are AUROCs. Each correctly ordered pair earns one point and a tie earns half.
+The last two columns show changes in AUROC when sites count equally and the range after omitting one scoring site at a time.
+Dashes mark unavailable comparisons.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Guarded − Adaptive details"><table aria-label="Guarded − Adaptive details"><thead><tr><th scope="col">Study</th><th scope="col">Pairs</th><th scope="col">Guarded</th><th scope="col">Adaptive</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>3,379</td><td>0.51731</td><td>0.52205</td><td>38</td><td>54</td><td>−16</td><td>−0.00323</td><td>−0.00830 to −0.00350</td></tr><tr><th scope="row">Colon</th><td>6,606</td><td>0.58099</td><td>0.58144</td><td>17</td><td>20</td><td>−3</td><td>−0.00276</td><td>−0.00170 to 0.00000</td></tr><tr><th scope="row">Prostate</th><td>3,295</td><td>0.72413</td><td>0.73263</td><td>19</td><td>47</td><td>−28</td><td>−0.01457</td><td>−0.01032 to −0.00572</td></tr><tr><th scope="row">Ovary</th><td>2,308</td><td>0.51213</td><td>0.50953</td><td>22</td><td>16</td><td>+6</td><td>+0.00365</td><td>+0.00091 to +0.00616</td></tr><tr><th scope="row">Pancreas</th><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1,206</td><td>0.58706</td><td>0.58706</td><td>0</td><td>0</td><td>0</td><td>0.00000</td><td>0.00000 to 0.00000</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>10,842</td><td>0.58393</td><td>0.58393</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>3,776</td><td>0.53549</td><td>0.54661</td><td>57</td><td>99</td><td>−42</td><td>—</td><td>—</td></tr></tbody></table></div></div></details></div><div class="view" id="v-guarded_anchor" role="region" aria-label="Guarded − Baseline">
+<h3>Guarded − Baseline</h3><p class="note">A positive change in AUROC favours Guarded.
+A negative change favours Baseline.</p>
+<div class="figure"><div class="plot axis"><span>Study</span><div class="ticks">
+<span>−0.17</span><span>0</span><span>+0.17</span>
+</div><span class="estimate">Change &amp; 95% interval</span></div><div class="plot gain"><b>Lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:49.35415%;width:2.32115%"></span>
+<i style="left:50.34818%"></i></div>
+<div class="estimate"><b>+0.00118</b><small>−0.00220 to +0.00570</small></div></div><div class="plot loss"><b>Colon</b>
+<div class="track" aria-hidden="true">
+<span style="left:43.31541%;width:6.63121%"></span>
+<i style="left:49.24312%"></i></div>
+<div class="estimate"><b>−0.00257</b><small>−0.02273 to −0.00018</small></div></div><div class="plot gain"><b>Prostate</b>
+<div class="track" aria-hidden="true">
+<span style="left:49.07359%;width:2.00644%"></span>
+<i style="left:50.08926%"></i></div>
+<div class="estimate"><b>+0.00030</b><small>−0.00315 to +0.00367</small></div></div><div class="plot loss"><b>Ovary</b>
+<div class="track" aria-hidden="true">
+<span style="left:30.92203%;width:19.07797%"></span>
+<i style="left:37.38403%"></i></div>
+<div class="estimate"><b>−0.04289</b><small>−0.06487 to 0.00000</small></div></div><div class="plot"><b>Pancreas</b><div class="unavailable">No supported pairs</div><div class="estimate">Fallback only</div></div><div class="plot loss transfer"><b>Colon → rectum</b>
+<div class="track" aria-hidden="true">
+<span style="left:1.20300%;width:46.18918%"></span>
+<i style="left:41.70812%"></i></div>
+<div class="estimate"><b>−0.02819</b><small>−0.16591 to −0.00887</small></div></div><div class="plot tie transfer"><b>CPTAC-3 lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot tie"><b>CPTAC-3 pancreas</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div></div>
+<p class="insight"><b>Guarded against Baseline</b> &nbsp;·&nbsp;
+Higher in <b>2</b> comparisons, lower in <b>3</b> and tied in <b>2</b>.
+These counts describe the direction of the estimates. Studies differ in size and share some training data.</p>
+<details><summary>Guarded − Baseline · scores, ranking points and site sensitivity</summary><div class="inside">
+<p class="note">The first two scores are AUROCs. Each correctly ordered pair earns one point and a tie earns half.
+The last two columns show changes in AUROC when sites count equally and the range after omitting one scoring site at a time.
+Dashes mark unavailable comparisons.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Guarded − Baseline details"><table aria-label="Guarded − Baseline details"><thead><tr><th scope="col">Study</th><th scope="col">Pairs</th><th scope="col">Guarded</th><th scope="col">Baseline</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>3,379</td><td>0.51731</td><td>0.51613</td><td>20</td><td>16</td><td>+4</td><td>−0.00263</td><td>0.00000 to +0.00208</td></tr><tr><th scope="row">Colon</th><td>6,606</td><td>0.58099</td><td>0.58356</td><td>13</td><td>30</td><td>−17</td><td>−0.01376</td><td>−0.00963 to −0.00124</td></tr><tr><th scope="row">Prostate</th><td>3,295</td><td>0.72413</td><td>0.72382</td><td>13</td><td>12</td><td>+1</td><td>−0.00471</td><td>−0.00065 to +0.00092</td></tr><tr><th scope="row">Ovary</th><td>2,308</td><td>0.51213</td><td>0.55503</td><td>136</td><td>235</td><td>−99</td><td>−0.00571</td><td>−0.04955 to 0.00000</td></tr><tr><th scope="row">Pancreas</th><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1,206</td><td>0.58706</td><td>0.61526</td><td>56</td><td>90</td><td>−34</td><td>−0.05938</td><td>−0.10811 to −0.01658</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>10,842</td><td>0.58393</td><td>0.58393</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>3,776</td><td>0.53549</td><td>0.53549</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr></tbody></table></div></div></details></div><div class="view" id="v-guarded_reference" role="region" aria-label="Guarded − Reference">
+<h3>Guarded − Reference</h3><p class="note">A positive change in AUROC favours Guarded.
+A negative change favours Reference.</p>
+<div class="figure"><div class="plot axis"><span>Study</span><div class="ticks">
+<span>−0.12</span><span>0</span><span>+0.12</span>
+</div><span class="estimate">Change &amp; 95% interval</span></div><div class="plot loss"><b>Lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:44.58387%;width:5.28450%"></span>
+<i style="left:48.02704%"></i></div>
+<div class="estimate"><b>−0.00474</b><small>−0.01300 to −0.00032</small></div></div><div class="plot loss"><b>Colon</b>
+<div class="track" aria-hidden="true">
+<span style="left:44.95654%;width:5.00738%"></span>
+<i style="left:49.36925%"></i></div>
+<div class="estimate"><b>−0.00151</b><small>−0.01210 to −0.00009</small></div></div><div class="plot loss"><b>Prostate</b>
+<div class="track" aria-hidden="true">
+<span style="left:45.77700%;width:4.50192%"></span>
+<i style="left:48.22962%"></i></div>
+<div class="estimate"><b>−0.00425</b><small>−0.01014 to +0.00067</small></div></div><div class="plot loss"><b>Ovary</b>
+<div class="track" aria-hidden="true">
+<span style="left:28.36188%;width:30.90367%"></span>
+<i style="left:37.90438%"></i></div>
+<div class="estimate"><b>−0.02903</b><small>−0.05193 to +0.02224</small></div></div><div class="plot"><b>Pancreas</b><div class="unavailable">No supported pairs</div><div class="estimate">Fallback only</div></div><div class="plot loss transfer"><b>Colon → rectum</b>
+<div class="track" aria-hidden="true">
+<span style="left:1.92308%;width:46.21400%"></span>
+<i style="left:42.39912%"></i></div>
+<div class="estimate"><b>−0.01824</b><small>−0.11538 to −0.00447</small></div></div><div class="plot tie transfer"><b>CPTAC-3 lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:50.00000%;width:0.00000%"></span>
+<i style="left:50.00000%"></i></div>
+<div class="estimate"><b>0.00000</b><small>0.00000 to 0.00000</small></div></div><div class="plot loss"><b>CPTAC-3 pancreas</b>
+<div class="track" aria-hidden="true">
+<span style="left:35.54467%;width:18.20708%"></span>
+<i style="left:45.36546%"></i></div>
+<div class="estimate"><b>−0.01112</b><small>−0.03469 to +0.00900</small></div></div></div>
+<p class="insight"><b>Guarded against Reference</b> &nbsp;·&nbsp;
+Higher in <b>0</b> comparisons, lower in <b>6</b> and tied in <b>1</b>.
+These counts describe the direction of the estimates. Studies differ in size and share some training data.</p>
+<details><summary>Guarded − Reference · scores, ranking points and site sensitivity</summary><div class="inside">
+<p class="note">The first two scores are AUROCs. Each correctly ordered pair earns one point and a tie earns half.
+The last two columns show changes in AUROC when sites count equally and the range after omitting one scoring site at a time.
+Dashes mark unavailable comparisons.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Guarded − Reference details"><table aria-label="Guarded − Reference details"><thead><tr><th scope="col">Study</th><th scope="col">Pairs</th><th scope="col">Guarded</th><th scope="col">Reference</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>3,379</td><td>0.51731</td><td>0.52205</td><td>38</td><td>54</td><td>−16</td><td>−0.00323</td><td>−0.00830 to −0.00350</td></tr><tr><th scope="row">Colon</th><td>6,606</td><td>0.58099</td><td>0.58250</td><td>11</td><td>21</td><td>−10</td><td>+0.00037</td><td>−0.00566 to −0.00091</td></tr><tr><th scope="row">Prostate</th><td>3,295</td><td>0.72413</td><td>0.72838</td><td>12</td><td>26</td><td>−14</td><td>−0.01127</td><td>−0.00534 to −0.00258</td></tr><tr><th scope="row">Ovary</th><td>2,308</td><td>0.51213</td><td>0.54116</td><td>189</td><td>256</td><td>−67</td><td>−0.00103</td><td>−0.03904 to +0.01335</td></tr><tr><th scope="row">Pancreas</th><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1,206</td><td>0.58706</td><td>0.60531</td><td>41</td><td>63</td><td>−22</td><td>−0.01808</td><td>−0.07207 to −0.00960</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>10,842</td><td>0.58393</td><td>0.58393</td><td>0</td><td>0</td><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>3,776</td><td>0.53549</td><td>0.54661</td><td>57</td><td>99</td><td>−42</td><td>—</td><td>—</td></tr></tbody></table></div></div></details></div><div class="view" id="v-guarded_genes" role="region" aria-label="Guarded − Exact genes">
+<h3>Guarded − Exact genes</h3><p class="note">A positive change in AUROC favours Guarded.
+A negative change favours Exact genes.</p>
+<div class="figure"><div class="plot axis"><span>Study</span><div class="ticks">
+<span>−0.12</span><span>0</span><span>+0.12</span>
+</div><span class="estimate">Change &amp; 95% interval</span></div><div class="plot loss"><b>Lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:44.85317%;width:5.14683%"></span>
+<i style="left:46.91725%"></i></div>
+<div class="estimate"><b>−0.00740</b><small>−0.01235 to 0.00000</small></div></div><div class="plot loss"><b>Colon</b>
+<div class="track" aria-hidden="true">
+<span style="left:38.64771%;width:10.39213%"></span>
+<i style="left:47.79242%"></i></div>
+<div class="estimate"><b>−0.00530</b><small>−0.02725 to −0.00230</small></div></div><div class="plot loss"><b>Prostate</b>
+<div class="track" aria-hidden="true">
+<span style="left:43.96946%;width:5.10058%"></span>
+<i style="left:46.83863%"></i></div>
+<div class="estimate"><b>−0.00759</b><small>−0.01447 to −0.00223</small></div></div><div class="plot loss"><b>Ovary</b>
+<div class="track" aria-hidden="true">
+<span style="left:27.71687%;width:29.83938%"></span>
+<i style="left:36.64067%"></i></div>
+<div class="estimate"><b>−0.03206</b><small>−0.05348 to +0.01813</small></div></div><div class="plot"><b>Pancreas</b><div class="unavailable">No supported pairs</div><div class="estimate">Fallback only</div></div><div class="plot loss transfer"><b>Colon → rectum</b>
+<div class="track" aria-hidden="true">
+<span style="left:1.92308%;width:46.21400%"></span>
+<i style="left:42.39912%"></i></div>
+<div class="estimate"><b>−0.01824</b><small>−0.11538 to −0.00447</small></div></div><div class="plot loss transfer"><b>CPTAC-3 lung</b>
+<div class="track" aria-hidden="true">
+<span style="left:40.77567%;width:15.45012%"></span>
+<i style="left:48.53963%"></i></div>
+<div class="estimate"><b>−0.00350</b><small>−0.02214 to +0.01494</small></div></div><div class="plot loss"><b>CPTAC-3 pancreas</b>
+<div class="track" aria-hidden="true">
+<span style="left:35.54467%;width:18.20708%"></span>
+<i style="left:45.36546%"></i></div>
+<div class="estimate"><b>−0.01112</b><small>−0.03469 to +0.00900</small></div></div></div>
+<p class="insight"><b>Guarded against Exact genes</b> &nbsp;·&nbsp;
+Higher in <b>0</b> comparisons, lower in <b>7</b> and tied in <b>0</b>.
+These counts describe the direction of the estimates. Studies differ in size and share some training data.</p>
+<details><summary>Guarded − Exact genes · scores, ranking points and site sensitivity</summary><div class="inside">
+<p class="note">The first two scores are AUROCs. Each correctly ordered pair earns one point and a tie earns half.
+The last two columns show changes in AUROC when sites count equally and the range after omitting one scoring site at a time.
+Dashes mark unavailable comparisons.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Guarded − Exact genes details"><table aria-label="Guarded − Exact genes details"><thead><tr><th scope="col">Study</th><th scope="col">Pairs</th><th scope="col">Guarded</th><th scope="col">Exact genes</th><th scope="col">Gained</th><th scope="col">Lost</th><th scope="col">Net</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>3,379</td><td>0.51731</td><td>0.52471</td><td>93</td><td>118</td><td>−25</td><td>−0.00199</td><td>−0.00840 to −0.00637</td></tr><tr><th scope="row">Colon</th><td>6,606</td><td>0.58099</td><td>0.58629</td><td>102</td><td>137</td><td>−35</td><td>−0.01644</td><td>−0.01642 to −0.00438</td></tr><tr><th scope="row">Prostate</th><td>3,295</td><td>0.72413</td><td>0.73171</td><td>13</td><td>38</td><td>−25</td><td>−0.01630</td><td>−0.00881 to −0.00610</td></tr><tr><th scope="row">Ovary</th><td>2,308</td><td>0.51213</td><td>0.54419</td><td>163</td><td>237</td><td>−74</td><td>−0.02160</td><td>−0.04204 to +0.00616</td></tr><tr><th scope="row">Pancreas</th><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1,206</td><td>0.58706</td><td>0.60531</td><td>41</td><td>63</td><td>−22</td><td>−0.01808</td><td>−0.07207 to −0.00960</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>10,842</td><td>0.58393</td><td>0.58744</td><td>298</td><td>336</td><td>−38</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>3,776</td><td>0.53549</td><td>0.54661</td><td>57</td><td>99</td><td>−42</td><td>—</td><td>—</td></tr></tbody></table></div></div></details></div></fieldset>
+<p class="note">The Exact genes model adds rare gene identities to baseline. The first five rows use held-out TCGA sites. The last three transfer a choice to a separate target.
+All 320 TCGA pancreatic pairs used baseline fallback, so they cannot distinguish selectors.</p>
+</div></section>
+<section id="sites"><div class="kicker">02 &nbsp; / &nbsp; Site effects</div>
+<h2>Did the advantage carry over?</h2>
+<p>Each site can contribute a different number of pairs. A favourable average during model selection
+can disappear when the chosen model reaches the held-out site.</p>
+<div class="duo"><article><h3>Colon · Adaptive minus baseline</h3>
+<strong>+0.00427 → −0.01449</strong>
+<p>On the 966 pairs where Adaptive changed the baseline model, its average
+AUROC advantage on training sites reversed in testing. Overall, 12 of 12 fixed alternatives beat
+baseline. Adaptive trailed it by 14 points.</p></article>
+<article><h3>Ovary · Adaptive minus Reference</h3>
+<strong>−80 vs +7 points</strong>
+<p>The largest site supplied 1,334 of 2,308 pairs. Adaptive lost
+80 points there and gained 7 across all other sites combined.
+That concentration makes the result sensitive to which sites contribute.</p></article></div>
+<details><summary>Training vs test performance when Adaptive moved away from baseline</summary>
+<div class="inside"><p class="note">Only decisions with support, scored pairs and a different choice enter this table.
+Both columns show changes in AUROC against baseline. Training uses internal validation scores for each decision.
+Both averages weight decisions by their test pair counts for this retrospective check.
+The final column counts decisions. A dash means no eligible comparison.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Adaptive model compared to baseline where different"><table aria-label="Adaptive model compared to baseline where different"><thead><tr><th scope="col">Study</th><th scope="col">Decisions</th><th scope="col">Pairs</th><th scope="col">Training Δ</th><th scope="col">Test Δ</th><th scope="col">Better / tied / worse</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>16</td><td>1,804</td><td>+0.01137</td><td>+0.01109</td><td>10 / 2 / 4</td></tr><tr><th scope="row">Colon</th><td>12</td><td>966</td><td>+0.00427</td><td>−0.01449</td><td>2 / 5 / 5</td></tr><tr><th scope="row">Prostate</th><td>20</td><td>3,247</td><td>+0.00477</td><td>+0.00893</td><td>6 / 12 / 2</td></tr><tr><th scope="row">Ovary</th><td>6</td><td>2,115</td><td>+0.05395</td><td>−0.04965</td><td>0 / 3 / 3</td></tr><tr><th scope="row">Pancreas</th><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1</td><td>1,206</td><td>+0.00787</td><td>−0.02819</td><td>0 / 0 / 1</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>0</td><td>0</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>1</td><td>3,776</td><td>+0.00625</td><td>+0.01112</td><td>1 / 0 / 0</td></tr></tbody></table></div></div></details>
+<details><summary>How many choices did the new rules change?</summary><div class="inside">
+<p class="note">Switches count choices that differ from Adaptive. A site with no eligible pairs
+can still receive a decision. A changed model can leave pair rankings unchanged.
+A transfer study makes one decision on the source dataset.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="How often each rule changed the model"><table aria-label="How often each rule changed the model"><thead><tr><th scope="col">Study</th><th scope="col">Decisions</th><th scope="col">Pairs</th><th scope="col">Guarded switches</th><th scope="col">Pairs affected</th><th scope="col">Restricted switches</th><th scope="col">Pairs affected</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>33</td><td>3,379</td><td>0</td><td>0</td><td>13</td><td>1,259</td></tr><tr><th scope="row">Colon</th><td>25</td><td>6,606</td><td>14</td><td>317</td><td>10</td><td>592</td></tr><tr><th scope="row">Prostate</th><td>32</td><td>3,295</td><td>16</td><td>724</td><td>13</td><td>2,252</td></tr><tr><th scope="row">Ovary</th><td>20</td><td>2,308</td><td>3</td><td>1,754</td><td>4</td><td>705</td></tr><tr><th scope="row">Pancreas</th><td>23</td><td>320</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><th scope="row">Colon → rectum</th><td>1</td><td>1,206</td><td>1</td><td>1,206</td><td>0</td><td>0</td></tr><tr><th scope="row">CPTAC-3 lung</th><td>1</td><td>10,842</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">CPTAC-3 pancreas</th><td>1</td><td>3,776</td><td>0</td><td>0</td><td>1</td><td>3,776</td></tr></tbody></table></div></div></details></section>
+<section id="scores"><div class="kicker">03 &nbsp; / &nbsp; Eight analyses</div>
+<h2>Scores for each recorded outcome</h2>
+<p>AUROC describes how often the model ranks a person with the first recorded outcome above one
+with the second, giving half credit for ties. Each study compares models on identical pairs.
+People may occur in multiple pairs.</p>
+<details><summary>Lung adenocarcinoma · pathological N1–3 vs N0</summary><div class="inside">
+<p>476 people contributed 3,379 pairs at 26 informative sites. The largest site accounted for 1,452 pairs (43.0%).</p><div class="scroll" role="region" tabindex="0" aria-label="Lung model scores"><table aria-label="Lung model scores"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">AUROC</th><th scope="col">Points</th><th scope="col">Largest site</th><th scope="col">Other sites</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>Selector</td><td>0.52205</td><td>1764</td><td>748</td><td>1016</td></tr><tr><th scope="row">Adaptive</th><td>Selector</td><td>0.52205</td><td>1764</td><td>748</td><td>1016</td></tr><tr><th scope="row">Guarded</th><td>Selector</td><td>0.51731</td><td>1748</td><td>748</td><td>1000</td></tr><tr><th scope="row">Restricted</th><td>Selector</td><td>0.52205</td><td>1764</td><td>748</td><td>1016</td></tr><tr><th scope="row">Baseline</th><td>Fixed</td><td>0.51613</td><td>1744</td><td>748</td><td>996</td></tr><tr><th scope="row">Exact genes</th><td>Fixed</td><td>0.52471</td><td>1773</td><td>760</td><td>1013</td></tr><tr><th scope="row">Pathways</th><td>Fixed</td><td>0.51465</td><td>1739</td><td>765</td><td>974</td></tr><tr><th scope="row">Direct blend</th><td>Fixed</td><td>0.51998</td><td>1757</td><td>767</td><td>990</td></tr><tr><th scope="row">Quarter graph</th><td>Fixed</td><td>0.52264</td><td>1766</td><td>779</td><td>987</td></tr><tr><th scope="row">Physical</th><td>Fixed</td><td>0.53241</td><td>1799</td><td>797</td><td>1002</td></tr><tr><th scope="row">Dependency</th><td>Fixed</td><td>0.51465</td><td>1739</td><td>769</td><td>970</td></tr><tr><th scope="row">Graph</th><td>Fixed</td><td>0.52382</td><td>1770</td><td>786</td><td>984</td></tr><tr><th scope="row">Genes + graph</th><td>Fixed</td><td>0.52294</td><td>1767</td><td>777</td><td>990</td></tr><tr><th scope="row">Genes + physical</th><td>Fixed</td><td>0.52353</td><td>1769</td><td>771</td><td>998</td></tr><tr><th scope="row">Genes + dependency</th><td>Fixed</td><td>0.52027</td><td>1758</td><td>768</td><td>990</td></tr><tr><th scope="row">Sharpened</th><td>Fixed</td><td>0.52264</td><td>1766</td><td>780</td><td>986</td></tr><tr><th scope="row">Genes + sharpened</th><td>Fixed</td><td>0.52560</td><td>1776</td><td>788</td><td>988</td></tr></tbody></table></div></div></details><details><summary>Colon adenocarcinoma · pathological N1–3 vs N0</summary><div class="inside">
+<p>413 people contributed 6,606 pairs at 16 informative sites. The largest site accounted for 4,840 pairs (73.3%).</p><div class="scroll" role="region" tabindex="0" aria-label="Colon model scores"><table aria-label="Colon model scores"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">AUROC</th><th scope="col">Points</th><th scope="col">Largest site</th><th scope="col">Other sites</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>Selector</td><td>0.58250</td><td>3848</td><td>2758</td><td>1090</td></tr><tr><th scope="row">Adaptive</th><td>Selector</td><td>0.58144</td><td>3841</td><td>2758</td><td>1083</td></tr><tr><th scope="row">Guarded</th><td>Selector</td><td>0.58099</td><td>3838</td><td>2758</td><td>1080</td></tr><tr><th scope="row">Restricted</th><td>Selector</td><td>0.58174</td><td>3843</td><td>2758</td><td>1085</td></tr><tr><th scope="row">Baseline</th><td>Fixed</td><td>0.58356</td><td>3855</td><td>2758</td><td>1097</td></tr><tr><th scope="row">Exact genes</th><td>Fixed</td><td>0.58629</td><td>3873</td><td>2764</td><td>1109</td></tr><tr><th scope="row">Pathways</th><td>Fixed</td><td>0.59158</td><td>3908</td><td>2822</td><td>1086</td></tr><tr><th scope="row">Direct blend</th><td>Fixed</td><td>0.58871</td><td>3889</td><td>2800</td><td>1089</td></tr><tr><th scope="row">Quarter graph</th><td>Fixed</td><td>0.59098</td><td>3904</td><td>2800</td><td>1104</td></tr><tr><th scope="row">Physical</th><td>Fixed</td><td>0.59264</td><td>3915</td><td>2818</td><td>1097</td></tr><tr><th scope="row">Dependency</th><td>Fixed</td><td>0.59401</td><td>3924</td><td>2839</td><td>1085</td></tr><tr><th scope="row">Graph</th><td>Fixed</td><td>0.59249</td><td>3914</td><td>2821</td><td>1093</td></tr><tr><th scope="row">Genes + graph</th><td>Fixed</td><td>0.58901</td><td>3891</td><td>2795</td><td>1096</td></tr><tr><th scope="row">Genes + physical</th><td>Fixed</td><td>0.59143</td><td>3907</td><td>2801</td><td>1106</td></tr><tr><th scope="row">Genes + dependency</th><td>Fixed</td><td>0.58916</td><td>3892</td><td>2802</td><td>1090</td></tr><tr><th scope="row">Sharpened</th><td>Fixed</td><td>0.58659</td><td>3875</td><td>2780</td><td>1095</td></tr><tr><th scope="row">Genes + sharpened</th><td>Fixed</td><td>0.58734</td><td>3880</td><td>2774</td><td>1106</td></tr></tbody></table></div></div></details><details><summary>Prostate adenocarcinoma · Gleason pattern sum 8–10 vs 4–7</summary><div class="inside">
+<p>419 people contributed 3,295 pairs at 21 informative sites. The largest site accounted for 1,357 pairs (41.2%).</p><div class="scroll" role="region" tabindex="0" aria-label="Prostate model scores"><table aria-label="Prostate model scores"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">AUROC</th><th scope="col">Points</th><th scope="col">Largest site</th><th scope="col">Other sites</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>Selector</td><td>0.72838</td><td>2400</td><td>1055</td><td>1345</td></tr><tr><th scope="row">Adaptive</th><td>Selector</td><td>0.73263</td><td>2414</td><td>1055</td><td>1359</td></tr><tr><th scope="row">Guarded</th><td>Selector</td><td>0.72413</td><td>2386</td><td>1047</td><td>1339</td></tr><tr><th scope="row">Restricted</th><td>Selector</td><td>0.72838</td><td>2400</td><td>1055</td><td>1345</td></tr><tr><th scope="row">Baseline</th><td>Fixed</td><td>0.72382</td><td>2385</td><td>1047</td><td>1338</td></tr><tr><th scope="row">Exact genes</th><td>Fixed</td><td>0.73171</td><td>2411</td><td>1055</td><td>1356</td></tr><tr><th scope="row">Pathways</th><td>Fixed</td><td>0.72231</td><td>2380</td><td>1018</td><td>1362</td></tr><tr><th scope="row">Direct blend</th><td>Fixed</td><td>0.72989</td><td>2405</td><td>1034</td><td>1371</td></tr><tr><th scope="row">Quarter graph</th><td>Fixed</td><td>0.73080</td><td>2408</td><td>1046</td><td>1362</td></tr><tr><th scope="row">Physical</th><td>Fixed</td><td>0.73536</td><td>2423</td><td>1041</td><td>1382</td></tr><tr><th scope="row">Dependency</th><td>Fixed</td><td>0.71806</td><td>2366</td><td>1003</td><td>1363</td></tr><tr><th scope="row">Graph</th><td>Fixed</td><td>0.72473</td><td>2388</td><td>1018</td><td>1370</td></tr><tr><th scope="row">Genes + graph</th><td>Fixed</td><td>0.73263</td><td>2414</td><td>1043</td><td>1371</td></tr><tr><th scope="row">Genes + physical</th><td>Fixed</td><td>0.73718</td><td>2429</td><td>1058</td><td>1371</td></tr><tr><th scope="row">Genes + dependency</th><td>Fixed</td><td>0.72686</td><td>2395</td><td>1031</td><td>1364</td></tr><tr><th scope="row">Sharpened</th><td>Fixed</td><td>0.72716</td><td>2396</td><td>1037</td><td>1359</td></tr><tr><th scope="row">Genes + sharpened</th><td>Fixed</td><td>0.73111</td><td>2409</td><td>1045</td><td>1364</td></tr></tbody></table></div></div></details><details><summary>Serous ovarian cancers · FIGO stage IV vs I–III</summary><div class="inside">
+<p>368 people contributed 2,308 pairs at 13 informative sites. The largest site accounted for 1,334 pairs (57.8%).</p><div class="scroll" role="region" tabindex="0" aria-label="Ovary model scores"><table aria-label="Ovary model scores"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">AUROC</th><th scope="col">Points</th><th scope="col">Largest site</th><th scope="col">Other sites</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>Selector</td><td>0.54116</td><td>1249</td><td>799</td><td>450</td></tr><tr><th scope="row">Adaptive</th><td>Selector</td><td>0.50953</td><td>1176</td><td>719</td><td>457</td></tr><tr><th scope="row">Guarded</th><td>Selector</td><td>0.51213</td><td>1182</td><td>719</td><td>463</td></tr><tr><th scope="row">Restricted</th><td>Selector</td><td>0.54116</td><td>1249</td><td>799</td><td>450</td></tr><tr><th scope="row">Baseline</th><td>Fixed</td><td>0.55503</td><td>1281</td><td>818</td><td>463</td></tr><tr><th scope="row">Exact genes</th><td>Fixed</td><td>0.54419</td><td>1256</td><td>799</td><td>457</td></tr><tr><th scope="row">Pathways</th><td>Fixed</td><td>0.51300</td><td>1184</td><td>761</td><td>423</td></tr><tr><th scope="row">Direct blend</th><td>Fixed</td><td>0.53163</td><td>1227</td><td>785</td><td>442</td></tr><tr><th scope="row">Quarter graph</th><td>Fixed</td><td>0.54549</td><td>1259</td><td>802</td><td>457</td></tr><tr><th scope="row">Physical</th><td>Fixed</td><td>0.50780</td><td>1172</td><td>719</td><td>453</td></tr><tr><th scope="row">Dependency</th><td>Fixed</td><td>0.50043</td><td>1155</td><td>757</td><td>398</td></tr><tr><th scope="row">Graph</th><td>Fixed</td><td>0.50130</td><td>1157</td><td>737</td><td>420</td></tr><tr><th scope="row">Genes + graph</th><td>Fixed</td><td>0.52513</td><td>1212</td><td>762</td><td>450</td></tr><tr><th scope="row">Genes + physical</th><td>Fixed</td><td>0.52470</td><td>1211</td><td>748</td><td>463</td></tr><tr><th scope="row">Genes + dependency</th><td>Fixed</td><td>0.51993</td><td>1200</td><td>776</td><td>424</td></tr><tr><th scope="row">Sharpened</th><td>Fixed</td><td>0.54679</td><td>1262</td><td>806</td><td>456</td></tr><tr><th scope="row">Genes + sharpened</th><td>Fixed</td><td>0.54463</td><td>1257</td><td>802</td><td>455</td></tr></tbody></table></div></div></details><details><summary>Pancreatic ductal subset · pathological N1–3 vs N0</summary><div class="inside">
+<p>113 people contributed 320 pairs at 12 informative sites. The largest site accounted for 150 pairs (46.9%). Every selector used the baseline on all scored pairs because training support was insufficient.</p><div class="scroll" role="region" tabindex="0" aria-label="Pancreas model scores"><table aria-label="Pancreas model scores"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">AUROC</th><th scope="col">Points</th><th scope="col">Largest site</th><th scope="col">Other sites</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>Selector</td><td>0.55625</td><td>178</td><td>67</td><td>111</td></tr><tr><th scope="row">Adaptive</th><td>Selector</td><td>0.55625</td><td>178</td><td>67</td><td>111</td></tr><tr><th scope="row">Guarded</th><td>Selector</td><td>0.55625</td><td>178</td><td>67</td><td>111</td></tr><tr><th scope="row">Restricted</th><td>Selector</td><td>0.55625</td><td>178</td><td>67</td><td>111</td></tr><tr><th scope="row">Baseline</th><td>Fixed</td><td>0.55625</td><td>178</td><td>67</td><td>111</td></tr><tr><th scope="row">Exact genes</th><td>Fixed</td><td>0.56250</td><td>180</td><td>68</td><td>112</td></tr><tr><th scope="row">Pathways</th><td>Fixed</td><td>0.49062</td><td>157</td><td>59</td><td>98</td></tr><tr><th scope="row">Direct blend</th><td>Fixed</td><td>0.53125</td><td>170</td><td>65</td><td>105</td></tr><tr><th scope="row">Quarter graph</th><td>Fixed</td><td>0.54063</td><td>173</td><td>65</td><td>108</td></tr><tr><th scope="row">Physical</th><td>Fixed</td><td>0.50313</td><td>161</td><td>59</td><td>102</td></tr><tr><th scope="row">Dependency</th><td>Fixed</td><td>0.50000</td><td>160</td><td>62</td><td>98</td></tr><tr><th scope="row">Graph</th><td>Fixed</td><td>0.49375</td><td>158</td><td>59</td><td>99</td></tr><tr><th scope="row">Genes + graph</th><td>Fixed</td><td>0.53438</td><td>171</td><td>64</td><td>107</td></tr><tr><th scope="row">Genes + physical</th><td>Fixed</td><td>0.52500</td><td>168</td><td>62</td><td>106</td></tr><tr><th scope="row">Genes + dependency</th><td>Fixed</td><td>0.52812</td><td>169</td><td>65</td><td>104</td></tr><tr><th scope="row">Sharpened</th><td>Fixed</td><td>0.52187</td><td>167</td><td>64</td><td>103</td></tr><tr><th scope="row">Genes + sharpened</th><td>Fixed</td><td>0.53750</td><td>172</td><td>66</td><td>106</td></tr></tbody></table></div></div></details><details><summary>Fit on colon cases, score rectal cases · pathological N1–3 vs N0</summary><div class="inside">
+<p>140 people contributed 1,206 pairs at 9 informative sites. The largest site accounted for 984 pairs (81.6%). The source study chose Exact genes for Reference, Genes + physical for Adaptive, Genes + physical for Guarded, Exact genes for Restricted.</p><div class="scroll" role="region" tabindex="0" aria-label="Colon → rectum model scores"><table aria-label="Colon → rectum model scores"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">AUROC</th><th scope="col">Points</th><th scope="col">Largest site</th><th scope="col">Other sites</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>Selector</td><td>0.60531</td><td>730</td><td>599</td><td>131</td></tr><tr><th scope="row">Adaptive</th><td>Selector</td><td>0.58706</td><td>708</td><td>593</td><td>115</td></tr><tr><th scope="row">Guarded</th><td>Selector</td><td>0.58706</td><td>708</td><td>593</td><td>115</td></tr><tr><th scope="row">Restricted</th><td>Selector</td><td>0.60531</td><td>730</td><td>599</td><td>131</td></tr><tr><th scope="row">Baseline</th><td>Fixed</td><td>0.61526</td><td>742</td><td>603</td><td>139</td></tr><tr><th scope="row">Exact genes</th><td>Fixed</td><td>0.60531</td><td>730</td><td>599</td><td>131</td></tr><tr><th scope="row">Pathways</th><td>Fixed</td><td>0.59038</td><td>712</td><td>591</td><td>121</td></tr><tr><th scope="row">Direct blend</th><td>Fixed</td><td>0.59038</td><td>712</td><td>590</td><td>122</td></tr><tr><th scope="row">Quarter graph</th><td>Fixed</td><td>0.59867</td><td>722</td><td>591</td><td>131</td></tr><tr><th scope="row">Physical</th><td>Fixed</td><td>0.58126</td><td>701</td><td>588</td><td>113</td></tr><tr><th scope="row">Dependency</th><td>Fixed</td><td>0.57794</td><td>697</td><td>577</td><td>120</td></tr><tr><th scope="row">Graph</th><td>Fixed</td><td>0.57048</td><td>688</td><td>575</td><td>113</td></tr><tr><th scope="row">Genes + graph</th><td>Fixed</td><td>0.58043</td><td>700</td><td>585</td><td>115</td></tr><tr><th scope="row">Genes + physical</th><td>Fixed</td><td>0.58706</td><td>708</td><td>593</td><td>115</td></tr><tr><th scope="row">Genes + dependency</th><td>Fixed</td><td>0.58541</td><td>706</td><td>586</td><td>120</td></tr><tr><th scope="row">Sharpened</th><td>Fixed</td><td>0.60199</td><td>726</td><td>601</td><td>125</td></tr><tr><th scope="row">Genes + sharpened</th><td>Fixed</td><td>0.60116</td><td>725</td><td>600</td><td>125</td></tr></tbody></table></div></div></details><details><summary>CPTAC-3 lung · pathological N1–3 vs N0</summary><div class="inside">
+<p>217 people contributed 10,842 pairs in a pooled test. Comparable collection sites were unavailable. The source study chose Baseline for Reference, Baseline for Adaptive, Baseline for Guarded, Baseline for Restricted.</p><div class="scroll" role="region" tabindex="0" aria-label="CPTAC-3 lung model scores"><table aria-label="CPTAC-3 lung model scores"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">AUROC</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>Selector</td><td>0.58393</td><td>6331</td></tr><tr><th scope="row">Adaptive</th><td>Selector</td><td>0.58393</td><td>6331</td></tr><tr><th scope="row">Guarded</th><td>Selector</td><td>0.58393</td><td>6331</td></tr><tr><th scope="row">Restricted</th><td>Selector</td><td>0.58393</td><td>6331</td></tr><tr><th scope="row">Baseline</th><td>Fixed</td><td>0.58393</td><td>6331</td></tr><tr><th scope="row">Exact genes</th><td>Fixed</td><td>0.58744</td><td>6369</td></tr><tr><th scope="row">Pathways</th><td>Fixed</td><td>0.58070</td><td>6296</td></tr><tr><th scope="row">Direct blend</th><td>Fixed</td><td>0.58919</td><td>6388</td></tr><tr><th scope="row">Quarter graph</th><td>Fixed</td><td>0.59067</td><td>6404</td></tr><tr><th scope="row">Physical</th><td>Fixed</td><td>0.56493</td><td>6125</td></tr><tr><th scope="row">Dependency</th><td>Fixed</td><td>0.58642</td><td>6358</td></tr><tr><th scope="row">Graph</th><td>Fixed</td><td>0.57785</td><td>6265</td></tr><tr><th scope="row">Genes + graph</th><td>Fixed</td><td>0.58679</td><td>6362</td></tr><tr><th scope="row">Genes + physical</th><td>Fixed</td><td>0.58034</td><td>6292</td></tr><tr><th scope="row">Genes + dependency</th><td>Fixed</td><td>0.59131</td><td>6411</td></tr><tr><th scope="row">Sharpened</th><td>Fixed</td><td>0.58947</td><td>6391</td></tr><tr><th scope="row">Genes + sharpened</th><td>Fixed</td><td>0.58762</td><td>6371</td></tr></tbody></table></div></div></details><details><summary>CPTAC-3 pancreas · pathological N1–3 vs N0</summary><div class="inside">
+<p>150 people contributed 3,776 pairs in a pooled test. Comparable collection sites were unavailable. The source study chose Exact genes for Reference, Exact genes for Adaptive, Baseline for Guarded, Exact genes for Restricted.</p><div class="scroll" role="region" tabindex="0" aria-label="CPTAC-3 pancreas model scores"><table aria-label="CPTAC-3 pancreas model scores"><thead><tr><th scope="col">Model</th><th scope="col">Type</th><th scope="col">AUROC</th><th scope="col">Points</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>Selector</td><td>0.54661</td><td>2064</td></tr><tr><th scope="row">Adaptive</th><td>Selector</td><td>0.54661</td><td>2064</td></tr><tr><th scope="row">Guarded</th><td>Selector</td><td>0.53549</td><td>2022</td></tr><tr><th scope="row">Restricted</th><td>Selector</td><td>0.54661</td><td>2064</td></tr><tr><th scope="row">Baseline</th><td>Fixed</td><td>0.53549</td><td>2022</td></tr><tr><th scope="row">Exact genes</th><td>Fixed</td><td>0.54661</td><td>2064</td></tr><tr><th scope="row">Pathways</th><td>Fixed</td><td>0.58925</td><td>2225</td></tr><tr><th scope="row">Direct blend</th><td>Fixed</td><td>0.57071</td><td>2155</td></tr><tr><th scope="row">Quarter graph</th><td>Fixed</td><td>0.54926</td><td>2074</td></tr><tr><th scope="row">Physical</th><td>Fixed</td><td>0.57309</td><td>2164</td></tr><tr><th scope="row">Dependency</th><td>Fixed</td><td>0.58713</td><td>2217</td></tr><tr><th scope="row">Graph</th><td>Fixed</td><td>0.57971</td><td>2189</td></tr><tr><th scope="row">Genes + graph</th><td>Fixed</td><td>0.56541</td><td>2135</td></tr><tr><th scope="row">Genes + physical</th><td>Fixed</td><td>0.56012</td><td>2115</td></tr><tr><th scope="row">Genes + dependency</th><td>Fixed</td><td>0.56727</td><td>2142</td></tr><tr><th scope="row">Sharpened</th><td>Fixed</td><td>0.55138</td><td>2082</td></tr><tr><th scope="row">Genes + sharpened</th><td>Fixed</td><td>0.54952</td><td>2075</td></tr></tbody></table></div></div></details></section>
+<section id="methods" class="box"><div class="kicker">04 &nbsp; / &nbsp; Study design</div>
+<h2>How the rules were tested</h2>
+<h4>Test one site at a time</h4>
+<p>For each internal test we set aside a site. The remaining sites took turns as validation data to
+choose the models. The stability check requires a positive gain with both equal weight per pair and
+equal weight per site, first across all validation sites and then after dropping each site's contribution
+in turn. This check keeps the fitted predictions fixed. A tie fails the check.</p>
+<h4>Separate selection from scoring</h4>
+<p>Only training data informed the choice. For transfer, the source study supplied one decision.
+The rectal study uses sites within the target. CPTAC-3 results pool pairs because comparable site
+labels were unavailable. Prior treatment and participant overlap could not be fully verified
+for these external studies. They provide no independent prostate test.</p>
+<h4>Read the intervals cautiously</h4>
+<p>We resampled scoring sites 10,000 times, or people within each outcome group for CPTAC-3.
+These intervals exclude variation from refitting models and making new selections.
+Omitting one scoring site also holds predictions fixed. Reusing studies from earlier development
+makes these comparisons exploratory. No correction for multiple testing was applied.</p>
+<p><b>Research use only.</b> These rankings establish no clinical benefit and cannot guide treatment.</p>
+</section></main><footer><div class="wrap">Gene Dock V3.5 · Model selection and robustness · Offline report
+<br>TCGA and CPTAC-3 via UCSC Xena GDC · STRING, Reactome and DepMap.
+See NOTICE.md and docs/ROBUSTNESS.md in the source distribution for data credits and reproduction instructions.</div></footer>
+</body></html>

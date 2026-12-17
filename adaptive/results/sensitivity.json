@@ -1,0 +1,42 @@
+{
+  "LUAD": {
+    "changed_training_rows": 27,
+    "pairs": 3379,
+    "points": 1766.0
+  },
+  "COAD": {
+    "changed_training_rows": 115,
+    "pairs": 6606,
+    "points": 3874.0
+  },
+  "PRAD": {
+    "changed_training_rows": 125,
+    "pairs": 3295,
+    "points": 2397.0
+  },
+  "OV": {
+    "changed_training_rows": 1,
+    "pairs": 2308,
+    "points": 1262.0
+  },
+  "PAAD": {
+    "changed_training_rows": 106,
+    "pairs": 320,
+    "points": 168.0
+  },
+  "COAD_READ": {
+    "changed_training_rows": 3,
+    "pairs": 1206,
+    "points": 728.0
+  },
+  "CPTAC_LUAD": {
+    "changed_training_rows": 1,
+    "pairs": 10842,
+    "points": 6391.0
+  },
+  "CPTAC_PAAD": {
+    "changed_training_rows": 5,
+    "pairs": 3776,
+    "points": 2083.0
+  }
+}

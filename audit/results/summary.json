@@ -1,0 +1,299 @@
+{
+  "study": "OV",
+  "allowed": 583,
+  "stages": {
+    "classified": {
+      "people": 578,
+      "positive": 88,
+      "negative": 490,
+      "sites": 20,
+      "sites_with_both_labels": 14,
+      "opposite_label_pairs": 4556
+    },
+    "matched": {
+      "people": 401,
+      "positive": 63,
+      "negative": 338,
+      "sites": 20,
+      "sites_with_both_labels": 13,
+      "opposite_label_pairs": 2340
+    },
+    "mapped": {
+      "people": 401,
+      "positive": 63,
+      "negative": 338,
+      "sites": 20,
+      "sites_with_both_labels": 13,
+      "opposite_label_pairs": 2340
+    },
+    "mixed": {
+      "people": 397,
+      "positive": 63,
+      "negative": 334,
+      "sites": 20,
+      "sites_with_both_labels": 13,
+      "opposite_label_pairs": 2308
+    },
+    "scored": {
+      "people": 368,
+      "positive": 62,
+      "negative": 306,
+      "sites": 13,
+      "sites_with_both_labels": 13,
+      "opposite_label_pairs": 2308
+    }
+  },
+  "intake": {
+    "known": 578,
+    "matched": 401,
+    "unmatched": 177,
+    "absent_from_sample_and_barcode": 164,
+    "blank_tag_gene_effect": 12,
+    "other_specimen_type_only": 1,
+    "dual_aliquot": 55,
+    "changed_mapped_gene_set": 55,
+    "median_jaccard_in_dual": 0.7391304
+  },
+  "runs": {
+    "original": {
+      "all": {
+        "people": 368,
+        "dual_people": 50,
+        "pairs": 2308,
+        "pairs_with_dual": 816,
+        "points": {
+          "adaptive": 1176.0,
+          "reference": 1249.0,
+          "anchor": 1281.0
+        },
+        "adaptive_minus_reference": -0.0316291,
+        "adaptive_minus_anchor": -0.0454939,
+        "auroc": {
+          "adaptive": 0.5095321,
+          "reference": 0.5411612,
+          "anchor": 0.555026
+        }
+      },
+      "largest": {
+        "people": 81,
+        "dual_people": 23,
+        "pairs": 1334,
+        "pairs_with_dual": 637,
+        "points": {
+          "adaptive": 719.0,
+          "reference": 799.0,
+          "anchor": 818.0
+        },
+        "adaptive_minus_reference": -0.05997,
+        "adaptive_minus_anchor": -0.0742129,
+        "auroc": {
+          "adaptive": 0.5389805,
+          "reference": 0.5989505,
+          "anchor": 0.6131934
+        }
+      },
+      "others": {
+        "people": 287,
+        "dual_people": 27,
+        "pairs": 974,
+        "pairs_with_dual": 179,
+        "points": {
+          "adaptive": 457.0,
+          "reference": 450.0,
+          "anchor": 463.0
+        },
+        "adaptive_minus_reference": 0.0071869,
+        "adaptive_minus_anchor": -0.0061602,
+        "auroc": {
+          "adaptive": 0.4691992,
+          "reference": 0.4620123,
+          "anchor": 0.4753593
+        }
+      }
+    },
+    "held_out": {
+      "all": {
+        "people": 368,
+        "dual_people": 50,
+        "pairs": 2308,
+        "pairs_with_dual": 816,
+        "points": {
+          "adaptive": 1159.0,
+          "reference": 1249.0,
+          "anchor": 1297.0
+        },
+        "adaptive_minus_reference": -0.0389948,
+        "adaptive_minus_anchor": -0.059792,
+        "auroc": {
+          "adaptive": 0.5021664,
+          "reference": 0.5411612,
+          "anchor": 0.5619584
+        }
+      },
+      "largest": {
+        "people": 81,
+        "dual_people": 23,
+        "pairs": 1334,
+        "pairs_with_dual": 637,
+        "points": {
+          "adaptive": 702.0,
+          "reference": 801.0,
+          "anchor": 837.0
+        },
+        "adaptive_minus_reference": -0.0742129,
+        "adaptive_minus_anchor": -0.1011994,
+        "auroc": {
+          "adaptive": 0.5262369,
+          "reference": 0.6004498,
+          "anchor": 0.6274363
+        }
+      },
+      "others": {
+        "people": 287,
+        "dual_people": 27,
+        "pairs": 974,
+        "pairs_with_dual": 179,
+        "points": {
+          "adaptive": 457.0,
+          "reference": 448.0,
+          "anchor": 460.0
+        },
+        "adaptive_minus_reference": 0.0092402,
+        "adaptive_minus_anchor": -0.0030801,
+        "auroc": {
+          "adaptive": 0.4691992,
+          "reference": 0.4599589,
+          "anchor": 0.4722793
+        }
+      }
+    },
+    "refitted": {
+      "all": {
+        "people": 368,
+        "dual_people": 50,
+        "pairs": 2308,
+        "pairs_with_dual": 816,
+        "points": {
+          "adaptive": 1152.0,
+          "reference": 1246.0,
+          "anchor": 1289.0
+        },
+        "adaptive_minus_reference": -0.0407279,
+        "adaptive_minus_anchor": -0.0593588,
+        "auroc": {
+          "adaptive": 0.4991334,
+          "reference": 0.5398614,
+          "anchor": 0.5584922
+        }
+      },
+      "largest": {
+        "people": 81,
+        "dual_people": 23,
+        "pairs": 1334,
+        "pairs_with_dual": 637,
+        "points": {
+          "adaptive": 699.0,
+          "reference": 795.0,
+          "anchor": 840.0
+        },
+        "adaptive_minus_reference": -0.071964,
+        "adaptive_minus_anchor": -0.1056972,
+        "auroc": {
+          "adaptive": 0.523988,
+          "reference": 0.595952,
+          "anchor": 0.6296852
+        }
+      },
+      "others": {
+        "people": 287,
+        "dual_people": 27,
+        "pairs": 974,
+        "pairs_with_dual": 179,
+        "points": {
+          "adaptive": 453.0,
+          "reference": 451.0,
+          "anchor": 449.0
+        },
+        "adaptive_minus_reference": 0.0020534,
+        "adaptive_minus_anchor": 0.0041068,
+        "auroc": {
+          "adaptive": 0.4650924,
+          "reference": 0.463039,
+          "anchor": 0.4609856
+        }
+      }
+    },
+    "reselected": {
+      "all": {
+        "people": 368,
+        "dual_people": 50,
+        "pairs": 2308,
+        "pairs_with_dual": 816,
+        "points": {
+          "adaptive": 1143.0,
+          "reference": 1289.0,
+          "anchor": 1289.0
+        },
+        "adaptive_minus_reference": -0.0632582,
+        "adaptive_minus_anchor": -0.0632582,
+        "auroc": {
+          "adaptive": 0.495234,
+          "reference": 0.5584922,
+          "anchor": 0.5584922
+        }
+      },
+      "largest": {
+        "people": 81,
+        "dual_people": 23,
+        "pairs": 1334,
+        "pairs_with_dual": 637,
+        "points": {
+          "adaptive": 699.0,
+          "reference": 840.0,
+          "anchor": 840.0
+        },
+        "adaptive_minus_reference": -0.1056972,
+        "adaptive_minus_anchor": -0.1056972,
+        "auroc": {
+          "adaptive": 0.523988,
+          "reference": 0.6296852,
+          "anchor": 0.6296852
+        }
+      },
+      "others": {
+        "people": 287,
+        "dual_people": 27,
+        "pairs": 974,
+        "pairs_with_dual": 179,
+        "points": {
+          "adaptive": 444.0,
+          "reference": 449.0,
+          "anchor": 449.0
+        },
+        "adaptive_minus_reference": -0.0051335,
+        "adaptive_minus_anchor": -0.0051335,
+        "auroc": {
+          "adaptive": 0.4558522,
+          "reference": 0.4609856,
+          "anchor": 0.4609856
+        }
+      }
+    }
+  },
+  "common": {
+    "people": 368,
+    "pairs": 2308,
+    "sites": 13,
+    "changed_mixed_status": 0
+  },
+  "choice_changes": {
+    "adaptive": {
+      "sites": 5,
+      "largest": false
+    },
+    "reference": {
+      "sites": 5,
+      "largest": true
+    }
+  }
+}

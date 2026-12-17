@@ -1,0 +1,7 @@
+{
+  "project": "DLBC",
+  "name": "Diffuse large B-cell lymphoma",
+  "group": "Blood and lymph",
+  "review": "Specify the tissue source, pathology definition and time of specimen collection before selecting one record per person.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-DLBC"
+}

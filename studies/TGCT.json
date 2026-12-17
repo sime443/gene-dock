@@ -1,0 +1,7 @@
+{
+  "project": "TGCT",
+  "name": "Testicular germ cell tumors",
+  "group": "Urologic",
+  "review": "Define how mixed histologies and missing classifications are handled before selecting the endpoint.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-TGCT"
+}

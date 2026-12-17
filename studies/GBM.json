@@ -1,0 +1,7 @@
+{
+  "project": "GBM",
+  "name": "Glioblastoma multiforme",
+  "group": "Brain",
+  "review": "Separate initial and recurrent samples. Review classification editions before interpreting historical labels.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-GBM"
+}

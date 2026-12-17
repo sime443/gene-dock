@@ -1,0 +1,7 @@
+{
+  "project": "UCS",
+  "name": "Uterine carcinosarcoma",
+  "group": "Gynecologic",
+  "review": "Keep carcinosarcoma separate from the endometrial project. Check training coverage before fitting.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-UCS"
+}

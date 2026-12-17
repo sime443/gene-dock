@@ -1,0 +1,24 @@
+{
+  "version": "3.1",
+  "scope": "Exploratory retrospective human tumour data. Eligibility and outcome counts inspected before fitting. No prospective registration.",
+  "sources": "Public TCGA projects via UCSC Xena GDC. Clinical release 41.0, whole-exome mutation release 40.0. Exact file hashes in inputs.json.",
+  "selection": "Match the full sample code, case and project. Require primary tumour type 01, prior treatment recorded No, a nonblank aliquot with a somatic row and an unambiguous endpoint. Choose the lexically first eligible aliquot per person before filtering by consequence. Apply V3 coding classes and graph. Include zero mapped profiles in frequency denominators.",
+  "questions": {
+    "LUAD": {"endpoint":"Pathological N category","rule":"N","morphology":[]},
+    "COAD": {"endpoint":"Pathological N category","rule":"N","morphology":[]},
+    "READ": {"endpoint":"Pathological N category","rule":"N","morphology":[]},
+    "PRAD": {"endpoint":"Gleason pattern sum","rule":"G","morphology":[]},
+    "OV": {"endpoint":"FIGO stage","rule":"F","morphology":["8441/3","8460/3","8461/3"]},
+    "PAAD": {"endpoint":"Pathological N category","rule":"N","morphology":["8500/3"]}
+  },
+  "rules": {
+    "N": {"fields":["ajcc_pathologic_n.diagnoses"],"positive":["N1","N1a","N1b","N1c","N2","N2a","N2b","N3"],"negative":["N0"]},
+    "G": {"fields":["primary_gleason_grade.diagnoses","secondary_gleason_grade.diagnoses"],"positive":[8,9,10],"negative":[4,5,6,7]},
+    "F": {"fields":["figo_stage.diagnoses"],"positive":["Stage IV","Stage IVA","Stage IVB"],"negative":["Stage I","Stage IA","Stage IB","Stage IC","Stage II","Stage IIA","Stage IIB","Stage IIC","Stage III","Stage IIIA","Stage IIIB","Stage IIIC"]}
+  },
+  "missing": "Exclude unknown or unlisted values. Never use any mutation feature as the target.",
+  "primary": "Direct minus anchor difference in opposite-label pair-weighted within-site AUROC on mixed profiles. Fit separately by project. Leave out one tissue source site at a time.",
+  "secondary": "Graph minus anchor, graph minus direct and both additions versus the direct diagonal control. Also test a single model per arm trained on COAD only, scored on disjoint READ participants and sites. No tuning or target recalibration.",
+  "eligibility": "Retain the V3 1% rule, mapped training support for both labels, common and observed rare features in every fold, at least three informative evaluation sites and ten distinct paired participants per class. Suppress unsupported estimates.",
+  "sensitivity": "10,000 fixed-prediction site bootstrap draws. Show equal-site and fixed-prediction omitted-site contrasts. Reclassify and refit after each site deletion for supported within-project studies. Give a site jackknife interval only if every deletion remains supported. No pooled comparison or significance decisions."
+}

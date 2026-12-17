@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Gene Dock 3.1 · Five cancer groups</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#18353c;font:16px/1.52 system-ui,sans-serif}
+main,header div,footer div{max-width:1110px;margin:auto;padding:0 28px}
+header{background:#102f38;color:#fff;padding:26px 0 43px;border-bottom:5px solid #57c9b0}
+.brand{display:flex;align-items:center;justify-content:space-between;letter-spacing:.11em;text-transform:uppercase;font-size:.8rem;font-weight:700;color:#9fe5d6}
+h1,h2,h3,p{margin:0}h1,h2{letter-spacing:-.038em;line-height:1.12}
+h1{font-size:clamp(2rem,5vw,3.4rem);margin:35px 0 16px;max-width:900px}header p{color:#ddecf0;max-width:825px;font-size:1.1rem}
+h2{font-size:clamp(1.45rem,3vw,1.95rem);margin:0 0 14px}h3{font-size:1.02rem;margin:20px 0 7px}
+p+p{margin-top:13px}p{max-width:92ch}section{margin:32px 0}small{display:block;font-size:.8rem;color:#48636c}
+.finding{border-left:4px solid #07786d;padding:4px 20px}.tag{font-weight:700;letter-spacing:.12em;color:#00675c;text-transform:uppercase;font-size:.76rem;margin:0 0 10px}
+.card,details{background:white;border:1px solid #d6e0de;border-radius:12px}
+.card{padding:24px 27px}details{margin-bottom:9px}summary{padding:17px;cursor:pointer;font-weight:650}
+details[open] summary{color:#00665b}.inside{padding:0 17px 18px}summary:hover{text-decoration:underline}
+.scroll{max-width:100%;overflow:auto;margin:16px 0}table{font-size:.88rem;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:11px 10px;border-bottom:1px solid #dce5e4;white-space:nowrap;text-align:right}
+th:first-child{text-align:left}thead{background:#eaf0ef}thead th{color:#39575e}
+tbody tr:hover{background:#f3f8f7}tbody tr:last-child{border-top:2px solid #a5bfbd}
+input{position:absolute;opacity:0}label{display:inline-block;color:#173c46;font-weight:650;font-size:.88rem;border:1px solid #a9c0bf;border-radius:20px;margin:16px 6px 0 0;cursor:pointer;padding:7px 12px}
+input:checked+label{background:#125d59;color:white;border-color:#125d59}input:focus-visible+label{outline:3px solid #e89933}
+.view{display:none}#c0:checked~.v0,#c1:checked~.v1,#c2:checked~.v2{display:block}
+.plot{display:grid;grid-template-columns:152px 1fr 180px;gap:24px;align-items:center;padding:9px 0;border-top:1px solid #e1e8e6;font-variant-numeric:tabular-nums}
+.plot strong{font-size:.95rem}.value,.labels>span:last-child{text-align:right}.value b{font-size:1.05rem}
+.ticks{display:flex;justify-content:space-between;font-size:.75rem;position:relative;height:20px}
+.ticks span{position:absolute;transform:translateX(-50%)}.ticks span:nth-child(2){left:25%}.ticks span:nth-child(3){left:50%}.ticks span:nth-child(4){left:75%}.ticks span:nth-child(5){left:100%}
+.labels{color:#50666b;font-size:.8rem;border:0}.track{position:relative;background:linear-gradient(to right,#dce6e4 1px,transparent 1px) 0 0/25% 100%;height:44px;border-right:1px solid #dce6e4}
+.track:before{content:"";position:absolute;left:50%;height:100%;border-left:1px dashed #506c72}
+.track span,.track i{position:absolute;top:50%;background:#00796b}.track span{height:3px;transform:translateY(-50%)}
+.track i{height:13px;width:13px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1.5px white}
+.transfer{border-top:2px solid #a5bfbd}.transfer .track span,.transfer .track i{background:#944417}
+.note{color:#405b64;font-size:.91rem}.hint{font-size:.9rem;margin:14px 0 0;color:#435f68}
+footer{background:#deebe8;font-size:.86rem;padding:26px 0;color:#36545a}
+@media(max-width:740px){
+main,header div,footer div{padding:0 14px}.card{padding:18px 13px}body{font-size:15px}
+.brand{font-size:.69rem}label{font-size:.79rem;padding:6px 9px;margin:10px 4px 0 0}
+.plot{grid-template-columns:1fr auto;gap:1px 4px;padding:10px 0}.track,.ticks{grid-column:1/-1;grid-row:2;margin:0 20px;height:30px}
+.value small{font-size:.76rem}.labels>span{display:none}.labels{padding:4px 0 0}.ticks{height:20px}
+.plot strong{font-size:.86rem}.inside{padding:0 12px 15px}summary{padding:13px}
+}
+@media print{body{background:white;color:black;font-size:10pt}header{background:white;color:black;padding:7px 0}header p,.brand{color:black}input,label{display:none}
+.view{display:block!important;break-inside:avoid}.scroll{overflow:visible}table{font-size:8pt}td,th{padding:5px}details{break-inside:avoid}
+details::details-content{content-visibility:visible}.track i,.track span{print-color-adjust:exact}}
+</style></head>
+<body><header><div><div class="brand" style="padding:0"><b>Gene Dock &nbsp; / &nbsp; 3.1</b><b>TCGA · RESEARCH</b></div>
+<h1>Do rare gene changes improve the ranking of tumour features?</h1>
+<p>Five cancer groups, six public projects and 2,094 eligible cases. Each test asks how well
+a model distinguishes two recorded categories among people from the same tissue source site.</p>
+</div></header><main>
+<section class="finding"><div class="tag">Main finding</div>
+<h2>No consistent gain from adding rare gene identities</h2>
+<p>The direct model made small gains in lung, colon and prostate cancer. All three gains reversed
+when each site had equal weight. In the separate colon-to-rectum test, both additions
+performed worse than the baseline. One site supplied 81.6% of that test’s pairs.</p>
+<p class="note">These exploratory results describe recorded pathology. They do not establish a diagnosis,
+a treatment effect or performance in a new healthcare system.</p></section>
+<section class="card"><div class="tag">01 &nbsp; / &nbsp; Model comparisons</div>
+<h2>How much did ranking change?</h2>
+<p>Choose a comparison. A point to the right of zero favours the first model. The line
+shows a 95% interval from resampling sites with predictions held fixed.</p>
+<input type="radio" id="c0" name="contrast" checked><label for="c0">Direct − baseline</label><input type="radio" id="c1" name="contrast" ><label for="c1">Graph − baseline</label><input type="radio" id="c2" name="contrast" ><label for="c2">Graph − direct</label><div class="view v0"><h3>Direct − baseline · change in AUROC</h3>
+      <div class="plot labels"><span>Study</span><div class="ticks"><span>−0.20</span>
+      <span>−0.10</span><span>0</span><span>+0.10</span><span>+0.20</span></div>
+      <span>Estimate &amp; 95% interval</span></div><div class="plot">
+          <strong>Lung</strong>
+          <div class="track" aria-hidden="true"><span style="left:43.4539%;width:12.3243%"></span>
+          <i style="left:50.9618%"></i></div>
+          <div class="value"><b>+0.0038</b><small>−0.0262 to +0.0231</small></div>
+        </div><div class="plot">
+          <strong>Colon</strong>
+          <div class="track" aria-hidden="true"><span style="left:46.3549%;width:5.9083%"></span>
+          <i style="left:51.2867%"></i></div>
+          <div class="value"><b>+0.0051</b><small>−0.0146 to +0.0091</small></div>
+        </div><div class="plot">
+          <strong>Prostate</strong>
+          <div class="track" aria-hidden="true"><span style="left:48.4327%;width:8.3273%"></span>
+          <i style="left:51.5174%"></i></div>
+          <div class="value"><b>+0.0061</b><small>−0.0063 to +0.0270</small></div>
+        </div><div class="plot">
+          <strong>Ovary</strong>
+          <div class="track" aria-hidden="true"><span style="left:37.9180%;width:14.9363%"></span>
+          <i style="left:44.1508%"></i></div>
+          <div class="value"><b>−0.0234</b><small>−0.0483 to +0.0114</small></div>
+        </div><div class="plot">
+          <strong>Pancreas</strong>
+          <div class="track" aria-hidden="true"><span style="left:29.1667%;width:21.9494%"></span>
+          <i style="left:43.7500%"></i></div>
+          <div class="value"><b>−0.0250</b><small>−0.0833 to +0.0045</small></div>
+        </div><div class="plot transfer">
+          <strong>Colon → rectum</strong>
+          <div class="track" aria-hidden="true"><span style="left:20.8827%;width:26.3275%"></span>
+          <i style="left:43.7811%"></i></div>
+          <div class="value"><b>−0.0249</b><small>−0.1165 to −0.0112</small></div>
+        </div></div><div class="view v1"><h3>Graph − baseline · change in AUROC</h3>
+      <div class="plot labels"><span>Study</span><div class="ticks"><span>−0.20</span>
+      <span>−0.10</span><span>0</span><span>+0.10</span><span>+0.20</span></div>
+      <span>Estimate &amp; 95% interval</span></div><div class="plot">
+          <strong>Lung</strong>
+          <div class="track" aria-hidden="true"><span style="left:40.0000%;width:18.3832%"></span>
+          <i style="left:51.9237%"></i></div>
+          <div class="value"><b>+0.0077</b><small>−0.0400 to +0.0335</small></div>
+        </div><div class="plot">
+          <strong>Colon</strong>
+          <div class="track" aria-hidden="true"><span style="left:46.0211%;width:7.2846%"></span>
+          <i style="left:52.2328%"></i></div>
+          <div class="value"><b>+0.0089</b><small>−0.0159 to +0.0132</small></div>
+        </div><div class="plot">
+          <strong>Prostate</strong>
+          <div class="track" aria-hidden="true"><span style="left:46.1664%;width:12.4208%"></span>
+          <i style="left:50.2276%"></i></div>
+          <div class="value"><b>+0.0009</b><small>−0.0153 to +0.0343</small></div>
+        </div><div class="plot">
+          <strong>Ovary</strong>
+          <div class="track" aria-hidden="true"><span style="left:28.4943%;width:22.7065%"></span>
+          <i style="left:36.5684%"></i></div>
+          <div class="value"><b>−0.0537</b><small>−0.0860 to +0.0048</small></div>
+        </div><div class="plot">
+          <strong>Pancreas</strong>
+          <div class="track" aria-hidden="true"><span style="left:19.0083%;width:22.6025%"></span>
+          <i style="left:34.3750%"></i></div>
+          <div class="value"><b>−0.0625</b><small>−0.1240 to −0.0336</small></div>
+        </div><div class="plot transfer">
+          <strong>Colon → rectum</strong>
+          <div class="track" aria-hidden="true"><span style="left:5.2017%;width:38.4526%"></span>
+          <i style="left:38.8060%"></i></div>
+          <div class="value"><b>−0.0448</b><small>−0.1792 to −0.0254</small></div>
+        </div></div><div class="view v2"><h3>Graph − direct · change in AUROC</h3>
+      <div class="plot labels"><span>Study</span><div class="ticks"><span>−0.20</span>
+      <span>−0.10</span><span>0</span><span>+0.10</span><span>+0.20</span></div>
+      <span>Estimate &amp; 95% interval</span></div><div class="plot">
+          <strong>Lung</strong>
+          <div class="track" aria-hidden="true"><span style="left:43.7804%;width:10.4689%"></span>
+          <i style="left:50.9618%"></i></div>
+          <div class="value"><b>+0.0038</b><small>−0.0249 to +0.0170</small></div>
+        </div><div class="plot">
+          <strong>Colon</strong>
+          <div class="track" aria-hidden="true"><span style="left:48.2200%;width:4.1231%"></span>
+          <i style="left:50.9461%"></i></div>
+          <div class="value"><b>+0.0038</b><small>−0.0071 to +0.0094</small></div>
+        </div><div class="plot">
+          <strong>Prostate</strong>
+          <div class="track" aria-hidden="true"><span style="left:47.4128%;width:5.2506%"></span>
+          <i style="left:48.7102%"></i></div>
+          <div class="value"><b>−0.0052</b><small>−0.0103 to +0.0107</small></div>
+        </div><div class="plot">
+          <strong>Ovary</strong>
+          <div class="track" aria-hidden="true"><span style="left:39.8049%;width:9.1872%"></span>
+          <i style="left:42.4177%"></i></div>
+          <div class="value"><b>−0.0303</b><small>−0.0408 to −0.0040</small></div>
+        </div><div class="plot">
+          <strong>Pancreas</strong>
+          <div class="track" aria-hidden="true"><span style="left:33.2090%;width:13.3507%"></span>
+          <i style="left:40.6250%"></i></div>
+          <div class="value"><b>−0.0375</b><small>−0.0672 to −0.0138</small></div>
+        </div><div class="plot transfer">
+          <strong>Colon → rectum</strong>
+          <div class="track" aria-hidden="true"><span style="left:33.0918%;width:14.4330%"></span>
+          <i style="left:45.0249%"></i></div>
+          <div class="value"><b>−0.0199</b><small>−0.0676 to −0.0099</small></div>
+        </div></div>
+<p class="hint">The first five rows hold out one site at a time. The last row tests a colon model
+on a separate rectal project. The intervals above omit the uncertainty of fitting the model again.
+See the refit intervals below.</p></section>
+<section><div class="tag">02 &nbsp; / &nbsp; Scores</div><h2>Within-site AUROC</h2>
+<p>A score of 0.60 means the model earned 60% of the available ranking points.
+A correctly ordered pair earns one point and a tie earns half. A person may appear in many pairs.
+The last column shows the share of pairs from the largest contributing site.</p><div class="scroll" role="region" tabindex="0" aria-label="Within-site rankings"><table aria-label="Within-site rankings"><thead><tr><th scope="col">Study</th><th scope="col">Baseline</th><th scope="col">Direct</th><th scope="col">Graph</th><th scope="col">Diagonal</th><th scope="col">Paired people</th><th scope="col">Pairs</th><th scope="col">Largest site</th></tr></thead><tbody><tr><th scope="row">Lung</th><td>0.5161</td><td>0.5200</td><td>0.5238</td><td>0.5170</td><td>476</td><td>3,379</td><td>43.0%</td></tr><tr><th scope="row">Colon</th><td>0.5836</td><td>0.5887</td><td>0.5925</td><td>0.5833</td><td>413</td><td>6,606</td><td>73.3%</td></tr><tr><th scope="row">Prostate</th><td>0.7238</td><td>0.7299</td><td>0.7247</td><td>0.7253</td><td>419</td><td>3,295</td><td>41.2%</td></tr><tr><th scope="row">Ovary</th><td>0.5550</td><td>0.5316</td><td>0.5013</td><td>0.5533</td><td>368</td><td>2,308</td><td>57.8%</td></tr><tr><th scope="row">Pancreas</th><td>0.5563</td><td>0.5312</td><td>0.4938</td><td>0.5531</td><td>113</td><td>320</td><td>46.9%</td></tr><tr><th scope="row">Colon → rectum</th><td>0.6153</td><td>0.5904</td><td>0.5705</td><td>0.6144</td><td>140</td><td>1,206</td><td>81.6%</td></tr></tbody></table></div>
+<p class="note"><b>Baseline</b> uses common gene and pathway features plus mutation counts.
+<b>Direct</b> adds similarities between rare gene and pathway hits. <b>Graph</b> adds
+similarities after projecting rare hits through a reference network. <b>Diagonal</b> keeps
+only the self-similarity part of the direct addition. Compare models within each row because the
+outcomes and populations differ. Scroll sideways for full tables on narrow screens.</p></section>
+<section><div class="tag">03 &nbsp; / &nbsp; Sensitivity</div><h2>What changes when sites are removed?</h2>
+<p>Open a study to see all five comparisons. Refit intervals use a delete-one-site jackknife,
+recalculating gene frequencies, eligibility and models. Fixed intervals use 10,000 site resamples.
+Equal sites gives every informative site the same weight. Omit one site shows the range after
+removing one site at a time from scoring, with predictions fixed.</p>
+<p class="hint">Effective site count falls as a few sites supply more pairs. Concentrated data make
+both interval estimates fragile. These are exploratory comparisons without multiplicity adjustment.</p>
+<div style="margin-top:18px"><details><summary>Lung adenocarcinoma · pathological N1–3 vs N0</summary><div class="inside">
+      <p>476 people formed 3,379 opposite-label pairs at
+      26 sites. The largest site contributed 43.0%
+      of the pairs. The effective site count was 4.63.</p>
+      <div class="scroll" role="region" tabindex="0" aria-label="Lung estimates"><table aria-label="Lung estimates"><thead><tr><th scope="col">Comparison</th><th scope="col">Change</th><th scope="col">Refit 95%</th><th scope="col">Fixed 95%</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Direct − baseline</th><td>+0.0038</td><td>−0.1058 to +0.1134</td><td>−0.0262 to +0.0231</td><td>−0.0363</td><td>−0.0038 to +0.0070</td></tr><tr><th scope="row">Graph − baseline</th><td>+0.0077</td><td>−0.1635 to +0.1789</td><td>−0.0400 to +0.0335</td><td>−0.0375</td><td>−0.0062 to +0.0136</td></tr><tr><th scope="row">Graph − direct</th><td>+0.0038</td><td>−0.0737 to +0.0814</td><td>−0.0249 to +0.0170</td><td>−0.0012</td><td>−0.0031 to +0.0104</td></tr><tr><th scope="row">Direct − diagonal</th><td>+0.0030</td><td>−0.1121 to +0.1180</td><td>−0.0258 to +0.0230</td><td>−0.0369</td><td>−0.0051 to +0.0054</td></tr><tr><th scope="row">Graph − diagonal</th><td>+0.0068</td><td>−0.1703 to +0.1839</td><td>−0.0405 to +0.0334</td><td>−0.0381</td><td>−0.0062 to +0.0127</td></tr></tbody></table></div><p>All 33 site deletions met the criteria for refitting.</p></div></details><details><summary>Colon adenocarcinoma · pathological N1–3 vs N0</summary><div class="inside">
+      <p>413 people formed 6,606 opposite-label pairs at
+      16 sites. The largest site contributed 73.3%
+      of the pairs. The effective site count was 1.82.</p>
+      <div class="scroll" role="region" tabindex="0" aria-label="Colon estimates"><table aria-label="Colon estimates"><thead><tr><th scope="col">Comparison</th><th scope="col">Change</th><th scope="col">Refit 95%</th><th scope="col">Fixed 95%</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Direct − baseline</th><td>+0.0051</td><td>−0.0443 to +0.0546</td><td>−0.0146 to +0.0091</td><td>−0.0008</td><td>−0.0045 to +0.0067</td></tr><tr><th scope="row">Graph − baseline</th><td>+0.0089</td><td>−0.0567 to +0.0745</td><td>−0.0159 to +0.0132</td><td>+0.0019</td><td>−0.0023 to +0.0105</td></tr><tr><th scope="row">Graph − direct</th><td>+0.0038</td><td>−0.0286 to +0.0362</td><td>−0.0071 to +0.0094</td><td>+0.0028</td><td>+0.0023 to +0.0046</td></tr><tr><th scope="row">Direct − diagonal</th><td>+0.0054</td><td>−0.0442 to +0.0551</td><td>−0.0130 to +0.0095</td><td>+0.0004</td><td>−0.0034 to +0.0068</td></tr><tr><th scope="row">Graph − diagonal</th><td>+0.0092</td><td>−0.0564 to +0.0749</td><td>−0.0147 to +0.0140</td><td>+0.0031</td><td>−0.0011 to +0.0107</td></tr></tbody></table></div><p>All 25 site deletions met the criteria for refitting.</p></div></details><details><summary>Prostate adenocarcinoma · Gleason pattern sum 8–10 vs 4–7</summary><div class="inside">
+      <p>419 people formed 3,295 opposite-label pairs at
+      21 sites. The largest site contributed 41.2%
+      of the pairs. The effective site count was 4.15.</p>
+      <div class="scroll" role="region" tabindex="0" aria-label="Prostate estimates"><table aria-label="Prostate estimates"><thead><tr><th scope="col">Comparison</th><th scope="col">Change</th><th scope="col">Refit 95%</th><th scope="col">Fixed 95%</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Direct − baseline</th><td>+0.0061</td><td>−0.0243 to +0.0364</td><td>−0.0063 to +0.0270</td><td>−0.0013</td><td>+0.0023 to +0.0170</td></tr><tr><th scope="row">Graph − baseline</th><td>+0.0009</td><td>−0.0457 to +0.0475</td><td>−0.0153 to +0.0343</td><td>+0.0030</td><td>−0.0042 to +0.0165</td></tr><tr><th scope="row">Graph − direct</th><td>−0.0052</td><td>−0.0448 to +0.0345</td><td>−0.0103 to +0.0107</td><td>+0.0043</td><td>−0.0081 to −0.0005</td></tr><tr><th scope="row">Direct − diagonal</th><td>+0.0046</td><td>−0.0271 to +0.0362</td><td>−0.0075 to +0.0237</td><td>−0.0026</td><td>+0.0004 to +0.0150</td></tr><tr><th scope="row">Graph − diagonal</th><td>−0.0006</td><td>−0.0491 to +0.0479</td><td>−0.0162 to +0.0286</td><td>+0.0017</td><td>−0.0042 to +0.0144</td></tr></tbody></table></div><p>All 32 site deletions met the criteria for refitting.</p></div></details><details><summary>Serous ovarian cancers · FIGO stage IV vs I–III</summary><div class="inside">
+      <p>368 people formed 2,308 opposite-label pairs at
+      13 sites. The largest site contributed 57.8%
+      of the pairs. The effective site count was 2.73.</p>
+      <div class="scroll" role="region" tabindex="0" aria-label="Ovary estimates"><table aria-label="Ovary estimates"><thead><tr><th scope="col">Comparison</th><th scope="col">Change</th><th scope="col">Refit 95%</th><th scope="col">Fixed 95%</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Direct − baseline</th><td>−0.0234</td><td>−0.1430 to +0.0962</td><td>−0.0483 to +0.0114</td><td>−0.0228</td><td>−0.0286 to −0.0197</td></tr><tr><th scope="row">Graph − baseline</th><td>−0.0537</td><td>−0.3194 to +0.2119</td><td>−0.0860 to +0.0048</td><td>−0.0549</td><td>−0.0622 to −0.0441</td></tr><tr><th scope="row">Graph − direct</th><td>−0.0303</td><td>−0.1893 to +0.1286</td><td>−0.0408 to −0.0040</td><td>−0.0320</td><td>−0.0336 to −0.0226</td></tr><tr><th scope="row">Direct − diagonal</th><td>−0.0217</td><td>−0.1399 to +0.0966</td><td>−0.0551 to +0.0113</td><td>−0.0300</td><td>−0.0272 to −0.0174</td></tr><tr><th scope="row">Graph − diagonal</th><td>−0.0520</td><td>−0.3160 to +0.2120</td><td>−0.0919 to +0.0044</td><td>−0.0620</td><td>−0.0608 to −0.0441</td></tr></tbody></table></div><p>All 20 site deletions met the criteria for refitting.</p></div></details><details><summary>Pancreatic ductal subset · pathological N1–3 vs N0</summary><div class="inside">
+      <p>113 people formed 320 opposite-label pairs at
+      12 sites. The largest site contributed 46.9%
+      of the pairs. The effective site count was 3.57.</p>
+      <div class="scroll" role="region" tabindex="0" aria-label="Pancreas estimates"><table aria-label="Pancreas estimates"><thead><tr><th scope="col">Comparison</th><th scope="col">Change</th><th scope="col">Refit 95%</th><th scope="col">Fixed 95%</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Direct − baseline</th><td>−0.0250</td><td>Unavailable</td><td>−0.0833 to +0.0045</td><td>−0.0400</td><td>−0.0385 to −0.0169</td></tr><tr><th scope="row">Graph − baseline</th><td>−0.0625</td><td>Unavailable</td><td>−0.1240 to −0.0336</td><td>−0.1484</td><td>−0.0769 to −0.0563</td></tr><tr><th scope="row">Graph − direct</th><td>−0.0375</td><td>Unavailable</td><td>−0.0672 to −0.0138</td><td>−0.1084</td><td>−0.0439 to −0.0323</td></tr><tr><th scope="row">Direct − diagonal</th><td>−0.0219</td><td>Unavailable</td><td>−0.0833 to +0.0060</td><td>−0.0394</td><td>−0.0353 to −0.0135</td></tr><tr><th scope="row">Graph − diagonal</th><td>−0.0594</td><td>Unavailable</td><td>−0.1240 to −0.0324</td><td>−0.1479</td><td>−0.0731 to −0.0528</td></tr></tbody></table></div><p>Only 7 of 23 site deletions retained enough data. A complete refit interval is unavailable. The smallest original training set had 102 eligible people.</p></div></details><details><summary>Fit on colon cases, score rectal cases · pathological N1–3 vs N0</summary><div class="inside">
+      <p>140 people formed 1,206 opposite-label pairs at
+      9 sites. The largest site contributed 81.6%
+      of the pairs. The effective site count was 1.48.</p>
+      <div class="scroll" role="region" tabindex="0" aria-label="Colon → rectum estimates"><table aria-label="Colon → rectum estimates"><thead><tr><th scope="col">Comparison</th><th scope="col">Change</th><th scope="col">Refit 95%</th><th scope="col">Fixed 95%</th><th scope="col">Equal sites</th><th scope="col">Omit one site</th></tr></thead><tbody><tr><th scope="row">Direct − baseline</th><td>−0.0249</td><td>Unavailable</td><td>−0.1165 to −0.0112</td><td>−0.0938</td><td>−0.0766 to −0.0192</td></tr><tr><th scope="row">Graph − baseline</th><td>−0.0448</td><td>Unavailable</td><td>−0.1792 to −0.0254</td><td>−0.1046</td><td>−0.1171 to −0.0349</td></tr><tr><th scope="row">Graph − direct</th><td>−0.0199</td><td>Unavailable</td><td>−0.0676 to −0.0099</td><td>−0.0109</td><td>−0.0405 to −0.0157</td></tr><tr><th scope="row">Direct − diagonal</th><td>−0.0240</td><td>Unavailable</td><td>−0.1165 to −0.0103</td><td>−0.0937</td><td>−0.0766 to −0.0183</td></tr><tr><th scope="row">Graph − diagonal</th><td>−0.0439</td><td>Unavailable</td><td>−0.1792 to −0.0245</td><td>−0.1045</td><td>−0.1171 to −0.0340</td></tr></tbody></table></div><p>The training set contains 426 colon cases. No participant or tissue source code overlaps between the two projects. All 149 rectal cases were held back during training. Only fixed-prediction intervals apply here.</p></div></details></div></section>
+<section class="card"><div class="tag">04 &nbsp; / &nbsp; Selection</div>
+<h2>Who entered each study?</h2><div class="scroll" role="region" tabindex="0" aria-label="Cohort selection"><table aria-label="Cohort selection"><thead><tr><th scope="col">Code</th><th scope="col">Primary</th><th scope="col">Allowed</th><th scope="col">Known</th><th scope="col">Eligible</th><th scope="col">Positive</th><th scope="col">Mapped</th><th scope="col">Min. training</th><th scope="col">Mixed</th></tr></thead><tbody><tr><th scope="row">LUAD</th><td>583</td><td>516</td><td>504</td><td>492</td><td>166</td><td>492</td><td>403</td><td>489</td></tr><tr><th scope="row">COAD</th><td>461</td><td>456</td><td>456</td><td>426</td><td>179</td><td>426</td><td>280</td><td>423</td></tr><tr><th scope="row">READ</th><td>170</td><td>168</td><td>165</td><td>149</td><td>71</td><td>149</td><td>82</td><td>—</td></tr><tr><th scope="row">PRAD</th><td>500</td><td>498</td><td>498</td><td>488</td><td>203</td><td>486</td><td>392</td><td>435</td></tr><tr><th scope="row">OV</th><td>596</td><td>583</td><td>578</td><td>401</td><td>63</td><td>401</td><td>319</td><td>397</td></tr><tr><th scope="row">PAAD</th><td>185</td><td>149</td><td>148</td><td>138</td><td>103</td><td>136</td><td>102</td><td>128</td></tr></tbody></table></div>
+<p>Start with primary tumours. Require prior treatment recorded as “No” and apply the
+ovarian serous and pancreatic ductal restrictions. Keep known outcomes and match one
+primary tumour aliquot with a reported mutation row per person. Positive means the first
+outcome category in each study heading. N1c counts as an N category even when no lymph node
+is positive. The outcome categories come from clinical records.</p>
+<p>Mapped cases have at least one qualifying hit in the graph. Mixed cases have both common
+and rare mapped features under their training fold. Only mixed cases at a site with both
+outcomes form evaluation pairs. All eligible cases count toward training frequencies when
+their site is in training.</p>
+<h3>Why the rectal row has no internal estimate</h3>
+<p>Holding out the largest READ site left 82 training cases. One observed hit then exceeds
+1%, so the model cannot learn the rare component under the original rule. The separate
+transfer test uses only COAD for training and counts READ cases once in the total above.</p>
+</section></main><footer><div>
+<b>Gene Dock 3.1 · Retrospective research only</b>
+<p>Based on data generated by the TCGA Research Network, distributed by UCSC Xena from
+GDC releases 40.0 and 41.0. Reference network from STRING, Reactome and DepMap.
+The source distribution includes the study design, file checksums, methods, full credits
+and aggregate results. This report works offline.</p>
+</div></footer></body></html>

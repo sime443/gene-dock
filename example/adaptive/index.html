@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Gene Dock V3.7 | PRAD | Local adaptive analysis</title><style>
+*{box-sizing:border-box} body{margin:0;background:#f4f7f6;color:#143741;font:16px/1.55 system-ui,sans-serif}
+main{width:min(980px,100%);padding:24px;margin:auto}header{border-top:5px solid #08685e}
+header div{display:flex;justify-content:space-between;flex-wrap:wrap;font-weight:700;font-size:.83rem;color:#08685e;margin:15px 0}
+h1,h2,p{margin:.5em 0}h1{font:clamp(1.9rem,5vw,3rem)/1.12 Georgia,serif}
+h2{font-size:1.26rem;line-height:1.3}small{overflow-wrap:anywhere}
+.warning{padding:12px 16px;background:#fcf0df;border-left:4px solid #ad5a1e}
+article{background:white;border:1px solid #c8dcd7;border-radius:12px;margin:22px 0;padding:18px}
+.value{font-weight:700;display:inline-block;font-size:2rem;color:#006e61;margin-right:12px}
+.scroll{overflow:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:right;border-bottom:1px solid #d7e4e0;font-size:.9rem;white-space:nowrap}
+th:first-child{text-align:left}thead{background:#e8f1ef}summary{font-weight:bold;color:#08685e;cursor:pointer}
+details{margin:14px 0}footer{color:#456369;font-size:.89rem}small{color:#365860}
+@media(max-width:620px){main{padding:15px}article{padding:12px}td,th{padding:7px;font-size:.81rem}
+.value{display:block}header div{gap:8px}}@media print{main{padding:0}body{font-size:10pt;background:white}
+article{break-inside:avoid;margin:10px 0}.scroll{overflow:visible}th,td{font-size:8pt;padding:4px}}
+</style></head>
+<body><main><header><div><span>GENE DOCK / V3.7</span><span>PRAD · Prostate adenocarcinoma</span></div>
+<h1>Does offering network models improve ranking?</h1><p class="warning"><b>Synthetic example.</b> All projects use the same 160 fictitious profiles in eight invented sites. This teaches the method and provides no evidence about this disease.</p></header>
+<article><h2>Adaptive minus reference</h2><span class="value">−0.001</span> <b>Lower with network choices</b><p>95% fixed-score interval −0.012 to +0.008 · Equal-site change −0.001</p>
+<p><strong>Both rules had sufficient training support on every scored pair.</strong></p><div class="scroll" role="region" tabindex="0" aria-label="Selection rules"><table aria-label="Selection rules"><thead><tr><th scope="col">Selection rule</th><th scope="col">Within-site AUROC</th></tr></thead><tbody><tr><th scope="row">Reference</th><td>0.602</td></tr><tr><th scope="row">Adaptive</th><td>0.601</td></tr></tbody></table></div>
+<p>The reference chooses among four options without network propagation. The adaptive rule
+also considers nine network options. Both select using only training sites before scoring
+the held-out site. Either rule can choose the baseline.</p></article>
+<article><h2>Which comparison answers your question?</h2>
+<p>The first row compares selection rules. The second asks if selection beats simply
+using exact rare genes. The last two compare fixed models. Positive changes favour
+the first model.</p><div class="scroll" role="region" tabindex="0" aria-label="Four key comparisons"><table aria-label="Four key comparisons"><thead><tr><th scope="col">Comparison</th><th scope="col">Pair-weighted</th><th scope="col">Equal sites</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Adaptive − Reference</th><td>−0.001</td><td>−0.001</td><td>−0.012 to +0.008</td></tr><tr><th scope="row">Adaptive − Exact genes</th><td>+0.008</td><td>+0.008</td><td>−0.012 to +0.029</td></tr><tr><th scope="row">Genes + physical − Exact genes</th><td>0.000</td><td>0.000</td><td>−0.009 to +0.009</td></tr><tr><th scope="row">Graph − Pathways</th><td>+0.005</td><td>+0.005</td><td>−0.021 to +0.034</td></tr></tbody></table></div>
+<details><summary>Other comparisons</summary><div class="scroll" role="region" tabindex="0" aria-label="Other paired comparisons"><table aria-label="Other paired comparisons"><thead><tr><th scope="col">Comparison</th><th scope="col">Pair-weighted</th><th scope="col">Equal sites</th><th scope="col">95% interval</th></tr></thead><tbody><tr><th scope="row">Adaptive − Baseline</th><td>−0.001</td><td>−0.001</td><td>−0.012 to +0.008</td></tr><tr><th scope="row">Adaptive − Graph</th><td>+0.031</td><td>+0.032</td><td>−0.016 to +0.087</td></tr><tr><th scope="row">Reference − Baseline</th><td>0.000</td><td>0.000</td><td>0.000 to 0.000</td></tr><tr><th scope="row">Graph − Baseline</th><td>−0.033</td><td>−0.032</td><td>−0.090 to +0.019</td></tr><tr><th scope="row">Physical − Dependency</th><td>−0.009</td><td>−0.008</td><td>−0.044 to +0.021</td></tr><tr><th scope="row">Sharpened − Graph</th><td>+0.008</td><td>+0.008</td><td>−0.012 to +0.029</td></tr><tr><th scope="row">Sharpened − Baseline</th><td>−0.025</td><td>−0.024</td><td>−0.069 to +0.016</td></tr><tr><th scope="row">Genes + graph − Graph</th><td>+0.013</td><td>+0.013</td><td>+0.001 to +0.026</td></tr><tr><th scope="row">Genes + graph − Exact genes</th><td>−0.010</td><td>−0.011</td><td>−0.042 to +0.020</td></tr><tr><th scope="row">Genes + physical − Physical</th><td>+0.012</td><td>+0.011</td><td>−0.001 to +0.026</td></tr><tr><th scope="row">Genes + dependency − Dependency</th><td>+0.003</td><td>+0.003</td><td>−0.017 to +0.022</td></tr><tr><th scope="row">Genes + sharpened − Sharpened</th><td>+0.005</td><td>+0.005</td><td>−0.011 to +0.027</td></tr><tr><th scope="row">Genes + sharpened − Genes + graph</th><td>0.000</td><td>0.000</td><td>−0.017 to +0.014</td></tr><tr><th scope="row">Genes + sharpened − Baseline</th><td>−0.020</td><td>−0.020</td><td>−0.056 to +0.010</td></tr><tr><th scope="row">Genes + physical − Baseline</th><td>−0.009</td><td>−0.009</td><td>−0.037 to +0.013</td></tr></tbody></table></div></details>
+<small>Intervals resample sites with predictions held fixed. Up to six sites use all possible resamples. Larger studies use 10,000 draws after sorting site contributions. Intervals apply to pair-weighted
+changes and omit uncertainty from refitting and selection. A dash indicates an unavailable
+comparison.</small></article>
+<article><h2>All 13 fixed models</h2>
+<p>The baseline includes common gene changes and hit counts. Exact genes adds the identities
+of rare hits. Physical and dependency refer to the two network layers. Graph averages those
+layers. Sharpening reduces the influence of weaker matches.</p><div class="scroll" role="region" tabindex="0" aria-label="Fixed models"><table aria-label="Fixed models"><thead><tr><th scope="col">Fixed model</th><th scope="col">Within-site AUROC</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td>0.602</td></tr><tr><th scope="row">Exact genes</th><td>0.593</td></tr><tr><th scope="row">Pathways</th><td>0.564</td></tr><tr><th scope="row">Direct blend</th><td>0.577</td></tr><tr><th scope="row">Quarter graph</th><td>0.598</td></tr><tr><th scope="row">Physical</th><td>0.581</td></tr><tr><th scope="row">Dependency</th><td>0.590</td></tr><tr><th scope="row">Graph</th><td>0.569</td></tr><tr><th scope="row">Genes + graph</th><td>0.582</td></tr><tr><th scope="row">Genes + physical</th><td>0.593</td></tr><tr><th scope="row">Genes + dependency</th><td>0.593</td></tr><tr><th scope="row">Sharpened</th><td>0.577</td></tr><tr><th scope="row">Genes + sharpened</th><td>0.582</td></tr></tbody></table></div></article>
+<footer><p>AUROC is the fraction of points earned across opposite-label pairs within each
+site. Ties earn half a point. Equal-site changes give each contributing site the same
+weight. Participants may appear in more than one pair. Scores and differences are rounded
+separately. A displayed zero can hide a small change.</p>
+<p>Exploratory research only. Choosing the highest-scoring fixed model here requires
+a new evaluation before making a performance claim.</p></footer></main></body></html>

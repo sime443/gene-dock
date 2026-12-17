@@ -1,0 +1,9 @@
+study,status,pairs,people,sites,largest_pairs,supported_pairs,decisions
+LUAD,supported,3379,476,26,1452,3379,33
+COAD,supported,6606,413,16,4840,6606,25
+PRAD,supported,3295,419,21,1357,3295,32
+OV,supported,2308,368,13,1334,2308,20
+PAAD,fallback_only,320,113,12,150,0,23
+COAD_READ,supported,1206,140,9,984,1206,1
+CPTAC_LUAD,source_selection,10842,217,,,10842,1
+CPTAC_PAAD,source_selection,3776,150,,,3776,1

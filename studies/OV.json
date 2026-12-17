@@ -1,0 +1,7 @@
+{
+  "project": "OV",
+  "name": "Ovarian serous cystadenocarcinoma",
+  "group": "Gynecologic",
+  "review": "Define eligible serous tumors and check specimen timing. Missing follow-up cannot be coded as a negative event.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-OV"
+}

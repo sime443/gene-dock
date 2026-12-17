@@ -1,0 +1,7 @@
+{
+  "project": "STAD",
+  "name": "Stomach adenocarcinoma",
+  "group": "Digestive",
+  "review": "Document sampling location and check whether the endpoint was derived from mutation counts.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-STAD"
+}

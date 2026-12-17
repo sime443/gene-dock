@@ -1,0 +1,7 @@
+{
+  "project": "BRCA",
+  "name": "Breast invasive carcinoma",
+  "group": "Breast",
+  "review": "Use the separate frozen benchmark for the established ER comparison. A locally defined endpoint is a new study.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-BRCA"
+}

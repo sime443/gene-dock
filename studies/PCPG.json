@@ -1,0 +1,7 @@
+{
+  "project": "PCPG",
+  "name": "Pheochromocytoma and paraganglioma",
+  "group": "Adrenal",
+  "review": "Check how anatomical site relates to the endpoint. Keep the somatic call definition independent of inherited findings.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-PCPG"
+}

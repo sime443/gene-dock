@@ -1,0 +1,3 @@
+analysis,eligible,mapped,evaluated,positive,negative,pairs,reference,adaptive
+CPTAC_LUAD,219,218,217,78,139,10842,anchor,anchor
+CPTAC_PAAD,153,153,150,118,32,3776,genes,genes

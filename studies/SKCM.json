@@ -1,0 +1,7 @@
+{
+  "project": "SKCM",
+  "name": "Skin cutaneous melanoma",
+  "group": "Skin",
+  "review": "Specify how primary and metastatic specimens are handled. Never split specimens from the same patient across folds.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-SKCM"
+}

@@ -1,0 +1,7 @@
+{
+  "project": "UCEC",
+  "name": "Uterine corpus endometrial carcinoma",
+  "group": "Gynecologic",
+  "review": "Check whether molecular categories already incorporate the input variants or their total counts.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-UCEC"
+}

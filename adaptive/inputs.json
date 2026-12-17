@@ -1,0 +1,22 @@
+{
+  "CPTAC-3.clinical.tsv.gz": {
+    "bytes": 369405,
+    "sha256": "31fdbcee1130af497b839609a11888761a9735f041a5a65e4de37fb3787f4f05",
+    "url": "https://gdc.xenahubs.net/download/CPTAC-3.clinical.tsv.gz"
+  },
+  "CPTAC-3.clinical.tsv.json": {
+    "bytes": 329,
+    "sha256": "8c400ff2c0fab36f37961acf1998986afd710fd2a76bf667eb248f6d5ec29526",
+    "url": "https://gdc.xenahubs.net/download/CPTAC-3.clinical.tsv.json"
+  },
+  "CPTAC-3.somaticmutation_wxs.tsv.gz": {
+    "bytes": 13394294,
+    "sha256": "279d1402fd77c9d362b8f9dc0bdf3e0375ebc7ed72ac83ef0bb24a34e00cc245",
+    "url": "https://gdc.xenahubs.net/download/CPTAC-3.somaticmutation_wxs.tsv.gz"
+  },
+  "CPTAC-3.somaticmutation_wxs.tsv.json": {
+    "bytes": 903,
+    "sha256": "098fbb53df8a189fb1662ce23b86f7dfcfbffa52ddfff52b023db1d4510177c7",
+    "url": "https://gdc.xenahubs.net/download/CPTAC-3.somaticmutation_wxs.tsv.json"
+  }
+}

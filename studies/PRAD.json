@@ -1,0 +1,7 @@
+{
+  "project": "PRAD",
+  "name": "Prostate adenocarcinoma",
+  "group": "Urologic",
+  "review": "Document the grading convention and fixed binary definition if using grade. Keep outcome measurement separate from sequencing.",
+  "source": "https://portal.gdc.cancer.gov/projects/TCGA-PRAD"
+}

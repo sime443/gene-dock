@@ -1,0 +1,2237 @@
+{
+  "LUAD": {
+    "status": "supported",
+    "pairs": 3379,
+    "people": 476,
+    "sites": 26,
+    "largest_pairs": 1452,
+    "supported_pairs": 3379,
+    "decisions": 33,
+    "models": {
+      "anchor": {
+        "points": 1744.0,
+        "auc": 0.516129,
+        "largest": 748.0
+      },
+      "genes": {
+        "points": 1773.0,
+        "auc": 0.5247115,
+        "largest": 760.0
+      },
+      "path": {
+        "points": 1739.0,
+        "auc": 0.5146493,
+        "largest": 765.0
+      },
+      "direct": {
+        "points": 1757.0,
+        "auc": 0.5199763,
+        "largest": 767.0
+      },
+      "quarter": {
+        "points": 1766.0,
+        "auc": 0.5226398,
+        "largest": 779.0
+      },
+      "physical": {
+        "points": 1799.0,
+        "auc": 0.532406,
+        "largest": 797.0
+      },
+      "dependency": {
+        "points": 1739.0,
+        "auc": 0.5146493,
+        "largest": 769.0
+      },
+      "graph": {
+        "points": 1770.0,
+        "auc": 0.5238236,
+        "largest": 786.0
+      },
+      "hybrid": {
+        "points": 1767.0,
+        "auc": 0.5229358,
+        "largest": 777.0
+      },
+      "gene_physical": {
+        "points": 1769.0,
+        "auc": 0.5235277,
+        "largest": 771.0
+      },
+      "gene_dependency": {
+        "points": 1758.0,
+        "auc": 0.5202723,
+        "largest": 768.0
+      },
+      "squared": {
+        "points": 1766.0,
+        "auc": 0.5226398,
+        "largest": 780.0
+      },
+      "gene_squared": {
+        "points": 1776.0,
+        "auc": 0.5255993,
+        "largest": 788.0
+      },
+      "reference": {
+        "points": 1764.0,
+        "auc": 0.5220479,
+        "largest": 748.0
+      },
+      "adaptive": {
+        "points": 1764.0,
+        "auc": 0.5220479,
+        "largest": 748.0
+      },
+      "guarded": {
+        "points": 1748.0,
+        "auc": 0.5173128,
+        "largest": 748.0
+      },
+      "restricted": {
+        "points": 1764.0,
+        "auc": 0.5220479,
+        "largest": 748.0
+      }
+    },
+    "differences": {
+      "guarded_adaptive": {
+        "delta": -0.0047351,
+        "equal": -0.0032297,
+        "fixed": [
+          -0.0129987,
+          -0.0003159
+        ],
+        "omit": [
+          -0.0083031,
+          -0.0035021
+        ],
+        "gained": 38.0,
+        "lost": 54.0
+      },
+      "restricted_adaptive": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "guarded_anchor": {
+        "delta": 0.0011838,
+        "equal": -0.002633,
+        "fixed": [
+          -0.0021959,
+          0.005696
+        ],
+        "omit": [
+          0.0,
+          0.0020758
+        ],
+        "gained": 20.0,
+        "lost": 16.0
+      },
+      "restricted_anchor": {
+        "delta": 0.0059189,
+        "equal": 0.0005967,
+        "fixed": [
+          0.0006513,
+          0.014469
+        ],
+        "omit": [
+          0.0047755,
+          0.0103788
+        ],
+        "gained": 74.0,
+        "lost": 54.0
+      },
+      "adaptive_anchor": {
+        "delta": 0.0059189,
+        "equal": 0.0005967,
+        "fixed": [
+          0.0006513,
+          0.014469
+        ],
+        "omit": [
+          0.0047755,
+          0.0103788
+        ],
+        "gained": 74.0,
+        "lost": 54.0
+      },
+      "adaptive_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "guarded_reference": {
+        "delta": -0.0047351,
+        "equal": -0.0032297,
+        "fixed": [
+          -0.0129987,
+          -0.0003159
+        ],
+        "omit": [
+          -0.0083031,
+          -0.0035021
+        ],
+        "gained": 38.0,
+        "lost": 54.0
+      },
+      "restricted_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "guarded_genes": {
+        "delta": -0.0073986,
+        "equal": -0.0019907,
+        "fixed": [
+          -0.0123524,
+          0.0
+        ],
+        "omit": [
+          -0.0083958,
+          -0.0063674
+        ],
+        "gained": 93.0,
+        "lost": 118.0
+      },
+      "restricted_genes": {
+        "delta": -0.0026635,
+        "equal": 0.0012389,
+        "fixed": [
+          -0.0060445,
+          0.0047872
+        ],
+        "omit": [
+          -0.003581,
+          0.0015568
+        ],
+        "gained": 55.0,
+        "lost": 64.0
+      }
+    },
+    "choices": {
+      "reference": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 1575
+      },
+      "adaptive": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 1575
+      },
+      "guarded": {
+        "decisions_changed": 13,
+        "pairs_changed": 1259,
+        "network_pairs": 0,
+        "baseline_pairs": 2834
+      },
+      "restricted": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 1575
+      }
+    },
+    "diagnostics": {
+      "anchor": {
+        "tested_decisions": 16,
+        "tested_pairs": 1804,
+        "inner_delta": 0.0113664,
+        "outer_delta": 0.0110865,
+        "better": 10,
+        "worse": 4,
+        "even": 2
+      },
+      "reference": {
+        "tested_decisions": 0,
+        "tested_pairs": 0,
+        "inner_delta": null,
+        "outer_delta": null,
+        "better": 0,
+        "worse": 0,
+        "even": 0
+      }
+    },
+    "source": null
+  },
+  "COAD": {
+    "status": "supported",
+    "pairs": 6606,
+    "people": 413,
+    "sites": 16,
+    "largest_pairs": 4840,
+    "supported_pairs": 6606,
+    "decisions": 25,
+    "models": {
+      "anchor": {
+        "points": 3855.0,
+        "auc": 0.5835604,
+        "largest": 2758.0
+      },
+      "genes": {
+        "points": 3873.0,
+        "auc": 0.5862852,
+        "largest": 2764.0
+      },
+      "path": {
+        "points": 3908.0,
+        "auc": 0.5915834,
+        "largest": 2822.0
+      },
+      "direct": {
+        "points": 3889.0,
+        "auc": 0.5887072,
+        "largest": 2800.0
+      },
+      "quarter": {
+        "points": 3904.0,
+        "auc": 0.5909779,
+        "largest": 2800.0
+      },
+      "physical": {
+        "points": 3915.0,
+        "auc": 0.5926431,
+        "largest": 2818.0
+      },
+      "dependency": {
+        "points": 3924.0,
+        "auc": 0.5940054,
+        "largest": 2839.0
+      },
+      "graph": {
+        "points": 3914.0,
+        "auc": 0.5924917,
+        "largest": 2821.0
+      },
+      "hybrid": {
+        "points": 3891.0,
+        "auc": 0.58901,
+        "largest": 2795.0
+      },
+      "gene_physical": {
+        "points": 3907.0,
+        "auc": 0.591432,
+        "largest": 2801.0
+      },
+      "gene_dependency": {
+        "points": 3892.0,
+        "auc": 0.5891614,
+        "largest": 2802.0
+      },
+      "squared": {
+        "points": 3875.0,
+        "auc": 0.586588,
+        "largest": 2780.0
+      },
+      "gene_squared": {
+        "points": 3880.0,
+        "auc": 0.5873448,
+        "largest": 2774.0
+      },
+      "reference": {
+        "points": 3848.0,
+        "auc": 0.5825008,
+        "largest": 2758.0
+      },
+      "adaptive": {
+        "points": 3841.0,
+        "auc": 0.5814411,
+        "largest": 2758.0
+      },
+      "guarded": {
+        "points": 3838.0,
+        "auc": 0.580987,
+        "largest": 2758.0
+      },
+      "restricted": {
+        "points": 3843.0,
+        "auc": 0.5817439,
+        "largest": 2758.0
+      }
+    },
+    "differences": {
+      "guarded_adaptive": {
+        "delta": -0.0004541,
+        "equal": -0.002759,
+        "fixed": [
+          -0.0045179,
+          0.0007565
+        ],
+        "omit": [
+          -0.0016988,
+          0.0
+        ],
+        "gained": 17.0,
+        "lost": 20.0
+      },
+      "restricted_adaptive": {
+        "delta": 0.0003028,
+        "equal": -0.0001176,
+        "fixed": [
+          -0.0007014,
+          0.0038085
+        ],
+        "omit": [
+          0.0,
+          0.0011325
+        ],
+        "gained": 19.0,
+        "lost": 17.0
+      },
+      "guarded_anchor": {
+        "delta": -0.0025734,
+        "equal": -0.0137616,
+        "fixed": [
+          -0.0227276,
+          -0.0001815
+        ],
+        "omit": [
+          -0.0096263,
+          -0.0012392
+        ],
+        "gained": 13.0,
+        "lost": 30.0
+      },
+      "restricted_anchor": {
+        "delta": -0.0018165,
+        "equal": -0.0111202,
+        "fixed": [
+          -0.0200725,
+          0.001397
+        ],
+        "omit": [
+          -0.006795,
+          -0.0004647
+        ],
+        "gained": 17.0,
+        "lost": 29.0
+      },
+      "adaptive_anchor": {
+        "delta": -0.0021193,
+        "equal": -0.0110026,
+        "fixed": [
+          -0.0215172,
+          0.00074
+        ],
+        "omit": [
+          -0.0079275,
+          -0.0007745
+        ],
+        "gained": 33.0,
+        "lost": 47.0
+      },
+      "adaptive_reference": {
+        "delta": -0.0010596,
+        "equal": 0.0031269,
+        "fixed": [
+          -0.0101268,
+          0.0002828
+        ],
+        "omit": [
+          -0.0039638,
+          -0.0004569
+        ],
+        "gained": 22.0,
+        "lost": 29.0
+      },
+      "guarded_reference": {
+        "delta": -0.0015138,
+        "equal": 0.0003679,
+        "fixed": [
+          -0.0121043,
+          -8.66e-05
+        ],
+        "omit": [
+          -0.0056625,
+          -0.0009138
+        ],
+        "gained": 11.0,
+        "lost": 21.0
+      },
+      "restricted_reference": {
+        "delta": -0.0007569,
+        "equal": 0.0030093,
+        "fixed": [
+          -0.0083963,
+          0.0005314
+        ],
+        "omit": [
+          -0.0028313,
+          -0.0001523
+        ],
+        "gained": 5.0,
+        "lost": 10.0
+      },
+      "guarded_genes": {
+        "delta": -0.0052982,
+        "equal": -0.0164423,
+        "fixed": [
+          -0.0272455,
+          -0.0023044
+        ],
+        "omit": [
+          -0.0164213,
+          -0.0043771
+        ],
+        "gained": 102.0,
+        "lost": 137.0
+      },
+      "restricted_genes": {
+        "delta": -0.0045413,
+        "equal": -0.0138009,
+        "fixed": [
+          -0.0245217,
+          -0.001926
+        ],
+        "omit": [
+          -0.01359,
+          -0.0035954
+        ],
+        "gained": 97.0,
+        "lost": 127.0
+      }
+    },
+    "choices": {
+      "reference": {
+        "decisions_changed": 19,
+        "pairs_changed": 480,
+        "network_pairs": 0,
+        "baseline_pairs": 5874
+      },
+      "adaptive": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 480,
+        "baseline_pairs": 5640
+      },
+      "guarded": {
+        "decisions_changed": 10,
+        "pairs_changed": 592,
+        "network_pairs": 224,
+        "baseline_pairs": 6232
+      },
+      "restricted": {
+        "decisions_changed": 14,
+        "pairs_changed": 317,
+        "network_pairs": 163,
+        "baseline_pairs": 5874
+      }
+    },
+    "diagnostics": {
+      "anchor": {
+        "tested_decisions": 12,
+        "tested_pairs": 966,
+        "inner_delta": 0.0042681,
+        "outer_delta": -0.0144928,
+        "better": 2,
+        "worse": 5,
+        "even": 5
+      },
+      "reference": {
+        "tested_decisions": 10,
+        "tested_pairs": 480,
+        "inner_delta": 0.0055698,
+        "outer_delta": -0.0145833,
+        "better": 2,
+        "worse": 4,
+        "even": 4
+      }
+    },
+    "source": null
+  },
+  "PRAD": {
+    "status": "supported",
+    "pairs": 3295,
+    "people": 419,
+    "sites": 21,
+    "largest_pairs": 1357,
+    "supported_pairs": 3295,
+    "decisions": 32,
+    "models": {
+      "anchor": {
+        "points": 2385.0,
+        "auc": 0.723824,
+        "largest": 1047.0
+      },
+      "genes": {
+        "points": 2411.0,
+        "auc": 0.7317147,
+        "largest": 1055.0
+      },
+      "path": {
+        "points": 2380.0,
+        "auc": 0.7223065,
+        "largest": 1018.0
+      },
+      "direct": {
+        "points": 2405.0,
+        "auc": 0.7298938,
+        "largest": 1034.0
+      },
+      "quarter": {
+        "points": 2408.0,
+        "auc": 0.7308042,
+        "largest": 1046.0
+      },
+      "physical": {
+        "points": 2423.0,
+        "auc": 0.7353566,
+        "largest": 1041.0
+      },
+      "dependency": {
+        "points": 2366.0,
+        "auc": 0.7180577,
+        "largest": 1003.0
+      },
+      "graph": {
+        "points": 2388.0,
+        "auc": 0.7247344,
+        "largest": 1018.0
+      },
+      "hybrid": {
+        "points": 2414.0,
+        "auc": 0.7326252,
+        "largest": 1043.0
+      },
+      "gene_physical": {
+        "points": 2429.0,
+        "auc": 0.7371775,
+        "largest": 1058.0
+      },
+      "gene_dependency": {
+        "points": 2395.0,
+        "auc": 0.7268589,
+        "largest": 1031.0
+      },
+      "squared": {
+        "points": 2396.0,
+        "auc": 0.7271624,
+        "largest": 1037.0
+      },
+      "gene_squared": {
+        "points": 2409.0,
+        "auc": 0.7311077,
+        "largest": 1045.0
+      },
+      "reference": {
+        "points": 2400.0,
+        "auc": 0.7283763,
+        "largest": 1055.0
+      },
+      "adaptive": {
+        "points": 2414.0,
+        "auc": 0.7326252,
+        "largest": 1055.0
+      },
+      "guarded": {
+        "points": 2386.0,
+        "auc": 0.7241275,
+        "largest": 1047.0
+      },
+      "restricted": {
+        "points": 2400.0,
+        "auc": 0.7283763,
+        "largest": 1055.0
+      }
+    },
+    "differences": {
+      "guarded_adaptive": {
+        "delta": -0.0084977,
+        "equal": -0.0145719,
+        "fixed": [
+          -0.0165507,
+          -0.0011132
+        ],
+        "omit": [
+          -0.0103199,
+          -0.0057186
+        ],
+        "gained": 19.0,
+        "lost": 47.0
+      },
+      "restricted_adaptive": {
+        "delta": -0.0042489,
+        "equal": -0.0033022,
+        "fixed": [
+          -0.0131259,
+          0.0
+        ],
+        "omit": [
+          -0.0072239,
+          -0.0003812
+        ],
+        "gained": 9.0,
+        "lost": 23.0
+      },
+      "guarded_anchor": {
+        "delta": 0.0003035,
+        "equal": -0.0047078,
+        "fixed": [
+          -0.0031498,
+          0.0036721
+        ],
+        "omit": [
+          -0.000653,
+          0.000916
+        ],
+        "gained": 13.0,
+        "lost": 12.0
+      },
+      "restricted_anchor": {
+        "delta": 0.0045524,
+        "equal": 0.0065619,
+        "fixed": [
+          -0.0017766,
+          0.0110421
+        ],
+        "omit": [
+          0.0029032,
+          0.0057186
+        ],
+        "gained": 38.0,
+        "lost": 23.0
+      },
+      "adaptive_anchor": {
+        "delta": 0.0088012,
+        "equal": 0.0098641,
+        "fixed": [
+          0.0016256,
+          0.0167598
+        ],
+        "omit": [
+          0.0060999,
+          0.0108359
+        ],
+        "gained": 60.0,
+        "lost": 31.0
+      },
+      "adaptive_reference": {
+        "delta": 0.0042489,
+        "equal": 0.0033022,
+        "fixed": [
+          0.0,
+          0.0131259
+        ],
+        "omit": [
+          0.0003812,
+          0.0072239
+        ],
+        "gained": 24.0,
+        "lost": 10.0
+      },
+      "guarded_reference": {
+        "delta": -0.0042489,
+        "equal": -0.0112697,
+        "fixed": [
+          -0.0101352,
+          0.0006694
+        ],
+        "omit": [
+          -0.0053374,
+          -0.0025806
+        ],
+        "gained": 12.0,
+        "lost": 26.0
+      },
+      "restricted_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 1.0,
+        "lost": 1.0
+      },
+      "guarded_genes": {
+        "delta": -0.0075873,
+        "equal": -0.0163009,
+        "fixed": [
+          -0.0144733,
+          -0.0022319
+        ],
+        "omit": [
+          -0.0088059,
+          -0.0060999
+        ],
+        "gained": 13.0,
+        "lost": 38.0
+      },
+      "restricted_genes": {
+        "delta": -0.0033384,
+        "equal": -0.0050312,
+        "fixed": [
+          -0.0098281,
+          0.0
+        ],
+        "omit": [
+          -0.005676,
+          -0.0007625
+        ],
+        "gained": 2.0,
+        "lost": 13.0
+      }
+    },
+    "choices": {
+      "reference": {
+        "decisions_changed": 20,
+        "pairs_changed": 779,
+        "network_pairs": 0,
+        "baseline_pairs": 785
+      },
+      "adaptive": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 779,
+        "baseline_pairs": 48
+      },
+      "guarded": {
+        "decisions_changed": 13,
+        "pairs_changed": 2252,
+        "network_pairs": 79,
+        "baseline_pairs": 2300
+      },
+      "restricted": {
+        "decisions_changed": 16,
+        "pairs_changed": 724,
+        "network_pairs": 55,
+        "baseline_pairs": 744
+      }
+    },
+    "diagnostics": {
+      "anchor": {
+        "tested_decisions": 20,
+        "tested_pairs": 3247,
+        "inner_delta": 0.0047663,
+        "outer_delta": 0.0089313,
+        "better": 6,
+        "worse": 2,
+        "even": 12
+      },
+      "reference": {
+        "tested_decisions": 10,
+        "tested_pairs": 779,
+        "inner_delta": 0.0049383,
+        "outer_delta": 0.0179718,
+        "better": 2,
+        "worse": 0,
+        "even": 8
+      }
+    },
+    "source": null
+  },
+  "OV": {
+    "status": "supported",
+    "pairs": 2308,
+    "people": 368,
+    "sites": 13,
+    "largest_pairs": 1334,
+    "supported_pairs": 2308,
+    "decisions": 20,
+    "models": {
+      "anchor": {
+        "points": 1281.0,
+        "auc": 0.555026,
+        "largest": 818.0
+      },
+      "genes": {
+        "points": 1256.0,
+        "auc": 0.5441941,
+        "largest": 799.0
+      },
+      "path": {
+        "points": 1184.0,
+        "auc": 0.5129983,
+        "largest": 761.0
+      },
+      "direct": {
+        "points": 1227.0,
+        "auc": 0.5316291,
+        "largest": 785.0
+      },
+      "quarter": {
+        "points": 1259.0,
+        "auc": 0.5454939,
+        "largest": 802.0
+      },
+      "physical": {
+        "points": 1172.0,
+        "auc": 0.507799,
+        "largest": 719.0
+      },
+      "dependency": {
+        "points": 1155.0,
+        "auc": 0.5004333,
+        "largest": 757.0
+      },
+      "graph": {
+        "points": 1157.0,
+        "auc": 0.5012998,
+        "largest": 737.0
+      },
+      "hybrid": {
+        "points": 1212.0,
+        "auc": 0.52513,
+        "largest": 762.0
+      },
+      "gene_physical": {
+        "points": 1211.0,
+        "auc": 0.5246967,
+        "largest": 748.0
+      },
+      "gene_dependency": {
+        "points": 1200.0,
+        "auc": 0.5199307,
+        "largest": 776.0
+      },
+      "squared": {
+        "points": 1262.0,
+        "auc": 0.5467938,
+        "largest": 806.0
+      },
+      "gene_squared": {
+        "points": 1257.0,
+        "auc": 0.5446274,
+        "largest": 802.0
+      },
+      "reference": {
+        "points": 1249.0,
+        "auc": 0.5411612,
+        "largest": 799.0
+      },
+      "adaptive": {
+        "points": 1176.0,
+        "auc": 0.5095321,
+        "largest": 719.0
+      },
+      "guarded": {
+        "points": 1182.0,
+        "auc": 0.5121317,
+        "largest": 719.0
+      },
+      "restricted": {
+        "points": 1249.0,
+        "auc": 0.5411612,
+        "largest": 799.0
+      }
+    },
+    "differences": {
+      "guarded_adaptive": {
+        "delta": 0.0025997,
+        "equal": 0.0036519,
+        "fixed": [
+          0.0,
+          0.013304
+        ],
+        "omit": [
+          0.0009099,
+          0.0061602
+        ],
+        "gained": 22.0,
+        "lost": 16.0
+      },
+      "restricted_adaptive": {
+        "delta": 0.0316291,
+        "equal": 0.0046808,
+        "fixed": [
+          -0.0194577,
+          0.0530257
+        ],
+        "omit": [
+          -0.0071869,
+          0.042042
+        ],
+        "gained": 250.0,
+        "lost": 177.0
+      },
+      "guarded_anchor": {
+        "delta": -0.0428943,
+        "equal": -0.0057087,
+        "fixed": [
+          -0.0648651,
+          0.0
+        ],
+        "omit": [
+          -0.0495495,
+          0.0
+        ],
+        "gained": 136.0,
+        "lost": 235.0
+      },
+      "restricted_anchor": {
+        "delta": -0.0138648,
+        "equal": -0.0046798,
+        "fixed": [
+          -0.022347,
+          0.0
+        ],
+        "omit": [
+          -0.0145587,
+          -0.0105105
+        ],
+        "gained": 69.0,
+        "lost": 101.0
+      },
+      "adaptive_anchor": {
+        "delta": -0.0454939,
+        "equal": -0.0093606,
+        "fixed": [
+          -0.0658846,
+          0.0
+        ],
+        "omit": [
+          -0.0525526,
+          -0.0061602
+        ],
+        "gained": 152.0,
+        "lost": 257.0
+      },
+      "adaptive_reference": {
+        "delta": -0.0316291,
+        "equal": -0.0046808,
+        "fixed": [
+          -0.0530257,
+          0.0194577
+        ],
+        "omit": [
+          -0.042042,
+          0.0071869
+        ],
+        "gained": 177.0,
+        "lost": 250.0
+      },
+      "guarded_reference": {
+        "delta": -0.0290295,
+        "equal": -0.0010288,
+        "fixed": [
+          -0.0519315,
+          0.0222373
+        ],
+        "omit": [
+          -0.039039,
+          0.013347
+        ],
+        "gained": 189.0,
+        "lost": 256.0
+      },
+      "restricted_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "guarded_genes": {
+        "delta": -0.0320624,
+        "equal": -0.0216004,
+        "fixed": [
+          -0.0534795,
+          0.018135
+        ],
+        "omit": [
+          -0.042042,
+          0.0061602
+        ],
+        "gained": 163.0,
+        "lost": 237.0
+      },
+      "restricted_genes": {
+        "delta": -0.0030329,
+        "equal": -0.0205716,
+        "fixed": [
+          -0.0163934,
+          0.0005891
+        ],
+        "omit": [
+          -0.0071869,
+          -0.0009099
+        ],
+        "gained": 44.0,
+        "lost": 51.0
+      }
+    },
+    "choices": {
+      "reference": {
+        "decisions_changed": 3,
+        "pairs_changed": 1754,
+        "network_pairs": 0,
+        "baseline_pairs": 303
+      },
+      "adaptive": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 1754,
+        "baseline_pairs": 193
+      },
+      "guarded": {
+        "decisions_changed": 4,
+        "pairs_changed": 705,
+        "network_pairs": 1334,
+        "baseline_pairs": 898
+      },
+      "restricted": {
+        "decisions_changed": 3,
+        "pairs_changed": 1754,
+        "network_pairs": 0,
+        "baseline_pairs": 303
+      }
+    },
+    "diagnostics": {
+      "anchor": {
+        "tested_decisions": 6,
+        "tested_pairs": 2115,
+        "inner_delta": 0.0539549,
+        "outer_delta": -0.0496454,
+        "better": 0,
+        "worse": 3,
+        "even": 3
+      },
+      "reference": {
+        "tested_decisions": 3,
+        "tested_pairs": 1754,
+        "inner_delta": 0.0604934,
+        "outer_delta": -0.0416192,
+        "better": 1,
+        "worse": 2,
+        "even": 0
+      }
+    },
+    "source": null
+  },
+  "PAAD": {
+    "status": "fallback_only",
+    "pairs": 320,
+    "people": 113,
+    "sites": 12,
+    "largest_pairs": 150,
+    "supported_pairs": 0,
+    "decisions": 23,
+    "models": {
+      "anchor": {
+        "points": 178.0,
+        "auc": 0.55625,
+        "largest": 67.0
+      },
+      "genes": {
+        "points": 180.0,
+        "auc": 0.5625,
+        "largest": 68.0
+      },
+      "path": {
+        "points": 157.0,
+        "auc": 0.490625,
+        "largest": 59.0
+      },
+      "direct": {
+        "points": 170.0,
+        "auc": 0.53125,
+        "largest": 65.0
+      },
+      "quarter": {
+        "points": 173.0,
+        "auc": 0.540625,
+        "largest": 65.0
+      },
+      "physical": {
+        "points": 161.0,
+        "auc": 0.503125,
+        "largest": 59.0
+      },
+      "dependency": {
+        "points": 160.0,
+        "auc": 0.5,
+        "largest": 62.0
+      },
+      "graph": {
+        "points": 158.0,
+        "auc": 0.49375,
+        "largest": 59.0
+      },
+      "hybrid": {
+        "points": 171.0,
+        "auc": 0.534375,
+        "largest": 64.0
+      },
+      "gene_physical": {
+        "points": 168.0,
+        "auc": 0.525,
+        "largest": 62.0
+      },
+      "gene_dependency": {
+        "points": 169.0,
+        "auc": 0.528125,
+        "largest": 65.0
+      },
+      "squared": {
+        "points": 167.0,
+        "auc": 0.521875,
+        "largest": 64.0
+      },
+      "gene_squared": {
+        "points": 172.0,
+        "auc": 0.5375,
+        "largest": 66.0
+      },
+      "reference": {
+        "points": 178.0,
+        "auc": 0.55625,
+        "largest": 67.0
+      },
+      "adaptive": {
+        "points": 178.0,
+        "auc": 0.55625,
+        "largest": 67.0
+      },
+      "guarded": {
+        "points": 178.0,
+        "auc": 0.55625,
+        "largest": 67.0
+      },
+      "restricted": {
+        "points": 178.0,
+        "auc": 0.55625,
+        "largest": 67.0
+      }
+    },
+    "differences": {
+      "guarded_adaptive": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "restricted_adaptive": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "guarded_anchor": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "restricted_anchor": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "adaptive_anchor": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "adaptive_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "guarded_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "restricted_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "guarded_genes": {
+        "delta": -0.00625,
+        "equal": -0.007037,
+        "fixed": [
+          -0.0285714,
+          0.0205497
+        ],
+        "omit": [
+          -0.0140845,
+          0.0
+        ],
+        "gained": 5.0,
+        "lost": 7.0
+      },
+      "restricted_genes": {
+        "delta": -0.00625,
+        "equal": -0.007037,
+        "fixed": [
+          -0.0285714,
+          0.0205497
+        ],
+        "omit": [
+          -0.0140845,
+          0.0
+        ],
+        "gained": 5.0,
+        "lost": 7.0
+      }
+    },
+    "choices": {
+      "reference": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 320
+      },
+      "adaptive": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 320
+      },
+      "guarded": {
+        "decisions_changed": 1,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 320
+      },
+      "restricted": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 320
+      }
+    },
+    "diagnostics": {
+      "anchor": {
+        "tested_decisions": 0,
+        "tested_pairs": 0,
+        "inner_delta": null,
+        "outer_delta": null,
+        "better": 0,
+        "worse": 0,
+        "even": 0
+      },
+      "reference": {
+        "tested_decisions": 0,
+        "tested_pairs": 0,
+        "inner_delta": null,
+        "outer_delta": null,
+        "better": 0,
+        "worse": 0,
+        "even": 0
+      }
+    },
+    "source": null
+  },
+  "COAD_READ": {
+    "status": "supported",
+    "pairs": 1206,
+    "people": 140,
+    "sites": 9,
+    "largest_pairs": 984,
+    "supported_pairs": 1206,
+    "decisions": 1,
+    "models": {
+      "anchor": {
+        "points": 742.0,
+        "auc": 0.615257,
+        "largest": 603.0
+      },
+      "genes": {
+        "points": 730.0,
+        "auc": 0.6053068,
+        "largest": 599.0
+      },
+      "path": {
+        "points": 712.0,
+        "auc": 0.5903814,
+        "largest": 591.0
+      },
+      "direct": {
+        "points": 712.0,
+        "auc": 0.5903814,
+        "largest": 590.0
+      },
+      "quarter": {
+        "points": 722.0,
+        "auc": 0.5986733,
+        "largest": 591.0
+      },
+      "physical": {
+        "points": 701.0,
+        "auc": 0.5812604,
+        "largest": 588.0
+      },
+      "dependency": {
+        "points": 697.0,
+        "auc": 0.5779436,
+        "largest": 577.0
+      },
+      "graph": {
+        "points": 688.0,
+        "auc": 0.5704809,
+        "largest": 575.0
+      },
+      "hybrid": {
+        "points": 700.0,
+        "auc": 0.5804312,
+        "largest": 585.0
+      },
+      "gene_physical": {
+        "points": 708.0,
+        "auc": 0.5870647,
+        "largest": 593.0
+      },
+      "gene_dependency": {
+        "points": 706.0,
+        "auc": 0.5854063,
+        "largest": 586.0
+      },
+      "squared": {
+        "points": 726.0,
+        "auc": 0.60199,
+        "largest": 601.0
+      },
+      "gene_squared": {
+        "points": 725.0,
+        "auc": 0.6011609,
+        "largest": 600.0
+      },
+      "reference": {
+        "points": 730.0,
+        "auc": 0.6053068,
+        "largest": 599.0
+      },
+      "adaptive": {
+        "points": 708.0,
+        "auc": 0.5870647,
+        "largest": 593.0
+      },
+      "guarded": {
+        "points": 708.0,
+        "auc": 0.5870647,
+        "largest": 593.0
+      },
+      "restricted": {
+        "points": 730.0,
+        "auc": 0.6053068,
+        "largest": 599.0
+      }
+    },
+    "differences": {
+      "guarded_adaptive": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "restricted_adaptive": {
+        "delta": 0.0182421,
+        "equal": 0.0180777,
+        "fixed": [
+          0.004471,
+          0.1153846
+        ],
+        "omit": [
+          0.0095986,
+          0.0720721
+        ],
+        "gained": 63.0,
+        "lost": 41.0
+      },
+      "guarded_anchor": {
+        "delta": -0.0281924,
+        "equal": -0.0593783,
+        "fixed": [
+          -0.1659098,
+          -0.0088666
+        ],
+        "omit": [
+          -0.1081081,
+          -0.0165794
+        ],
+        "gained": 56.0,
+        "lost": 90.0
+      },
+      "restricted_anchor": {
+        "delta": -0.0099502,
+        "equal": -0.0413006,
+        "fixed": [
+          -0.055794,
+          -0.0037003
+        ],
+        "omit": [
+          -0.036036,
+          -0.0069808
+        ],
+        "gained": 31.0,
+        "lost": 43.0
+      },
+      "adaptive_anchor": {
+        "delta": -0.0281924,
+        "equal": -0.0593783,
+        "fixed": [
+          -0.1659098,
+          -0.0088666
+        ],
+        "omit": [
+          -0.1081081,
+          -0.0165794
+        ],
+        "gained": 56.0,
+        "lost": 90.0
+      },
+      "adaptive_reference": {
+        "delta": -0.0182421,
+        "equal": -0.0180777,
+        "fixed": [
+          -0.1153846,
+          -0.004471
+        ],
+        "omit": [
+          -0.0720721,
+          -0.0095986
+        ],
+        "gained": 41.0,
+        "lost": 63.0
+      },
+      "guarded_reference": {
+        "delta": -0.0182421,
+        "equal": -0.0180777,
+        "fixed": [
+          -0.1153846,
+          -0.004471
+        ],
+        "omit": [
+          -0.0720721,
+          -0.0095986
+        ],
+        "gained": 41.0,
+        "lost": 63.0
+      },
+      "restricted_reference": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      },
+      "guarded_genes": {
+        "delta": -0.0182421,
+        "equal": -0.0180777,
+        "fixed": [
+          -0.1153846,
+          -0.004471
+        ],
+        "omit": [
+          -0.0720721,
+          -0.0095986
+        ],
+        "gained": 41.0,
+        "lost": 63.0
+      },
+      "restricted_genes": {
+        "delta": 0.0,
+        "equal": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "omit": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0
+      }
+    },
+    "choices": {
+      "reference": {
+        "decisions_changed": 1,
+        "pairs_changed": 1206,
+        "network_pairs": 0,
+        "baseline_pairs": 0
+      },
+      "adaptive": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 1206,
+        "baseline_pairs": 0
+      },
+      "guarded": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 1206,
+        "baseline_pairs": 0
+      },
+      "restricted": {
+        "decisions_changed": 1,
+        "pairs_changed": 1206,
+        "network_pairs": 0,
+        "baseline_pairs": 0
+      }
+    },
+    "diagnostics": {
+      "anchor": {
+        "tested_decisions": 1,
+        "tested_pairs": 1206,
+        "inner_delta": 0.0078716,
+        "outer_delta": -0.0281924,
+        "better": 0,
+        "worse": 1,
+        "even": 0
+      },
+      "reference": {
+        "tested_decisions": 1,
+        "tested_pairs": 1206,
+        "inner_delta": 0.0051468,
+        "outer_delta": -0.0182421,
+        "better": 0,
+        "worse": 1,
+        "even": 0
+      }
+    },
+    "source": {
+      "reference": "genes",
+      "adaptive": "gene_physical",
+      "guarded": "gene_physical",
+      "restricted": "genes"
+    }
+  },
+  "CPTAC_LUAD": {
+    "status": "source_selection",
+    "pairs": 10842,
+    "people": 217,
+    "sites": null,
+    "largest_pairs": null,
+    "supported_pairs": 10842,
+    "decisions": 1,
+    "models": {
+      "anchor": {
+        "points": 6331.0,
+        "auc": 0.5839329,
+        "largest": null
+      },
+      "genes": {
+        "points": 6369.0,
+        "auc": 0.5874377,
+        "largest": null
+      },
+      "path": {
+        "points": 6296.0,
+        "auc": 0.5807047,
+        "largest": null
+      },
+      "direct": {
+        "points": 6388.0,
+        "auc": 0.5891902,
+        "largest": null
+      },
+      "quarter": {
+        "points": 6404.0,
+        "auc": 0.5906659,
+        "largest": null
+      },
+      "physical": {
+        "points": 6125.0,
+        "auc": 0.5649327,
+        "largest": null
+      },
+      "dependency": {
+        "points": 6358.0,
+        "auc": 0.5864232,
+        "largest": null
+      },
+      "graph": {
+        "points": 6265.0,
+        "auc": 0.5778454,
+        "largest": null
+      },
+      "hybrid": {
+        "points": 6362.0,
+        "auc": 0.5867921,
+        "largest": null
+      },
+      "gene_physical": {
+        "points": 6292.0,
+        "auc": 0.5803357,
+        "largest": null
+      },
+      "gene_dependency": {
+        "points": 6411.0,
+        "auc": 0.5913116,
+        "largest": null
+      },
+      "squared": {
+        "points": 6391.0,
+        "auc": 0.5894669,
+        "largest": null
+      },
+      "gene_squared": {
+        "points": 6371.0,
+        "auc": 0.5876222,
+        "largest": null
+      },
+      "reference": {
+        "points": 6331.0,
+        "auc": 0.5839329,
+        "largest": null
+      },
+      "adaptive": {
+        "points": 6331.0,
+        "auc": 0.5839329,
+        "largest": null
+      },
+      "guarded": {
+        "points": 6331.0,
+        "auc": 0.5839329,
+        "largest": null
+      },
+      "restricted": {
+        "points": 6331.0,
+        "auc": 0.5839329,
+        "largest": null
+      }
+    },
+    "differences": {
+      "guarded_adaptive": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "restricted_adaptive": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "guarded_anchor": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "restricted_anchor": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "adaptive_anchor": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "adaptive_reference": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "guarded_reference": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "restricted_reference": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "guarded_genes": {
+        "delta": -0.0035049,
+        "fixed": [
+          -0.0221384,
+          0.0149419
+        ],
+        "gained": 298.0,
+        "lost": 336.0,
+        "equal": null,
+        "omit": null
+      },
+      "restricted_genes": {
+        "delta": -0.0035049,
+        "fixed": [
+          -0.0221384,
+          0.0149419
+        ],
+        "gained": 298.0,
+        "lost": 336.0,
+        "equal": null,
+        "omit": null
+      }
+    },
+    "choices": {
+      "reference": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 10842
+      },
+      "adaptive": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 10842
+      },
+      "guarded": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 10842
+      },
+      "restricted": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 10842
+      }
+    },
+    "diagnostics": {
+      "anchor": {
+        "tested_decisions": 0,
+        "tested_pairs": 0,
+        "inner_delta": null,
+        "outer_delta": null,
+        "better": 0,
+        "worse": 0,
+        "even": 0
+      },
+      "reference": {
+        "tested_decisions": 0,
+        "tested_pairs": 0,
+        "inner_delta": null,
+        "outer_delta": null,
+        "better": 0,
+        "worse": 0,
+        "even": 0
+      }
+    },
+    "source": {
+      "reference": "anchor",
+      "adaptive": "anchor",
+      "guarded": "anchor",
+      "restricted": "anchor"
+    }
+  },
+  "CPTAC_PAAD": {
+    "status": "source_selection",
+    "pairs": 3776,
+    "people": 150,
+    "sites": null,
+    "largest_pairs": null,
+    "supported_pairs": 3776,
+    "decisions": 1,
+    "models": {
+      "anchor": {
+        "points": 2022.0,
+        "auc": 0.5354873,
+        "largest": null
+      },
+      "genes": {
+        "points": 2064.0,
+        "auc": 0.5466102,
+        "largest": null
+      },
+      "path": {
+        "points": 2225.0,
+        "auc": 0.5892479,
+        "largest": null
+      },
+      "direct": {
+        "points": 2155.0,
+        "auc": 0.5707097,
+        "largest": null
+      },
+      "quarter": {
+        "points": 2074.0,
+        "auc": 0.5492585,
+        "largest": null
+      },
+      "physical": {
+        "points": 2164.0,
+        "auc": 0.5730932,
+        "largest": null
+      },
+      "dependency": {
+        "points": 2217.0,
+        "auc": 0.5871292,
+        "largest": null
+      },
+      "graph": {
+        "points": 2189.0,
+        "auc": 0.579714,
+        "largest": null
+      },
+      "hybrid": {
+        "points": 2135.0,
+        "auc": 0.5654131,
+        "largest": null
+      },
+      "gene_physical": {
+        "points": 2115.0,
+        "auc": 0.5601165,
+        "largest": null
+      },
+      "gene_dependency": {
+        "points": 2142.0,
+        "auc": 0.5672669,
+        "largest": null
+      },
+      "squared": {
+        "points": 2082.0,
+        "auc": 0.5513771,
+        "largest": null
+      },
+      "gene_squared": {
+        "points": 2075.0,
+        "auc": 0.5495233,
+        "largest": null
+      },
+      "reference": {
+        "points": 2064.0,
+        "auc": 0.5466102,
+        "largest": null
+      },
+      "adaptive": {
+        "points": 2064.0,
+        "auc": 0.5466102,
+        "largest": null
+      },
+      "guarded": {
+        "points": 2022.0,
+        "auc": 0.5354873,
+        "largest": null
+      },
+      "restricted": {
+        "points": 2064.0,
+        "auc": 0.5466102,
+        "largest": null
+      }
+    },
+    "differences": {
+      "guarded_adaptive": {
+        "delta": -0.0111229,
+        "fixed": [
+          -0.0346928,
+          0.0090042
+        ],
+        "gained": 57.0,
+        "lost": 99.0,
+        "equal": null,
+        "omit": null
+      },
+      "restricted_adaptive": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "guarded_anchor": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "restricted_anchor": {
+        "delta": 0.0111229,
+        "fixed": [
+          -0.0090042,
+          0.0346928
+        ],
+        "gained": 99.0,
+        "lost": 57.0,
+        "equal": null,
+        "omit": null
+      },
+      "adaptive_anchor": {
+        "delta": 0.0111229,
+        "fixed": [
+          -0.0090042,
+          0.0346928
+        ],
+        "gained": 99.0,
+        "lost": 57.0,
+        "equal": null,
+        "omit": null
+      },
+      "adaptive_reference": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "guarded_reference": {
+        "delta": -0.0111229,
+        "fixed": [
+          -0.0346928,
+          0.0090042
+        ],
+        "gained": 57.0,
+        "lost": 99.0,
+        "equal": null,
+        "omit": null
+      },
+      "restricted_reference": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      },
+      "guarded_genes": {
+        "delta": -0.0111229,
+        "fixed": [
+          -0.0346928,
+          0.0090042
+        ],
+        "gained": 57.0,
+        "lost": 99.0,
+        "equal": null,
+        "omit": null
+      },
+      "restricted_genes": {
+        "delta": 0.0,
+        "fixed": [
+          0.0,
+          0.0
+        ],
+        "gained": 0.0,
+        "lost": 0.0,
+        "equal": null,
+        "omit": null
+      }
+    },
+    "choices": {
+      "reference": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 0
+      },
+      "adaptive": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 0
+      },
+      "guarded": {
+        "decisions_changed": 1,
+        "pairs_changed": 3776,
+        "network_pairs": 0,
+        "baseline_pairs": 3776
+      },
+      "restricted": {
+        "decisions_changed": 0,
+        "pairs_changed": 0,
+        "network_pairs": 0,
+        "baseline_pairs": 0
+      }
+    },
+    "diagnostics": {
+      "anchor": {
+        "tested_decisions": 1,
+        "tested_pairs": 3776,
+        "inner_delta": 0.00625,
+        "outer_delta": 0.0111229,
+        "better": 1,
+        "worse": 0,
+        "even": 0
+      },
+      "reference": {
+        "tested_decisions": 0,
+        "tested_pairs": 0,
+        "inner_delta": null,
+        "outer_delta": null,
+        "better": 0,
+        "worse": 0,
+        "even": 0
+      }
+    },
+    "source": {
+      "reference": "genes",
+      "adaptive": "genes",
+      "guarded": "anchor",
+      "restricted": "genes"
+    }
+  }
+}
